@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoang Truong (TnnhArch) — CV, Architecture Portfolio &amp; BIM Tools</title>
-  <meta name="description" content="CV, interactive Architecture Portfolio, real-world projects, and BIM software toolkit (pyBIM) by Truong Nguyen Ngoc Hoang (TnnhArch)." />
+  <title>Hoang Truong (TnnhArch) — CV, Architecture Portfolio &amp; BIM Tool</title>
+  <meta name="description" content="CV, interactive Architecture Portfolio, real-world projects, and BIM software tool (pyBIM) by Truong Nguyen Ngoc Hoang (TnnhArch)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <!-- Sticky Top Navigation (Smooth Scroll Anchor Links) -->
@@ -26,10 +26,14 @@
         <a href="#cv" class="nav-link active" data-section="cv">CV</a>
         <a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a>
         <a href="#projects" class="nav-link" data-section="projects">Practical Projects</a>
-        <a href="#tools" class="nav-link" data-section="tools">BIM Toolkit</a>
+        <a href="#tools" class="nav-link" data-section="tools">BIM Tool</a>
       </nav>
 
       <div class="topbar-right">
+        <div class="site-theme-toggle" role="group" aria-label="Site color mode">
+          <button id="themeModeDark" class="theme-mode-btn active" type="button">Dark</button>
+          <button id="themeModeLight" class="theme-mode-btn" type="button">Light</button>
+        </div>
         <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer" class="icon-link">GitHub ↗</a>
         <a href="mailto:hoang.truongarch@gmail.com" class="icon-link accent-link">Contact</a>
       </div>
@@ -71,7 +75,7 @@
         </a>
         <a href="#tools" class="hero-index-item">
           <span class="hi-num">02</span>
-          <span class="hi-title">BIM Tool Suite</span>
+          <span class="hi-title">BIM Tool</span>
           <span class="hi-sub">pyBIM · 96 Revit Tools · C# / Python</span>
         </a>
         <a href="#tools" class="hero-index-item">
@@ -99,10 +103,6 @@
             <p class="cv-page-sub">2-Page Editorial Spread · Print-Ready A4 PDF</p>
           </div>
           <div class="cv-actions">
-            <div class="cv-theme-toggle" role="group" aria-label="CV color mode">
-              <button id="cvModeDark" class="cv-mode-btn active" type="button">Dark</button>
-              <button id="cvModeLight" class="cv-mode-btn" type="button">Light</button>
-            </div>
             <button id="printCvBtn" class="btn btn-primary" type="button">Print / Save 2-Page CV (PDF)</button>
           </div>
         </div>
@@ -380,10 +380,6 @@
       </div>
 
       <div id="viewerShell" class="viewer-shell">
-        <button id="sidePrev" class="side-arrow side-prev" type="button" aria-label="Previous page" title="Previous page (←)">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-
         <div id="stageViewport" class="stage-viewport">
           <div id="zoomLayer" class="zoom-layer">
             <div id="flipbookHost" class="flipbook-host">
@@ -395,10 +391,6 @@
             <span>Opening portfolio...</span>
           </div>
         </div>
-
-        <button id="sideNext" class="side-arrow side-next" type="button" aria-label="Next page" title="Next page (→)">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
 
         <!-- Bottom Floating Issuu-Style Dock -->
         <div class="control-dock">
@@ -700,7 +692,7 @@
       <div class="container">
         <div class="section-head-row pybim-head">
           <div>
-            <span class="section-kicker">04 / BIM TOOLKIT</span>
+            <span class="section-kicker">04 / BIM TOOL</span>
             <h2 class="pybim-heading">pyBIM — REVIT AUTOMATION SUITE</h2>
             <p class="section-lead">
               Custom Autodesk Revit add-in suite engineered with C#/.NET, WPF, and an MCP Bridge for AI-assisted BIM workflows.
@@ -772,6 +764,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>

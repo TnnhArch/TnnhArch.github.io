@@ -138,6 +138,38 @@ a {
   font-size: 0.82rem;
 }
 
+.site-theme-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.theme-mode-btn {
+  padding: 4px 11px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-mode-btn:hover {
+  color: var(--text);
+}
+
+.theme-mode-btn.active {
+  background: #ffffff;
+  color: #090a0d;
+  font-weight: 600;
+}
+
 .icon-link {
   color: var(--text-muted);
   transition: color 0.2s, border-color 0.2s;
@@ -2130,7 +2162,7 @@ a {
 }
 
 h1,
-h2,
+h2:not(.sheet-heading),
 .hero-title,
 .cv-page-title,
 .section-head h2,
@@ -2142,10 +2174,19 @@ h2,
   line-height: 1.15 !important;
 }
 
+.cv-sheet .sheet-heading {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.25 !important;
+}
+
 h3,
 h4,
 .discipline-header h3,
-.real-card-body h4 {
+.real-card-body h4,
+.pybim-panel-header h3 {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
@@ -2157,6 +2198,12 @@ h4,
 
 .real-card-body h4 {
   font-size: 0.96rem !important;
+  text-transform: uppercase !important;
+}
+
+.pybim-panel-header h3 {
+  font-size: 1.08rem !important;
+  text-transform: uppercase !important;
 }
 
 .section-kicker,
@@ -2214,6 +2261,235 @@ p,
 .stat-num,
 .brand-name {
   font-weight: 600;
+}
+
+/* =========================================================
+   FULL-SITE LIGHT MODE (body.theme-light)
+========================================================= */
+body.theme-light {
+  --bg: #f5f6f8;
+  --bg-alt: #f5f6f8;
+  --surface: #ffffff;
+  --surface-hover: #eef0f4;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.28);
+  --text: #111318;
+  --text-muted: #52525b;
+  --accent: #111318;
+  --dock-bg: rgba(255, 255, 255, 0.94);
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.theme-light .topbar {
+  background: rgba(245, 246, 248, 0.92);
+  border-bottom-color: var(--border);
+}
+
+body.theme-light .brand-monogram {
+  border-color: #111318;
+  color: #111318;
+}
+
+body.theme-light .section-nav,
+body.theme-light .site-theme-toggle {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: var(--border);
+}
+
+body.theme-light .nav-link:hover,
+body.theme-light .icon-link:hover {
+  color: #111318;
+}
+
+body.theme-light .nav-link.active,
+body.theme-light .theme-mode-btn.active,
+body.theme-light .btn-primary,
+body.theme-light .pybim-filter-btn.active {
+  background: #111318;
+  color: #ffffff;
+}
+
+body.theme-light .btn-primary:hover {
+  background: #27272a;
+}
+
+body.theme-light .accent-link:hover,
+body.theme-light .btn-outline:hover {
+  border-color: #111318;
+}
+
+body.theme-light .hero-section,
+body.theme-light .cv-section,
+body.theme-light .portfolio-section,
+body.theme-light .projects-section,
+body.theme-light .tools-section,
+body.theme-light .site-footer {
+  background: var(--bg);
+}
+
+body.theme-light .hero-title,
+body.theme-light .hi-title,
+body.theme-light .discipline-header h3,
+body.theme-light .discipline-code,
+body.theme-light .disc-pill-code,
+body.theme-light .real-card-body h4,
+body.theme-light .stat-num,
+body.theme-light .pybim-panel-header h3,
+body.theme-light .pybim-tool-text strong,
+body.theme-light .pybim-search,
+body.theme-light .page-counter input {
+  color: #111318;
+}
+
+body.theme-light .hero-lead,
+body.theme-light .section-lead,
+body.theme-light .discipline-sub,
+body.theme-light .discipline-desc,
+body.theme-light .real-card-body p,
+body.theme-light .hero-contact-bar,
+body.theme-light .hero-kicker {
+  color: #52525b;
+}
+
+body.theme-light .hero-contact-bar,
+body.theme-light .hero-index,
+body.theme-light .discipline-header {
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+body.theme-light .hero-index-item {
+  border-left-color: rgba(15, 23, 42, 0.18);
+}
+
+body.theme-light .hero-index-item:hover {
+  border-left-color: #111318;
+}
+
+body.theme-light .discipline-block {
+  border-top-color: rgba(15, 23, 42, 0.28);
+}
+
+body.theme-light .discipline-index {
+  color: rgba(15, 23, 42, 0.28);
+}
+
+body.theme-light .discipline-code,
+body.theme-light .disc-pill {
+  border-color: rgba(15, 23, 42, 0.22);
+  color: #27272a;
+}
+
+body.theme-light .disc-pill:hover {
+  border-color: #111318;
+  background: rgba(15, 23, 42, 0.05);
+  color: #111318;
+}
+
+body.theme-light .tags span {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #3f3f46;
+}
+
+/* CV Light Mode when Full Site is Light */
+body.theme-light .cv-sheet {
+  background: #ffffff;
+  color: #18181b;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+}
+
+body.theme-light .cv-sheet .sheet-name,
+body.theme-light .cv-sheet .sheet-heading,
+body.theme-light .cv-sheet .sheet-item-title,
+body.theme-light .cv-sheet .letter-salutation,
+body.theme-light .cv-sheet .letter-signer,
+body.theme-light .cv-sheet .sheet-bullets strong,
+body.theme-light .cv-sheet .letter-paragraphs strong {
+  color: #111111;
+}
+
+body.theme-light .cv-sheet .sheet-subtitle,
+body.theme-light .cv-sheet .sheet-contact-row,
+body.theme-light .cv-sheet .sheet-text,
+body.theme-light .cv-sheet .sheet-date,
+body.theme-light .cv-sheet .sheet-location,
+body.theme-light .cv-sheet .sheet-skill-group,
+body.theme-light .cv-sheet .sheet-skills-list li,
+body.theme-light .cv-sheet .sheet-bullets,
+body.theme-light .cv-sheet .letter-paragraphs,
+body.theme-light .cv-sheet .letter-regards,
+body.theme-light .cv-sheet .letter-meta-label {
+  color: #3f3f46;
+}
+
+body.theme-light .cv-sheet .sheet-col-left {
+  border-right-color: #111111;
+}
+
+body.theme-light .cv-sheet .sheet-avatar-wrap {
+  background: #e4e4e7;
+  border-color: #d4d4d8;
+}
+
+body.theme-light .cv-sheet .skill-bar {
+  background: #d4d4d8;
+}
+
+body.theme-light .cv-sheet .skill-bar i {
+  background: #111111;
+}
+
+body.theme-light .cv-sheet .letter-signature {
+  filter: contrast(1.1);
+}
+
+/* Portfolio Stage & Dock in Light Mode */
+body.theme-light .viewer-shell {
+  background: #e9ecf1;
+  border-color: var(--border);
+}
+
+body.theme-light .control-dock {
+  background: var(--dock-bg);
+  border-color: var(--border);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+body.theme-light .dock-btn {
+  color: #27272a;
+}
+
+body.theme-light .dock-btn:hover {
+  background: rgba(15, 23, 42, 0.08);
+  color: #111318;
+}
+
+body.theme-light .ribbon-showcase {
+  background: #ffffff;
+  border-color: var(--border);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+body.theme-light .ribbon-bar-header {
+  background: #f1f3f5;
+  border-bottom-color: var(--border);
+}
+
+body.theme-light .ribbon-scroll {
+  background: #e5e7eb;
+}
+
+body.theme-light .pybim-filter-btn {
+  background: #ffffff;
+  color: #3f3f46;
+  border-color: var(--border);
+}
+
+body.theme-light .pybim-filter-btn:hover {
+  border-color: #111318;
+  color: #111318;
 }
 
 @media print {

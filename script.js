@@ -51,21 +51,27 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   if (pageTotal) pageTotal.textContent = String(TOTAL_PAGES);
 
-  // CV Dark / Light Mode Toggle
-  const cvSpread = document.getElementById("cvSpread");
-  const cvModeDark = document.getElementById("cvModeDark");
-  const cvModeLight = document.getElementById("cvModeLight");
-  if (cvSpread && cvModeDark && cvModeLight) {
-    cvModeDark.addEventListener("click", function () {
-      cvSpread.classList.remove("cv-light-mode");
-      cvModeDark.classList.add("active");
-      cvModeLight.classList.remove("active");
-    });
-    cvModeLight.addEventListener("click", function () {
-      cvSpread.classList.add("cv-light-mode");
-      cvModeLight.classList.add("active");
-      cvModeDark.classList.remove("active");
-    });
+  // Global Site Dark / Light Mode Toggle
+  const themeModeDark = document.getElementById("themeModeDark");
+  const themeModeLight = document.getElementById("themeModeLight");
+  function applySiteTheme(mode) {
+    const isLight = mode === "light";
+    document.body.classList.toggle("theme-light", isLight);
+    if (themeModeDark) themeModeDark.classList.toggle("active", !isLight);
+    if (themeModeLight) themeModeLight.classList.toggle("active", isLight);
+    try {
+      localStorage.setItem("site-theme", isLight ? "light" : "dark");
+    } catch (_) {}
+  }
+  try {
+    const saved = localStorage.getItem("site-theme");
+    if (saved === "light" || saved === "dark") applySiteTheme(saved);
+  } catch (_) {}
+  if (themeModeDark) {
+    themeModeDark.addEventListener("click", function () { applySiteTheme("dark"); });
+  }
+  if (themeModeLight) {
+    themeModeLight.addEventListener("click", function () { applySiteTheme("light"); });
   }
 
   function pad2(n) {
@@ -223,8 +229,8 @@
     const pageNum = currentPageIndex + 1;
     pageInput.value = String(pageNum);
     pageSlider.value = String(pageNum);
-    sidePrev.disabled = currentPageIndex <= 0;
-    sideNext.disabled = currentPageIndex >= TOTAL_PAGES - 1;
+    if (sidePrev) sidePrev.disabled = currentPageIndex <= 0;
+    if (sideNext) sideNext.disabled = currentPageIndex >= TOTAL_PAGES - 1;
 
     if (flipbookHost) {
       if (!isSingleMode) {
@@ -340,8 +346,8 @@
   }
 
   // Controls
-  sidePrev.addEventListener("click", function () { if (pageFlip) pageFlip.flipPrev(); });
-  sideNext.addEventListener("click", function () { if (pageFlip) pageFlip.flipNext(); });
+  if (sidePrev) sidePrev.addEventListener("click", function () { if (pageFlip) pageFlip.flipPrev(); });
+  if (sideNext) sideNext.addEventListener("click", function () { if (pageFlip) pageFlip.flipNext(); });
   btnPrev.addEventListener("click", function () { if (pageFlip) pageFlip.flipPrev(); });
   btnNext.addEventListener("click", function () { if (pageFlip) pageFlip.flipNext(); });
   btnFirst.addEventListener("click", function () { goToPage(1); });
