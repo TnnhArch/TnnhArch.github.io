@@ -74,8 +74,8 @@ a {
 }
 
 .intro-wordmark {
-  width: var(--page-width);
-  margin: 0 auto;
+  width: 100%;
+  padding-left: clamp(20px, 2.4vw, 36px);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 300;
@@ -84,7 +84,7 @@ a {
   color: #ffffff;
   opacity: 0;
   transform: translateY(6px);
-  animation: introWordIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+  animation: introWordIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
 }
 
 .intro-line-track {
@@ -100,7 +100,7 @@ a {
   background: #ffffff;
   transform-origin: left center;
   transform: scaleX(0);
-  animation: introLineSweep 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+  animation: introLineSweep 1.85s cubic-bezier(0.25, 0.85, 0.3, 1) 0.22s forwards;
 }
 
 @keyframes introWordIn {
