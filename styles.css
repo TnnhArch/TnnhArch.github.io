@@ -776,141 +776,162 @@ a {
   background: var(--bg);
 }
 
-.cv-projects-stack {
+.discipline-stack {
   display: grid;
-  gap: 24px;
+  gap: 44px;
 }
 
-.cv-project-plate {
+.discipline-block {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  gap: 18px;
+}
+
+/* Discipline Header Banner (SVG architectural line-art as heading backdrop) */
+.discipline-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.cv-project-plate:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-}
-
-.plate-visual {
-  position: relative;
-  background: #0a0c10;
-  border-right: 1px solid var(--border);
-  display: flex;
-  align-items: stretch;
-}
-
-.plate-visual img {
+.discipline-banner-art {
   width: 100%;
   height: 100%;
-  min-height: 230px;
+  min-height: 112px;
+  max-height: 132px;
   object-fit: cover;
   display: block;
+  border-right: 1px solid var(--border);
+  background: #090b0f;
 }
 
-.plate-index {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(9, 10, 14, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #ffffff;
+.discipline-banner-content {
+  padding: 18px 24px;
 }
 
-.plate-body {
-  padding: 24px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.plate-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.plate-partner {
-  display: block;
+.discipline-num {
+  display: inline-block;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.74rem;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
   margin-bottom: 4px;
 }
 
-.plate-header h3 {
-  margin: 0;
-  font-size: 1.18rem;
-  line-height: 1.3;
+.discipline-banner-content h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
   letter-spacing: -0.01em;
 }
 
-.plate-role-pill {
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-strong);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.74rem;
-  color: #ffffff;
-  white-space: nowrap;
-}
-
-.plate-desc {
+.discipline-banner-content p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.6;
 }
 
-.plate-matrix {
+/* Real Project Cards Grid */
+.real-projects-grid {
   display: grid;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+  gap: 20px;
 }
 
-.plate-matrix.two-col {
+.real-projects-grid.two-col {
   grid-template-columns: repeat(2, 1fr);
-  column-gap: 20px;
 }
 
-.matrix-row {
+.real-projects-grid.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.real-project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.real-project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.real-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0a0c10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.real-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.real-project-card:hover .real-photo-wrap img {
+  transform: scale(1.03);
+}
+
+.photo-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(9, 10, 14, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.real-card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.real-card-meta {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.84rem;
-}
-
-.matrix-row strong {
-  color: #ffffff;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.matrix-row span {
+  gap: 8px;
+  flex-wrap: wrap;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.72rem;
   color: var(--text-muted);
-  text-align: right;
+}
+
+.real-card-body h4 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.real-card-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  flex: 1;
 }
 
 .tools-section {
@@ -1335,14 +1356,16 @@ a {
   .cv-columns,
   .cards-grid,
   .pybim-tool-grid,
-  .cv-project-plate,
-  .plate-matrix.two-col {
+  .discipline-banner,
+  .real-projects-grid.two-col,
+  .real-projects-grid.three-col {
     grid-template-columns: 1fr;
   }
 
-  .plate-visual {
+  .discipline-banner-art {
     border-right: none;
     border-bottom: 1px solid var(--border);
+    max-height: 150px;
   }
 
   .pybim-stats {
