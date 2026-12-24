@@ -74,6 +74,24 @@
     themeModeLight.addEventListener("click", function () { applySiteTheme("light"); });
   }
 
+  // ZHA-Style TNNH Intro Splash
+  const introSplash = document.getElementById("introSplash");
+  if (introSplash) {
+    let dismissed = false;
+    function dismissIntro() {
+      if (dismissed) return;
+      dismissed = true;
+      introSplash.classList.add("is-hidden");
+      setTimeout(function () {
+        if (introSplash && introSplash.parentNode) {
+          introSplash.parentNode.removeChild(introSplash);
+        }
+      }, 550);
+    }
+    setTimeout(dismissIntro, 1180);
+    introSplash.addEventListener("click", dismissIntro);
+  }
+
   function pad2(n) {
     return String(n).padStart(2, "0");
   }

@@ -45,6 +45,98 @@ a {
 }
 
 /* =========================================================
+   MINIMAL ARCHITECTURAL INTRO SPLASH (TNNH + LINE SWEEP)
+========================================================= */
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0a0b0e;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.5s ease;
+  cursor: pointer;
+}
+
+.intro-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-inner {
+  width: min(360px, 72vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.intro-wordmark {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: introWordIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+}
+
+.intro-line-track {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.intro-line-fill {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: introLineSweep 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+@keyframes introWordIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introLineSweep {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+body.theme-light .intro-splash {
+  background: #f5f6f8;
+}
+
+body.theme-light .intro-wordmark {
+  color: #111318;
+}
+
+body.theme-light .intro-line-track {
+  background: rgba(17, 19, 24, 0.14);
+}
+
+body.theme-light .intro-line-fill {
+  background: #111318;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    display: none !important;
+  }
+}
+
+/* =========================================================
    STICKY TOPBAR
 ========================================================= */
 .topbar {
@@ -2499,6 +2591,7 @@ body.theme-light .pybim-filter-btn:hover {
   }
 
   .topbar,
+  .intro-splash,
   .hero-section,
   .cv-top-bar,
   .portfolio-section,
