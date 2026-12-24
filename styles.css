@@ -268,7 +268,7 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: right center;
-  opacity: 0.96;
+  opacity: 1;
   display: block;
 }
 
@@ -287,8 +287,8 @@ a {
 }
 
 .hero-content {
-  width: min(650px, 100%);
-  max-width: 650px;
+  width: min(636px, 100%);
+  max-width: 636px;
 }
 
 .hero-kicker {
@@ -301,7 +301,7 @@ a {
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(1.35rem, 2.25vw, 2.02rem);
+  font-size: clamp(1.35rem, 2.28vw, 2.02rem);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: 0.095em;
@@ -314,11 +314,13 @@ a {
   margin: 0 0 26px;
   width: 100%;
   max-width: 100%;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 300;
-  color: #cbd5e1;
+  color: #9ca3af;
   line-height: 1.72;
-  text-wrap: pretty;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: none;
 }
 
 .hero-lead strong {
