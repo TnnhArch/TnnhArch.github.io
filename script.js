@@ -88,7 +88,7 @@
         }
       }, 550);
     }
-    setTimeout(dismissIntro, 2250);
+    setTimeout(dismissIntro, 3650);
     introSplash.addEventListener("click", dismissIntro);
   }
 
