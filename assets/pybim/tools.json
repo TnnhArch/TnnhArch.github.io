@@ -1,0 +1,549 @@
+{
+  "totalTools": 96,
+  "totalPanels": 9,
+  "panels": [
+    {
+      "id": "manage",
+      "title": "Manage",
+      "info": "License, account, settings and the AI connector.",
+      "tools": [
+        {
+          "name": "pyBIM Settings",
+          "desc": "Configure and manage pyBIM tool settings.",
+          "icon": "12.png"
+        },
+        {
+          "name": "MCP",
+          "desc": "Connect AI assistants (Claude, Cursor, VS Code...) to Revit.",
+          "icon": "Mcp.png"
+        },
+        {
+          "name": "AI Chat",
+          "desc": "Chat with a local AI (Ollama) that can read and edit the Revit model.",
+          "icon": "12.png"
+        },
+        {
+          "name": "Sync Off",
+          "desc": "Only one user at a time can sync a central model.",
+          "icon": "SyncGuard.png"
+        }
+      ]
+    },
+    {
+      "id": "inquiry",
+      "title": "Inquiry",
+      "info": "Find elements and check the health of the model.",
+      "tools": [
+        {
+          "name": "Select Link ID",
+          "desc": "Select elements from a linked model or the link itself and retrieve their IDs.",
+          "icon": "1.png"
+        },
+        {
+          "name": "Find By ID",
+          "desc": "Locate elements by ID in both host and linked models.",
+          "icon": "2.png"
+        },
+        {
+          "name": "Check MIP",
+          "desc": "Identify and list all Model In-Place elements in the project.",
+          "icon": "4.png"
+        },
+        {
+          "name": "Check Material",
+          "desc": "Detect duplicate materials in the project for cleanup and optimization.",
+          "icon": "9.png"
+        },
+        {
+          "name": "Check CAD",
+          "desc": "List all CAD files imported or linked in the project, with their views and sheets.",
+          "icon": "66.png"
+        },
+        {
+          "name": "Check Family CAD",
+          "desc": "Find the families of the project that contain imported or linked CAD.",
+          "icon": "CheckFamilyCAD.png"
+        },
+        {
+          "name": "Clash Detective",
+          "desc": "Check clashes between elements in the active view.",
+          "icon": "28.png"
+        },
+        {
+          "name": "Override Warnings",
+          "desc": "Override elements with warnings to help review and inspect model issues.",
+          "icon": "3.png"
+        },
+        {
+          "name": "Override Lines",
+          "desc": "Override the lines of spot elevations, sections, levels, grids and other annotations in the active view.",
+          "icon": "OverrideLines.png"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "title": "Library",
+      "info": "Families and the shared type library.",
+      "tools": [
+        {
+          "name": "Export Family",
+          "desc": "Export and archive families from the project by category.",
+          "icon": "6.png"
+        },
+        {
+          "name": "Family Health Check",
+          "desc": "Audit families to identify imported CAD content and evaluate cleanup status.",
+          "icon": "17.png"
+        },
+        {
+          "name": "Delete Family",
+          "desc": "Scan all models in the active 3D view and remove selected families.",
+          "icon": "19.png"
+        },
+        {
+          "name": "Convert Family",
+          "desc": "Convert Model In-Place elements into loadable families and keep their original position.",
+          "icon": "5.png"
+        },
+        {
+          "name": "Replace MIP",
+          "desc": "Replace non-convertible Model In-Place elements by loading families and placing them at the correct location.",
+          "icon": "8.png"
+        },
+        {
+          "name": "Lines to Profile",
+          "desc": "Turn the selected lines into a profile family and load it into the project.",
+          "icon": "79.png"
+        },
+        {
+          "name": "Place Family On Surface",
+          "desc": "Align elements to multiple surfaces without assigning a Host to elements.",
+          "icon": "51.png"
+        },
+        {
+          "name": "Families On Path",
+          "desc": "Place family instances along selected model or detail curves.",
+          "icon": "51.png"
+        },
+        {
+          "name": "Replace Family",
+          "desc": "Replace family types visible in the current 3D view.",
+          "icon": "65.png"
+        },
+        {
+          "name": "Type Manager",
+          "desc": "Manage approved Revit types and place them directly from a shared library.",
+          "icon": "11_Export.png"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "info": "Model from CAD, modify elements, interiors, doors and pipes.",
+      "tools": [
+        {
+          "name": "Create Walls",
+          "desc": "Create walls automatically from imported CAD lines.",
+          "icon": "20.png"
+        },
+        {
+          "name": "Create Slabs from CAD",
+          "desc": "Create Revit floors automatically from closed CAD boundaries.",
+          "icon": "69.png"
+        },
+        {
+          "name": "Split Elements",
+          "desc": "Split a multi-boundary floor, ceiling, or toposolid into separate elements.",
+          "icon": "63.png"
+        },
+        {
+          "name": "Split By Line",
+          "desc": "Split a floor, ceiling, or toposolid using a drawn Model Line or Detail Line.",
+          "icon": "63.png"
+        },
+        {
+          "name": "Merge Elements",
+          "desc": "Merge multiple separate floors, ceilings, or toposolids into one element.",
+          "icon": "64.png"
+        },
+        {
+          "name": "Edit Wall In Place",
+          "desc": "Freeform editing of the Top or Bottom face of the wall.",
+          "icon": "78.png"
+        },
+        {
+          "name": "Cut Wall End",
+          "desc": "Cut the end of a wall at an angle, along a line.",
+          "icon": "CutWallEnd.png"
+        },
+        {
+          "name": "Room Audit",
+          "desc": "Check current room heights and automatically update them to correct values.",
+          "icon": "18.png"
+        },
+        {
+          "name": "Door Schedule",
+          "desc": "Create plan and elevation views of doors and place them on sheets.",
+          "icon": "11_Automation.png"
+        },
+        {
+          "name": "Door Assembly",
+          "desc": "Create assembly views of doors and place them on sheets.",
+          "icon": "11_Automation.png"
+        },
+        {
+          "name": "Door Legend",
+          "desc": "Create door legend views from door types and place them on sheets.",
+          "icon": "11_Automation.png"
+        },
+        {
+          "name": "Create Pipes From AutoCAD",
+          "desc": "Automatically create Revit pipes from AutoCAD linework.",
+          "icon": "25.png"
+        },
+        {
+          "name": "Pipe By Elevation",
+          "desc": "Create pipes by picking a route line and entering elevations at selected points.",
+          "icon": "41.png"
+        },
+        {
+          "name": "Resolve Pipe Clash",
+          "desc": "Resolve pipe clashes by creating an offset bypass around the selected tee.",
+          "icon": "27.png"
+        }
+      ]
+    },
+    {
+      "id": "landscape",
+      "title": "Landscape",
+      "info": "Floor shapes, toposolids and surface export.",
+      "tools": [
+        {
+          "name": "Snap Floor",
+          "desc": "Adjust and align floors to the correct level or reference.",
+          "icon": "45.png"
+        },
+        {
+          "name": "Drape Slab to Element",
+          "desc": "Drape a Floor or Roof to the surface of another element.",
+          "icon": "56.png"
+        },
+        {
+          "name": "Slope Floor",
+          "desc": "Create or modify the slope of a selected floor.",
+          "icon": "59.png"
+        },
+        {
+          "name": "Edit edge Slope",
+          "desc": "Modify floor slab edge elevations.",
+          "icon": "47.png"
+        },
+        {
+          "name": "Match Edge",
+          "desc": "Match slab edge elevations between floors.",
+          "icon": "46.png"
+        },
+        {
+          "name": "Floor to Toposolid",
+          "desc": "Convert selected Floor to Toposolid.",
+          "icon": "49.png"
+        },
+        {
+          "name": "Toposolid to Floor",
+          "desc": "Convert selected Toposolid to Floor.",
+          "icon": "50.png"
+        },
+        {
+          "name": "Topo by edge",
+          "desc": "Create Toposolid from points, edges, or connected model lines.",
+          "icon": "52.png"
+        },
+        {
+          "name": "Smooth Topo",
+          "desc": "Resample and smooth existing Toposolid points by spacing.",
+          "icon": "54.png"
+        },
+        {
+          "name": "Set Line",
+          "desc": "Set elevation for selected model curves / contour lines.",
+          "icon": "53.png"
+        },
+        {
+          "name": "Export LandXML",
+          "desc": "Export selected Revit surfaces to a LandXML TIN surface.",
+          "icon": "67.png"
+        }
+      ]
+    },
+    {
+      "id": "annotation-data",
+      "title": "Annotation & Data",
+      "info": "Dimensions, tags, filters, parameters and renaming.",
+      "tools": [
+        {
+          "name": "Auto Dim",
+          "desc": "Dimension grids and levels, walls, wall openings or room clear sizes.",
+          "icon": "39.png"
+        },
+        {
+          "name": "Flip Dim Witness",
+          "desc": "Flip the witness line tails of dimensions to the other side of the dimension line.",
+          "icon": "FlipDimWitness.png"
+        },
+        {
+          "name": "Dimension Check",
+          "desc": "Find typed-over, duplicate and overlapping dimensions.",
+          "icon": "DimensionCheck.png"
+        },
+        {
+          "name": "Auto-Tag Elements",
+          "desc": "Automatically tag elements based on defined conditions.",
+          "icon": "58.png"
+        },
+        {
+          "name": "Auto Tag Multi",
+          "desc": "Create one multi-reference tag and draw connection lines between selected elements.",
+          "icon": "57.png"
+        },
+        {
+          "name": "Align Elements",
+          "desc": "Align tags, spot elevations, text notes, markers, symbols and any movable element to a base element.",
+          "icon": "57.png"
+        },
+        {
+          "name": "Filled Region",
+          "desc": "Create filled regions from the boundaries of selected floors, ceilings or roofs, with a chosen boundary line style.",
+          "icon": "FilledRegion.png"
+        },
+        {
+          "name": "Add to Filter",
+          "desc": "Add picked elements, also from links, to a new or existing view filter.",
+          "icon": "AddToFilter.png"
+        },
+        {
+          "name": "Copy Filters",
+          "desc": "Copy filters or category visibility settings from one view template to many others, or remove filters from many at once.",
+          "icon": "CopyFilters.png"
+        },
+        {
+          "name": "Copy By Pick",
+          "desc": "Copy selected parameter values from elements with values to elements without values.",
+          "icon": "62.png"
+        },
+        {
+          "name": "Copy By View",
+          "desc": "Batch copy parameter values for all visible elements of a chosen category in the current 3D View.",
+          "icon": "61.png"
+        },
+        {
+          "name": "Set Value From Room",
+          "desc": "Set parameter value from room number or room name in the active plan view.",
+          "icon": "44.png"
+        },
+        {
+          "name": "Set Value For Parameter",
+          "desc": "Set a parameter to a value, or copy it from another parameter of the same element.",
+          "icon": "80.png"
+        },
+        {
+          "name": "Set Values",
+          "desc": "Automatically set parameter values for selected elements.",
+          "icon": "40.png"
+        },
+        {
+          "name": "Asset Data Fill",
+          "desc": "Fill asset parameters by family, level, and custom input.",
+          "icon": "43.png"
+        },
+        {
+          "name": "Batch Rename",
+          "desc": "Rename views, sheets, types, levels, grids and rooms in one go.",
+          "icon": "BatchRename.png"
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "title": "Drawing",
+      "info": "Sheets, views, revisions, grids and cleanup.",
+      "tools": [
+        {
+          "name": "Create Sheets",
+          "desc": "Automatically create sheets based on project MIDP standards.",
+          "icon": "11.png"
+        },
+        {
+          "name": "Create Views",
+          "desc": "Automatically generate views based on project requirements.",
+          "icon": "14.png"
+        },
+        {
+          "name": "Place Views",
+          "desc": "Automatically place views onto sheets.",
+          "icon": "13.png"
+        },
+        {
+          "name": "Export PDF / DWG",
+          "desc": "Batch export sheets and views to PDF and DWG, with the title block logo.",
+          "icon": "SheetExport.png"
+        },
+        {
+          "name": "Drawing QC",
+          "desc": "Check the drawings of the project and list the problems in a dockable pane.",
+          "icon": "10.png"
+        },
+        {
+          "name": "Grid / Level Control",
+          "desc": "Set grid and level bubbles and extents in many views at once.",
+          "icon": "GridLevelControl.png"
+        },
+        {
+          "name": "View / Sheet Cleanup",
+          "desc": "Find and delete unused views, sheets, view templates and filters.",
+          "icon": "ViewCleanup.png"
+        },
+        {
+          "name": "Hide Sync",
+          "desc": "Copy the elements hidden with Hide in View > Elements from one view to other views.",
+          "icon": "ViewCleanup.png"
+        },
+        {
+          "name": "Hide CAD",
+          "desc": "Instantly toggle Temporary Hide / Unhide for all CAD imports and links in the active view.",
+          "icon": "HideCad.png"
+        },
+        {
+          "name": "Hide Point Cloud",
+          "desc": "Instantly toggle Temporary Hide / Unhide for all Point Clouds in the active view.",
+          "icon": "HidePointCloud.png"
+        },
+        {
+          "name": "Workset Manager",
+          "desc": "Create and rename worksets, move elements between them and control their visibility.",
+          "icon": "WorksetManager.png"
+        },
+        {
+          "name": "Transfer Template",
+          "desc": "Transfer View Templates, legends, sections or elevations from another open Revit project into the active project.",
+          "icon": "68.png"
+        },
+        {
+          "name": "Transfer Standards",
+          "desc": "Copy ticked line styles, patterns, materials, types and families from another open project.",
+          "icon": "TransferStandards.png"
+        },
+        {
+          "name": "Revision Manager",
+          "desc": "Manage revisions on sheets and revision clouds.",
+          "icon": "RevisionManager.png"
+        }
+      ]
+    },
+    {
+      "id": "point-cloud",
+      "title": "Point Cloud",
+      "info": "Scan-to-BIM: model MEP and structure on a point cloud.",
+      "tools": [
+        {
+          "name": "Place Pipes",
+          "desc": "Create pipes by picking points on a point cloud.",
+          "icon": "30.png"
+        },
+        {
+          "name": "Place Ducts",
+          "desc": "Create ducts by picking points on a point cloud.",
+          "icon": "31.png"
+        },
+        {
+          "name": "Place Conduits",
+          "desc": "Create conduits by picking points on a point cloud.",
+          "icon": "32.png"
+        },
+        {
+          "name": "Pipe Fitting",
+          "desc": "Create pipe fitting from point cloud.",
+          "icon": "34.png"
+        },
+        {
+          "name": "Duct Fitting",
+          "desc": "Create duct fitting from point cloud.",
+          "icon": "35.png"
+        },
+        {
+          "name": "Conduit Fitting",
+          "desc": "Create conduit fitting from point cloud.",
+          "icon": "36.png"
+        },
+        {
+          "name": "Scan Point",
+          "desc": "Model walls, floors, ceilings, roofs, doors and windows from a point cloud.",
+          "icon": "81.png"
+        },
+        {
+          "name": "Fit Structural Element",
+          "desc": "Model a scanned steel beam or column with two clicks on the point cloud.",
+          "icon": "74.png"
+        },
+        {
+          "name": "Level",
+          "desc": "Create a level at the height of a scanned floor or top of steel.",
+          "icon": "71.png"
+        },
+        {
+          "name": "Beam",
+          "desc": "Fit structural framing on the point cloud.",
+          "icon": "72.png"
+        },
+        {
+          "name": "Column",
+          "desc": "Fit structural columns on the point cloud.",
+          "icon": "73.png"
+        },
+        {
+          "name": "Stair",
+          "desc": "Create a straight stair from a scanned stair with four clicks.",
+          "icon": "71.png"
+        },
+        {
+          "name": "Align Structural",
+          "desc": "Straighten and connect the modelled beams and columns.",
+          "icon": "75.png"
+        },
+        {
+          "name": "Load Families",
+          "desc": "Load structural framing and column families from the Revit library.",
+          "icon": "76.png"
+        },
+        {
+          "name": "Smart Point Cloud",
+          "desc": "AI point cloud recognition and smart category control.",
+          "icon": "36.png"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "info": "Live pricing and design aids used while drawing.",
+      "tools": [
+        {
+          "name": "Live Estimate",
+          "desc": "Price the model while you draw it and make the quotation.",
+          "icon": "LiveEstimate.png"
+        },
+        {
+          "name": "Ruler",
+          "desc": "Show the Lu Ban feng shui rulers and check the dimensions against them.",
+          "icon": "LuBanRuler.png"
+        },
+        {
+          "name": "Teach Board",
+          "desc": "Open a drawing board for teaching, with a grid, rulers and drawing tools.",
+          "icon": "TeachBoard.png"
+        }
+      ]
+    }
+  ]
+}

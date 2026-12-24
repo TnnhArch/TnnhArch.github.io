@@ -280,56 +280,64 @@
     ========================================================== -->
     <section id="tools" class="page-section tools-section">
       <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">04 / BIM TOOLKIT</span>
-          <h2>pyBIM — Revit Automation Suite</h2>
-          <p class="section-lead">
-            Custom Autodesk Revit add-in suite and AI-assisted BIM workflow toolkit developed by TnnhArch.
-          </p>
+        <div class="section-head-row pybim-head">
+          <div>
+            <span class="section-kicker">04 / BIM TOOLKIT</span>
+            <h2>pyBIM — Revit Automation Suite</h2>
+            <p class="section-lead">
+              Custom Autodesk Revit add-in suite engineered with C#/.NET, WPF, and an MCP Bridge for AI-assisted BIM workflows.
+            </p>
+          </div>
+          <a href="https://github.com/TnnhArch/pyBIM-releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            GitHub Releases ↗
+          </a>
         </div>
 
-        <article class="feature-card highlight-card pybim-spotlight">
-          <div class="pybim-main">
-            <div class="card-meta">
-              <span class="badge">Flagship Toolkit • Autodesk Revit Add-in</span>
-              <a href="https://github.com/TnnhArch/pyBIM-releases" target="_blank" rel="noopener noreferrer" class="card-link">GitHub Releases ↗</a>
-            </div>
-            <h3>pyBIM — Revit Automation Suite &amp; MCP Bridge</h3>
-            <p>
-              A modular Autodesk Revit add-in ecosystem engineered with C#/.NET and WPF to accelerate day-to-day
-              BIM production — paired with an integrated Model Context Protocol (MCP) Bridge for AI-assisted
-              modeling, family creation, view &amp; filter management, clash detection, and batch parameter operations.
-            </p>
-            <div class="tags">
-              <span>C# / .NET</span>
-              <span>Autodesk Revit API</span>
-              <span>WPF / XAML</span>
-              <span>MCP Bridge</span>
-              <span>BIM QA/QC</span>
-              <span>Windows Installer</span>
-            </div>
-            <div class="pybim-actions">
-              <a href="https://github.com/TnnhArch/pyBIM-releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                View pyBIM on GitHub ↗
-              </a>
-            </div>
+        <!-- pyBIM Statistics Strip -->
+        <div class="pybim-stats">
+          <div class="stat-box">
+            <span class="stat-num" id="pybimTotalTools">96</span>
+            <span class="stat-label">Revit Tools</span>
           </div>
+          <div class="stat-box">
+            <span class="stat-num" id="pybimTotalPanels">9</span>
+            <span class="stat-label">Ribbon Panels</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">2022–2026</span>
+            <span class="stat-label">Autodesk Revit</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">MCP + AI</span>
+            <span class="stat-label">Claude / Cursor / Ollama</span>
+          </div>
+        </div>
 
-          <div class="pybim-highlights">
-            <div class="pybim-module">
-              <strong>Modeling &amp; Documentation</strong>
-              <span>Batch element creation, tagging, dimensioning, view filters, and automated sheet workflows.</span>
+        <!-- Full Ribbon Overview Banner -->
+        <div class="ribbon-showcase">
+          <div class="ribbon-bar-header">
+            <div class="ribbon-dots">
+              <span class="r-dot"></span><span class="r-dot"></span><span class="r-dot"></span>
             </div>
-            <div class="pybim-module">
-              <strong>Family &amp; Parameter Tools</strong>
-              <span>Parametric family helpers, batch renaming/renumbering, and model QA/QC checks.</span>
-            </div>
-            <div class="pybim-module">
-              <strong>MCP Bridge for AI</strong>
-              <span>Live bridge connecting AI assistants directly to Autodesk Revit for intelligent BIM automation.</span>
-            </div>
+            <span class="ribbon-title">Autodesk Revit — pyBIM Tab Overview (9 Panels · 96 Tools)</span>
           </div>
-        </article>
+          <div class="ribbon-scroll">
+            <img src="assets/pybim/ribbon.png" alt="pyBIM Autodesk Revit Ribbon Overview — Manage, Inquiry, Library, Architecture, Landscape, Annotation & Data, Drawing, Point Cloud, Design" class="ribbon-img" />
+          </div>
+        </div>
+
+        <!-- Filter Bar + Search -->
+        <div class="pybim-controls">
+          <div id="pybimFilterBar" class="pybim-filters" role="tablist" aria-label="Filter pyBIM tools by panel"></div>
+          <div class="pybim-search-wrap">
+            <input id="pybimSearch" class="pybim-search" type="search" placeholder="Search 96 pyBIM tools..." aria-label="Search pyBIM tools" />
+          </div>
+        </div>
+
+        <!-- Dynamic Tool Catalog Grouped by Panel -->
+        <div id="pybimCatalog" class="pybim-catalog">
+          <p class="section-lead">Loading pyBIM tool catalog...</p>
+        </div>
       </div>
     </section>
   </main>

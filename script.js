@@ -389,7 +389,142 @@
     printCvBtn.addEventListener("click", function () { window.print(); });
   }
 
+  // =========================================================
+  // pyBIM TOOL CATALOG (Dynamic from assets/pybim/tools.json)
+  // =========================================================
+  const pybimCatalogEl = document.getElementById("pybimCatalog");
+  const pybimFilterBar = document.getElementById("pybimFilterBar");
+  const pybimSearch = document.getElementById("pybimSearch");
+  const pybimTotalToolsEl = document.getElementById("pybimTotalTools");
+  const pybimTotalPanelsEl = document.getElementById("pybimTotalPanels");
+
+  const PANEL_COLORS = {
+    manage: "#ef4444",
+    inquiry: "#facc15",
+    library: "#84cc16",
+    architecture: "#14b8a6",
+    landscape: "#ec4899",
+    "annotation-data": "#2563eb",
+    drawing: "#9333ea",
+    "point-cloud": "#f97316",
+    design: "#0ea5e9",
+  };
+
+  let pybimData = null;
+  let activePanelFilter = "all";
+  let searchQuery = "";
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderPybimFilters() {
+    if (!pybimData || !pybimFilterBar) return;
+    let html = `<button type="button" class="filter-pill ${activePanelFilter === "all" ? "active" : ""}" data-panel="all">
+      <span>All</span><span class="pill-count">${pybimData.totalTools}</span>
+    </button>`;
+
+    pybimData.panels.forEach(function (panel) {
+      const color = PANEL_COLORS[panel.id] || "#9ca3af";
+      const isActive = activePanelFilter === panel.id;
+      html += `<button type="button" class="filter-pill ${isActive ? "active" : ""}" data-panel="${escapeHtml(panel.id)}">
+        <span class="pill-dot" style="background:${color}"></span>
+        <span>${escapeHtml(panel.title)}</span>
+        <span class="pill-count">${panel.tools.length}</span>
+      </button>`;
+    });
+
+    pybimFilterBar.innerHTML = html;
+    pybimFilterBar.querySelectorAll(".filter-pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activePanelFilter = btn.getAttribute("data-panel");
+        renderPybimFilters();
+        renderPybimCatalog();
+      });
+    });
+  }
+
+  function renderPybimCatalog() {
+    if (!pybimData || !pybimCatalogEl) return;
+    const q = searchQuery.trim().toLowerCase();
+    const groups = [];
+
+    pybimData.panels.forEach(function (panel) {
+      if (activePanelFilter !== "all" && panel.id !== activePanelFilter) return;
+      const filteredTools = panel.tools.filter(function (tool) {
+        if (!q) return true;
+        return (
+          tool.name.toLowerCase().includes(q) ||
+          tool.desc.toLowerCase().includes(q) ||
+          panel.title.toLowerCase().includes(q)
+        );
+      });
+      if (filteredTools.length === 0) return;
+
+      const color = PANEL_COLORS[panel.id] || "#9ca3af";
+      const cardsHtml = filteredTools
+        .map(function (tool) {
+          const iconTag = tool.icon
+            ? `<img class="pybim-tool-icon" src="assets/pybim/img/${encodeURIComponent(tool.icon)}" alt="" loading="lazy" />`
+            : "";
+          return `<div class="pybim-tool-card">
+            ${iconTag}
+            <div class="pybim-tool-text">
+              <strong>${escapeHtml(tool.name)}</strong>
+              <small>${escapeHtml(tool.desc)}</small>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      groups.push(`<div class="pybim-panel-group">
+        <div class="pybim-panel-header">
+          <div class="pybim-panel-title-wrap">
+            <span class="panel-color-bar" style="background:${color}"></span>
+            <h3>${escapeHtml(panel.title)}</h3>
+          </div>
+          <span class="pybim-panel-count">${filteredTools.length} tools</span>
+        </div>
+        <p class="pybim-panel-info">${escapeHtml(panel.info)}</p>
+        <div class="pybim-tool-grid">${cardsHtml}</div>
+      </div>`);
+    });
+
+    pybimCatalogEl.innerHTML =
+      groups.length > 0
+        ? groups.join("")
+        : `<div class="pybim-empty">No pyBIM tools match "${escapeHtml(searchQuery)}".</div>`;
+  }
+
+  function loadPybimCatalog() {
+    if (!pybimCatalogEl) return;
+    fetch("assets/pybim/tools.json")
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        pybimData = data;
+        if (pybimTotalToolsEl) pybimTotalToolsEl.textContent = String(data.totalTools);
+        if (pybimTotalPanelsEl) pybimTotalPanelsEl.textContent = String(data.totalPanels);
+        renderPybimFilters();
+        renderPybimCatalog();
+      })
+      .catch(function () {
+        pybimCatalogEl.innerHTML = '<div class="pybim-empty">Unable to load pyBIM tool catalog.</div>';
+      });
+  }
+
+  if (pybimSearch) {
+    pybimSearch.addEventListener("input", function () {
+      searchQuery = pybimSearch.value;
+      renderPybimCatalog();
+    });
+  }
+
   // Init
   buildThumbnails();
   buildFlipbook(0);
+  loadPybimCatalog();
 })();
