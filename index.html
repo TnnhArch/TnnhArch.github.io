@@ -38,66 +38,279 @@
 
   <main>
     <!-- =========================================================
-         SECTION 1: CV (TOP)
+         SECTION 1: CV & COVER LETTER (2-PAGE EDITORIAL SPREAD)
     ========================================================== -->
     <section id="cv" class="page-section cv-section">
-      <div class="container">
-        <div class="cv-hero">
-          <div class="cv-hero-left">
-            <span class="section-kicker">01 / CURRICULUM VITAE</span>
-            <h1>Truong Nguyen Ngoc Hoang</h1>
-            <p class="cv-role">Architect &amp; BIM Software Developer · Ho Chi Minh City, Vietnam</p>
-            <p class="cv-summary">
-              Architecture graduate from the <strong>University of Architecture Ho Chi Minh City (2019–2024)</strong>.
-              Bridging architectural design and computational engineering — specializing in BIM production,
-              Autodesk Revit API (C#/.NET), Python automation, Scan-to-BIM point clouds, and AI/MCP workflows.
-            </p>
-            <div class="cv-actions">
-              <a href="#portfolio" class="btn btn-primary">Read Portfolio ↓</a>
-              <button id="printCvBtn" class="btn btn-outline" type="button">Print / Save CV PDF</button>
-              <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
-            </div>
+      <div class="cv-outer">
+        <div class="cv-top-bar">
+          <div>
+            <span class="section-kicker">01 / CURRICULUM VITAE &amp; COVER LETTER</span>
+            <h1 class="cv-page-title">Truong Nguyen Ngoc Hoang</h1>
+            <p class="cv-page-sub">Architect &amp; BIM Software Developer · Ho Chi Minh City, Vietnam · 2-Page Print-Ready Spread</p>
           </div>
-
-          <aside class="cv-contact-card">
-            <div class="card-title">Personal Info &amp; Contact</div>
-            <div class="info-list">
-              <div><span>Full Name</span><strong>Truong Nguyen Ngoc Hoang</strong></div>
-              <div><span>Date of Birth</span><strong>April 06, 2001</strong></div>
-              <div><span>Hometown</span><strong>Quang Nam, Vietnam</strong></div>
-              <div><span>Email</span><strong><a href="mailto:hoang.truongarch@gmail.com">hoang.truongarch@gmail.com</a></strong></div>
-              <div><span>Alt Email</span><strong><a href="mailto:hoang.truongnguyenngockts@gmail.com">hoang.truongnguyenngockts@gmail.com</a></strong></div>
-              <div><span>Phone</span><strong><a href="tel:+84336268521">(+84) 336 268 521</a></strong></div>
-              <div><span>GitHub</span><strong><a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">github.com/TnnhArch ↗</a></strong></div>
-            </div>
-          </aside>
+          <div class="cv-actions">
+            <a href="#portfolio" class="btn btn-primary">Read Portfolio ↓</a>
+            <button id="printCvBtn" class="btn btn-outline" type="button">Print / Save 2-Page CV (PDF)</button>
+            <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+          </div>
         </div>
 
-        <div class="cv-columns">
-          <div class="cv-card">
-            <h3>Education</h3>
-            <div class="cv-entry">
-              <span class="cv-date">2019 – 2024</span>
-              <h4>University of Architecture Ho Chi Minh City (UAH)</h4>
-              <p>Bachelor of Architecture — Architectural Design, Spatial Systems &amp; Digital Fabrication.</p>
-            </div>
-          </div>
+        <div class="cv-spread">
+          <!-- ==================== SHEET 1: RESUME / CV ==================== -->
+          <article class="cv-sheet cv-sheet-resume" aria-label="Curriculum Vitae — Page 1">
+            <header class="sheet-header">
+              <div class="sheet-name">HOANG TRUONG</div>
+              <div class="sheet-subtitle">ARCHITECT · BIM &amp; TOOL DEVELOPER</div>
 
-          <div class="cv-card">
-            <h3>Core Competencies</h3>
-            <div class="skill-chips">
-              <span>Autodesk Revit</span>
-              <span>Revit API (C# / .NET)</span>
-              <span>WPF / XAML</span>
-              <span>Python Automation</span>
-              <span>Scan-to-BIM / Point Cloud</span>
-              <span>MCP &amp; AI Tooling</span>
-              <span>Architectural Design</span>
-              <span>AutoCAD / Rhino</span>
-              <span>HTML / CSS / JavaScript</span>
-              <span>Git &amp; CI/CD</span>
+              <div class="sheet-contact-row">
+                <div class="sheet-contact-left">
+                  <div><a href="tel:+84336268521">(+84) 336 268 521</a></div>
+                  <div><a href="mailto:hoang.truongarch@gmail.com">hoang.truongarch@gmail.com</a></div>
+                  <div>Binh Thanh, HCMC</div>
+                </div>
+
+                <div class="sheet-avatar-wrap">
+                  <img src="assets/cv/avatar.jpg" alt="Truong Nguyen Ngoc Hoang" class="sheet-avatar" />
+                </div>
+
+                <div class="sheet-contact-right">
+                  <div>Truong Nguyen Ngoc Hoang</div>
+                  <div>06/04/2001</div>
+                  <div><a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">github.com/TnnhArch</a></div>
+                </div>
+              </div>
+            </header>
+
+            <div class="sheet-body">
+              <!-- LEFT COLUMN (Right-Aligned) -->
+              <div class="sheet-col-left">
+                <section class="sheet-block">
+                  <h2 class="sheet-heading">PROFILE</h2>
+                  <p class="sheet-text">
+                    Architecture graduate and BIM Software Developer bridging architectural design with computational engineering. Experienced in international BIM production (Architecture, Luxury Interior Design, Landscape) alongside developing custom Autodesk Revit add-ins (C#/.NET, Python) and AI/MCP automation workflows. Self-motivated, detail-oriented, and thrives under tight project schedules.
+                  </p>
+                </section>
+
+                <section class="sheet-block">
+                  <h2 class="sheet-heading">EDUCATION</h2>
+                  <div class="sheet-date">2019 – 2024</div>
+                  <div class="sheet-item-title">Bachelor's Degree of Architecture</div>
+                  <div class="sheet-text">
+                    University of Architecture Ho Chi Minh City<br />
+                    District 3, Ho Chi Minh City, Vietnam<br />
+                    Final grade: 3.24/4.0 · Very Good Degree
+                  </div>
+                </section>
+
+                <section class="sheet-block">
+                  <h2 class="sheet-heading">EXTRA ACTIVITIES</h2>
+                  <div class="sheet-date">10/2023 – 01/2024</div>
+                  <div class="sheet-item-title">Workshop BIM / AGOHub</div>
+                  <div class="sheet-text">
+                    Methods and Techniques for Applying ISO 19650 to Buildings in Vietnam
+                  </div>
+                </section>
+
+                <section class="sheet-block">
+                  <h2 class="sheet-heading">SKILLS</h2>
+                  <div class="sheet-skill-group">Professional</div>
+                  <ul class="sheet-skills-list">
+                    <li><span>Revit</span><span class="skill-bar"><i style="width:95%"></i></span></li>
+                    <li><span>Revit API (C#)</span><span class="skill-bar"><i style="width:88%"></i></span></li>
+                    <li><span>Python / AI-MCP</span><span class="skill-bar"><i style="width:88%"></i></span></li>
+                    <li><span>Dynamo</span><span class="skill-bar"><i style="width:82%"></i></span></li>
+                    <li><span>AutoCAD</span><span class="skill-bar"><i style="width:86%"></i></span></li>
+                    <li><span>ArchiCAD</span><span class="skill-bar"><i style="width:78%"></i></span></li>
+                    <li><span>3ds Max / V-Ray</span><span class="skill-bar"><i style="width:72%"></i></span></li>
+                    <li><span>SketchUp / Lumion</span><span class="skill-bar"><i style="width:74%"></i></span></li>
+                    <li><span>Photoshop / InDesign</span><span class="skill-bar"><i style="width:80%"></i></span></li>
+                  </ul>
+
+                  <div class="sheet-skill-group">Personal</div>
+                  <ul class="sheet-skills-list">
+                    <li><span>Teamwork</span><span class="skill-bar"><i style="width:90%"></i></span></li>
+                    <li><span>Problem Solving</span><span class="skill-bar"><i style="width:92%"></i></span></li>
+                    <li><span>Research &amp; R&amp;D</span><span class="skill-bar"><i style="width:94%"></i></span></li>
+                    <li><span>Hard Working</span><span class="skill-bar"><i style="width:95%"></i></span></li>
+                  </ul>
+                </section>
+              </div>
+
+              <!-- RIGHT COLUMN (Left-Aligned) -->
+              <div class="sheet-col-right">
+                <section class="sheet-block">
+                  <h2 class="sheet-heading">EXPERIENCE</h2>
+
+                  <div class="sheet-exp-item sheet-exp-featured">
+                    <div class="sheet-date">10/2024 – Present</div>
+                    <div class="sheet-item-title">BIM Architect &amp; BIM Tool Developer</div>
+                    <div class="sheet-location">Ho Chi Minh City, Vietnam · International Projects &amp; R&amp;D</div>
+                    <ul class="sheet-bullets">
+                      <li>Delivered international multi-discipline BIM projects across Dubai &amp; GCC with <strong>JT &amp; Partners (JTP)</strong> and <strong>HBA</strong>: Architecture (<em>The HUB AWR, Grova 2</em>), Interior Design (<em>Motorsport, Canal 3, Superblock 04, Amali Canal, HOS4 &amp; HOS5</em>), and Landscape BIM (<em>Hilltop, YEN Wadi</em>).</li>
+                      <li>Engineered <strong>pyBIM</strong> — a 96-tool Autodesk Revit automation suite (C#/.NET, WPF, Python, Revit 2022–2027) spanning Modeling, Toposolid Landscape, Annotation, Point Cloud &amp; Drawing QA.</li>
+                      <li>Built <strong>AI &amp; MCP (Model Context Protocol)</strong> workflows integrating Revit with Claude, Cursor &amp; Ollama for AI-assisted modeling, Scan-to-BIM point cloud processing, and automated documentation.</li>
+                    </ul>
+                  </div>
+
+                  <div class="sheet-exp-item">
+                    <div class="sheet-date">02/2024 – 10/2024</div>
+                    <div class="sheet-item-title">Freelance Furniture / cotswoldco.com</div>
+                    <div class="sheet-location">Binh Thanh District, Ho Chi Minh City, Vietnam</div>
+                    <ul class="sheet-bullets">
+                      <li>Created detailed 3ds Max furniture models from CAD drawings</li>
+                      <li>Rendered photorealistic product visualizations using 3ds Max &amp; V-Ray</li>
+                    </ul>
+                  </div>
+
+                  <div class="sheet-exp-item">
+                    <div class="sheet-date">06/2022 – 06/2023</div>
+                    <div class="sheet-item-title">Intern Full-time / Vertical Studio</div>
+                    <div class="sheet-location">District 2, Ho Chi Minh City, Vietnam</div>
+                    <ul class="sheet-bullets">
+                      <li>Built Revit BIM models from CAD drawings &amp; parametric families</li>
+                      <li>Prepared drawing layouts and project documentation exports</li>
+                    </ul>
+                  </div>
+
+                  <div class="sheet-exp-item">
+                    <div class="sheet-date">03/2022 – 06/2022</div>
+                    <div class="sheet-item-title">Architecture Intern / A8 Studio</div>
+                    <div class="sheet-location">District 2, Ho Chi Minh City, Vietnam</div>
+                    <ul class="sheet-bullets">
+                      <li>Created parametric Revit families &amp; coordinated drawing documentation</li>
+                    </ul>
+                  </div>
+
+                  <div class="sheet-exp-item">
+                    <div class="sheet-date">08/2021 – 12/2021</div>
+                    <div class="sheet-item-title">Architecture Intern / Creative Architects</div>
+                    <div class="sheet-location">Binh Thanh District, Ho Chi Minh City, Vietnam</div>
+                    <ul class="sheet-bullets">
+                      <li>Crafted physical architectural models for residential &amp; public projects</li>
+                    </ul>
+                  </div>
+                </section>
+
+                <section class="sheet-block">
+                  <h2 class="sheet-heading">SELECTED PROJECTS</h2>
+                  <div class="sheet-proj-item">
+                    <div class="sheet-item-title">International BIM (JTP · HBA · GCC) &amp; pyBIM Suite</div>
+                    <div class="sheet-text">ARC: The HUB AWR, Grova 2 · ID: Motorsport, Canal 3, SP4, Amali Canal, HOS4/5 · Landscape: Hilltop, YEN Wadi · Tooling: pyBIM (96 Revit tools + AI/MCP)</div>
+                  </div>
+                  <div class="sheet-proj-item">
+                    <div class="sheet-item-title">The Gió Riverside / An Gia Group</div>
+                    <div class="sheet-text">DT16 Street, Binh An Ward, Di An City, Vietnam · 3.7 ha, 3,200 apartments</div>
+                  </div>
+                  <div class="sheet-proj-item">
+                    <div class="sheet-item-title">Celadon City Diamond A6 / Gamuda Land</div>
+                    <div class="sheet-text">68 N1 Street, Son Ky Ward, Tan Phu District, HCMC · 82.5 ha, 8,577 apartments</div>
+                  </div>
+                </section>
+
+                <section class="sheet-block sheet-refs-block">
+                  <h2 class="sheet-heading">REFERENCES</h2>
+                  <div class="sheet-refs-grid">
+                    <div class="sheet-ref-item">
+                      <div class="sheet-item-title">Nguyen Tuan Anh</div>
+                      <div class="sheet-text">Founder / AGOHub<br />team@agohub.com</div>
+                    </div>
+                    <div class="sheet-ref-item">
+                      <div class="sheet-item-title">Nghia Nguyen</div>
+                      <div class="sheet-text">Partner + Interior Director / Vertical Studio<br />Nghia@vertical-studio.com</div>
+                    </div>
+                    <div class="sheet-ref-item">
+                      <div class="sheet-item-title">Bui The Long</div>
+                      <div class="sheet-text">CEO / Creative Architects<br />buithelong.cta@gmail.com</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <!-- ==================== SHEET 2: GENERAL COVER LETTER ==================== -->
+          <article class="cv-sheet cv-sheet-letter" aria-label="Cover Letter — Page 2">
+            <header class="sheet-header">
+              <div class="sheet-name">HOANG TRUONG</div>
+              <div class="sheet-subtitle">ARCHITECT · BIM &amp; TOOL DEVELOPER</div>
+
+              <div class="sheet-contact-row">
+                <div class="sheet-contact-left">
+                  <div><a href="tel:+84336268521">(+84) 336 268 521</a></div>
+                  <div><a href="mailto:hoang.truongarch@gmail.com">hoang.truongarch@gmail.com</a></div>
+                  <div>Binh Thanh, HCMC</div>
+                </div>
+
+                <div class="sheet-avatar-wrap">
+                  <img src="assets/cv/avatar.jpg" alt="Truong Nguyen Ngoc Hoang" class="sheet-avatar" />
+                </div>
+
+                <div class="sheet-contact-right">
+                  <div>Truong Nguyen Ngoc Hoang</div>
+                  <div>06/04/2001</div>
+                  <div><a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">github.com/TnnhArch</a></div>
+                </div>
+              </div>
+            </header>
+
+            <div class="sheet-body sheet-body-letter">
+              <!-- LEFT COLUMN (Letter Meta, Right-Aligned) -->
+              <div class="sheet-col-left sheet-letter-meta">
+                <div class="letter-meta-group">
+                  <div class="letter-meta-label">To:</div>
+                  <div class="sheet-item-title">Hiring Manager &amp; Leadership Team</div>
+                  <div class="sheet-text">Architecture, BIM &amp; Design Technology</div>
+                </div>
+
+                <div class="letter-meta-group">
+                  <div class="letter-meta-label">From:</div>
+                  <div class="sheet-item-title">Hoang Truong</div>
+                  <div class="sheet-text">Architect · BIM &amp; Tool Developer</div>
+                </div>
+
+                <div class="letter-meta-group">
+                  <div class="letter-meta-label">Portfolio &amp; Code:</div>
+                  <div class="sheet-text">
+                    <a href="https://tnnharch.github.io" target="_blank" rel="noopener noreferrer">tnnharch.github.io</a><br />
+                    <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">github.com/TnnhArch</a>
+                  </div>
+                </div>
+
+                <div class="letter-meta-group">
+                  <div class="letter-meta-label">Location:</div>
+                  <div class="sheet-item-title">Ho Chi Minh City, Vietnam</div>
+                  <div class="sheet-text">Open to On-site · Hybrid · Remote</div>
+                </div>
+              </div>
+
+              <!-- RIGHT COLUMN (Cover Letter Body, Left-Aligned) -->
+              <div class="sheet-col-right sheet-letter-content">
+                <h2 class="sheet-heading">COVER LETTER</h2>
+                <div class="letter-salutation">Dear Hiring Team,</div>
+
+                <div class="letter-paragraphs">
+                  <p>
+                    I am writing to express my strong interest in contributing to your team as an Architect, BIM Specialist, and BIM Software Developer. Holding a Bachelor of Architecture from the University of Architecture Ho Chi Minh City (2019–2024), I combine a solid architectural design foundation with hands-on international BIM production and custom software engineering.
+                  </p>
+                  <p>
+                    Since October 2024, I have participated in international multi-discipline BIM projects across Dubai and the GCC — collaborating with global design consultancies including JT &amp; Partners (JTP) and HBA on Architecture (<em>The HUB AWR, Grova 2</em>), Luxury Interior Design (<em>Motorsport, Canal 3, Superblock 04, Amali Canal, HOS4 &amp; HOS5</em>), and Landscape BIM (<em>Hilltop, YEN Wadi</em>). Through these projects, I have refined my ability to deliver LOD 350–400 Revit models, parametric families, Toposolid site grading, and coordinated construction documentation to strict international standards.
+                  </p>
+                  <p>
+                    Beyond modeling and documentation, I focus on elevating team productivity through engineering and AI. I designed and built <strong>pyBIM</strong> — a custom 96-tool Autodesk Revit automation suite (C#/.NET, WPF, Python) supporting Revit 2022–2027 — alongside <strong>MCP (Model Context Protocol) &amp; AI workflows</strong> that connect Revit with modern AI assistants and Scan-to-BIM point cloud pipelines to automate repetitive tasks and raise drawing quality.
+                  </p>
+                  <p>
+                    I am eager to bring both architectural precision and computational automation to a forward-thinking design and engineering environment. Thank you for taking the time to review my CV, portfolio, and BIM toolkit. I welcome the opportunity to discuss how my skills and experience can add measurable value to your upcoming projects.
+                  </p>
+                </div>
+
+                <div class="letter-signoff">
+                  <div class="letter-regards">Thanks and regards,</div>
+                  <img src="assets/cv/signature.png" alt="Signature of Truong Nguyen Ngoc Hoang" class="letter-signature" />
+                  <div class="letter-signer">Truong Nguyen Ngoc Hoang</div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
