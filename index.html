@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <!-- Sticky Top Navigation (Smooth Scroll Anchor Links) -->
@@ -59,12 +59,6 @@
             <span class="hc-sep">/</span>
             <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">github.com/TnnhArch ↗</a>
           </div>
-
-          <div class="hero-actions">
-            <a href="#cv" class="btn btn-primary">View 2-Page CV ↓</a>
-            <a href="#portfolio" class="btn btn-outline">Portfolio Book ↓</a>
-            <a href="#tools" class="btn btn-outline">pyBIM Toolkit (96 Tools)</a>
-          </div>
         </div>
       </div>
 
@@ -105,12 +99,15 @@
             <p class="cv-page-sub">2-Page Editorial Spread · Print-Ready A4 PDF</p>
           </div>
           <div class="cv-actions">
+            <div class="cv-theme-toggle" role="group" aria-label="CV color mode">
+              <button id="cvModeDark" class="cv-mode-btn active" type="button">Dark</button>
+              <button id="cvModeLight" class="cv-mode-btn" type="button">Light</button>
+            </div>
             <button id="printCvBtn" class="btn btn-primary" type="button">Print / Save 2-Page CV (PDF)</button>
-            <a href="#portfolio" class="btn btn-outline">Read Portfolio ↓</a>
           </div>
         </div>
 
-        <div class="cv-spread">
+        <div id="cvSpread" class="cv-spread">
           <!-- ==================== SHEET 1: RESUME / CV ==================== -->
           <article class="cv-sheet cv-sheet-resume" aria-label="Curriculum Vitae — Page 1">
             <header class="sheet-header">
@@ -775,6 +772,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>

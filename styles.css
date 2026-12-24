@@ -449,7 +449,40 @@ a {
 .cv-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+}
+
+.cv-theme-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.cv-mode-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cv-mode-btn:hover {
+  color: #ffffff;
+}
+
+.cv-mode-btn.active {
+  background: #ffffff;
+  color: #090a0d;
+  font-weight: 600;
 }
 
 /* 2-Page A4 Editorial Spread */
@@ -471,6 +504,59 @@ a {
   flex-direction: column;
   font-size: 11.4px;
   line-height: 1.46;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* CV Light Mode (Classic White Paper / Black Ink) */
+.cv-spread.cv-light-mode .cv-sheet {
+  background: #ffffff;
+  color: #18181b;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.cv-spread.cv-light-mode .sheet-name,
+.cv-spread.cv-light-mode .sheet-heading,
+.cv-spread.cv-light-mode .sheet-item-title,
+.cv-spread.cv-light-mode .letter-salutation,
+.cv-spread.cv-light-mode .letter-signer,
+.cv-spread.cv-light-mode .sheet-bullets strong,
+.cv-spread.cv-light-mode .letter-paragraphs strong {
+  color: #111111;
+}
+
+.cv-spread.cv-light-mode .sheet-subtitle,
+.cv-spread.cv-light-mode .sheet-contact-row,
+.cv-spread.cv-light-mode .sheet-text,
+.cv-spread.cv-light-mode .sheet-date,
+.cv-spread.cv-light-mode .sheet-location,
+.cv-spread.cv-light-mode .sheet-skill-group,
+.cv-spread.cv-light-mode .sheet-skills-list li,
+.cv-spread.cv-light-mode .sheet-bullets,
+.cv-spread.cv-light-mode .letter-paragraphs,
+.cv-spread.cv-light-mode .letter-regards,
+.cv-spread.cv-light-mode .letter-meta-label {
+  color: #3f3f46;
+}
+
+.cv-spread.cv-light-mode .sheet-col-left {
+  border-right-color: #111111;
+}
+
+.cv-spread.cv-light-mode .sheet-avatar-wrap {
+  background: #e4e4e7;
+  border-color: #d4d4d8;
+}
+
+.cv-spread.cv-light-mode .skill-bar {
+  background: #d4d4d8;
+}
+
+.cv-spread.cv-light-mode .skill-bar i {
+  background: #18181b;
+}
+
+.cv-spread.cv-light-mode .letter-signature {
+  filter: contrast(1.1);
 }
 
 .cv-sheet a {
@@ -827,7 +913,7 @@ a {
 
 .viewer-shell {
   position: relative;
-  height: clamp(540px, 78vh, 780px);
+  height: clamp(600px, 84vh, 920px);
   width: var(--page-width);
   margin: 0 auto;
   background: #0d0f14;
@@ -853,7 +939,7 @@ a {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 18px 64px 96px;
+  padding: 12px 10px 84px;
 }
 
 .stage-viewport.is-zoomed {
@@ -2045,17 +2131,49 @@ a {
 
 h1,
 h2,
-h3,
-h4,
 .hero-title,
 .cv-page-title,
 .section-head h2,
-.section-head-row h2,
-.discipline-banner-content h3,
+.section-head-row h2 {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.35rem, 2.15vw, 1.95rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.095em !important;
+  line-height: 1.15 !important;
+}
+
+h3,
+h4,
+.discipline-header h3,
 .real-card-body h4 {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-weight: 600 !important;
-  letter-spacing: 0.09em !important;
+  letter-spacing: 0.08em !important;
+}
+
+.discipline-header h3 {
+  font-size: 1.15rem !important;
+}
+
+.real-card-body h4 {
+  font-size: 0.96rem !important;
+}
+
+.section-kicker,
+.hero-kicker {
+  font-size: 0.74rem !important;
+  letter-spacing: 0.2em !important;
+  font-weight: 300 !important;
+}
+
+.section-lead,
+.hero-lead,
+.discipline-desc,
+.real-card-body p {
+  font-size: 0.92rem !important;
+  font-weight: 300 !important;
+  line-height: 1.7 !important;
+  color: #9ca3af;
 }
 
 .pybim-heading {

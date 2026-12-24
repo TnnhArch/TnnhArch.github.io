@@ -51,6 +51,23 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   if (pageTotal) pageTotal.textContent = String(TOTAL_PAGES);
 
+  // CV Dark / Light Mode Toggle
+  const cvSpread = document.getElementById("cvSpread");
+  const cvModeDark = document.getElementById("cvModeDark");
+  const cvModeLight = document.getElementById("cvModeLight");
+  if (cvSpread && cvModeDark && cvModeLight) {
+    cvModeDark.addEventListener("click", function () {
+      cvSpread.classList.remove("cv-light-mode");
+      cvModeDark.classList.add("active");
+      cvModeLight.classList.remove("active");
+    });
+    cvModeLight.addEventListener("click", function () {
+      cvSpread.classList.add("cv-light-mode");
+      cvModeLight.classList.add("active");
+      cvModeDark.classList.remove("active");
+    });
+  }
+
   function pad2(n) {
     return String(n).padStart(2, "0");
   }
@@ -98,8 +115,8 @@
   }
 
   function computePageDimensions() {
-    const padX = window.innerWidth < 860 ? 24 : 132;
-    const padY = 116;
+    const padX = window.innerWidth < 860 ? 12 : 20;
+    const padY = 96;
     const availW = Math.max(300, stageViewport.clientWidth - padX);
     const availH = Math.max(220, stageViewport.clientHeight - padY);
 
