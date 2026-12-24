@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm Nang AI Toàn Tập — Từ Cơ Bản Đến Multi-Agent &amp; RAG</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --tip-bg: #ecfdf5;
+      --tip-border: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 36px 28px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 1rem;
+    }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .toc h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 20px;
+    }
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 26px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #0f172a;
+      font-size: 1.4rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 8px;
+    }
+    h3 {
+      color: #1e40af;
+      font-size: 1.1rem;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    p { margin: 10px 0; }
+    ul, ol { padding-left: 22px; margin: 10px 0; }
+    li { margin-bottom: 6px; }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.warn {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+    .callout.tip {
+      border-left-color: var(--tip-border);
+      background: var(--tip-bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    code {
+      background: #f1f5f9;
+      color: #be123c;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+      font-size: 0.88rem;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .tree {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.92rem;
+      white-space: pre;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cẩm Nang AI Toàn Tập</h1>
+      <p>Tổng hợp đầy đủ &amp; dễ hiểu: AI, LLM, Token, Hallucination, Agent, Subagent, MCP, RAG, Multi-Agent &amp; Lộ trình học cho ngành Revit/BIM</p>
+    </header>
+
+    <nav class="toc">
+      <h2>Mục Lục</h2>
+      <ol>
+        <li><a href="#s1">AI &amp; LLM là gì? (Cách LLM hoạt động)</a></li>
+        <li><a href="#s2">Token, Context Window &amp; Temperature</a></li>
+        <li><a href="#s3">AI Hallucination (Ảo giác AI)</a></li>
+        <li><a href="#s4">Tools, AI Agent &amp; Subagent</a></li>
+        <li><a href="#s5">MCP (Model Context Protocol)</a></li>
+        <li><a href="#s6">RAG là gì &amp; Cách làm (có code)</a></li>
+        <li><a href="#s7">Cách tự tạo 1 AI Agent bằng Python</a></li>
+        <li><a href="#s8">Kết hợp 3 AI (Claude + ChatGPT + Gemini) &amp; Orca</a></li>
+        <li><a href="#s9">Các khái niệm mở rộng khác về AI</a></li>
+        <li><a href="#s10">AI với nghề Revit/BIM &amp; Lộ trình học</a></li>
+        <li><a href="#s11">Bảng tóm tắt nhanh (Cheat Sheet)</a></li>
+      </ol>
+    </nav>
+
+    <section id="s1">
+      <h2>1. AI &amp; LLM là gì? (Không phải ngôn ngữ lập trình!)</h2>
+      <p><strong>AI (Trí tuệ nhân tạo)</strong> gồm các vòng tròn lồng nhau từ rộng đến hẹp:</p>
+      <ol>
+        <li><strong>AI:</strong> Mọi hệ thống máy tính mô phỏng trí thông minh.</li>
+        <li><strong>Machine Learning (Học máy):</strong> Máy tự học quy luật từ dữ liệu.</li>
+        <li><strong>Deep Learning (Học sâu):</strong> Dùng mạng nơ-ron nhân tạo nhiều lớp.</li>
+        <li><strong>Generative AI (AI tạo sinh):</strong> Tạo nội dung mới (chữ, ảnh, nhạc, video, code).</li>
+        <li><strong>LLM (Large Language Model – Mô hình ngôn ngữ lớn):</strong> Bộ não phía sau ChatGPT, Gemini, Claude, Llama...</li>
+      </ol>
+
+      <div class="callout warn">
+        <strong>Lưu ý hay nhầm:</strong> <strong>Python, C++</strong> là <em>ngôn ngữ lập trình</em> (gạch, xi măng để xây nhà). Còn <strong>LLM</strong> là <em>sản phẩm / bộ não AI</em> đã được xây xong bằng Python/C++ và huấn luyện bằng dữ liệu. Chữ "Language" trong LLM nghĩa là ngôn ngữ tự nhiên của con người (tiếng Việt, tiếng Anh...).
+      </div>
+
+      <h3>Bản chất &amp; cách hoạt động của LLM</h3>
+      <ul>
+        <li>Về mặt vật lý, LLM là một bộ file khổng lồ chứa hàng tỷ con số (<em>trọng số / parameters</em>) nén kiến thức thành quy luật toán học.</li>
+        <li><strong>3 bước huấn luyện:</strong> (1) <em>Pre-training</em> — đọc hàng nghìn tỷ từ để tập đoán chữ tiếp theo → (2) <em>Fine-tuning</em> — học cách làm trợ lý hỏi đáp → (3) <em>RLHF</em> — con người chấm điểm để AI trả lời tử tế, an toàn.</li>
+        <li><strong>Lúc bạn chat:</strong> Câu hỏi được chặt thành <strong>Token</strong> (dãy số) → AI phân tích ngữ cảnh (Attention) → tính xác suất từ tiếp theo → nhả ra từng chữ một theo thời gian thực.</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. Token, Context Window &amp; Temperature</h2>
+      <ul>
+        <li><strong>Token:</strong> Đơn vị mảnh chữ nhỏ nhất AI đọc/viết. Tiếng Anh: 1 token ≈ 0.75 từ. Tiếng Việt có dấu: 1 từ ≈ 1.5–2 tokens. API AI tính phí theo Input token và Output token.</li>
+        <li><strong>Context Window (Cửa sổ ngữ cảnh):</strong> Bộ nhớ ngắn hạn tối đa AI "nhìn thấy" cùng lúc trong 1 cuộc chat (ví dụ 128K, 1M token). Vượt giới hạn này AI sẽ quên phần đầu.</li>
+        <li><strong>Temperature (Nhiệt độ):</strong> Độ ngẫu nhiên khi chọn chữ tiếp theo. Thấp (0–0.3) → chính xác, ổn định (hợp lập trình, toán). Cao (0.7–1.0) → sáng tạo (hợp viết văn, lên ý tưởng).</li>
+      </ul>
+    </section>
+
+    <section id="s3">
+      <h2>3. AI Hallucination (Ảo giác AI)</h2>
+      <p><strong>Hallucination</strong> là hiện tượng AI <strong>bịa ra thông tin sai sự thật</strong> (bịa điều luật, bịa hàm code, sai số liệu) nhưng trình bày cực kỳ tự tin.</p>
+      <ul>
+        <li><strong>Nguyên nhân:</strong> Bản chất LLM là máy dự đoán xác suất chữ hợp lý nhất chứ không phải kho tra cứu sự thật; thiếu dữ liệu mới hoặc câu hỏi mơ hồ.</li>
+        <li><strong>Cách giảm thiểu:</strong> Dùng <strong>RAG</strong> (đưa tài liệu gốc vào), cấp <strong>Tools</strong> (tìm web/đọc file thực tế), yêu cầu trích dẫn nguồn, hạ Temperature và dặn rõ <em>"không biết thì nói không biết"</em>.</li>
+      </ul>
+    </section>
+
+    <section id="s4">
+      <h2>4. Tools, AI Agent &amp; Subagent</h2>
+      <p>LLM thuần giống như <em>"bộ não thiên tài nhốt trong chiếc lọ"</em>. <strong>Tools (Function Calling)</strong> là "tay chân" giúp AI đọc file, chạy code, tìm web, gọi API.</p>
+      <div class="callout">
+        <strong>Công thức 1 AI Agent:</strong><br/>
+        <code>Agent = LLM (Bộ não) + System Prompt (Vai trò) + Tools (Tay chân) + Memory (Bộ nhớ) + Vòng lặp phản hồi</code>
+      </div>
+
+      <h3>Agent chính vs Subagent khác nhau gì?</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th>Agent chính (Orchestrator)</th>
+            <th>Subagent (Tác tử con)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vai trò</strong></td>
+            <td>Chỉ huy trưởng / PM — nói chuyện trực tiếp với bạn, chia việc &amp; tổng hợp.</td>
+            <td>Nhân viên chuyên môn — do Agent chính gọi ra làm 1 việc lẻ rồi báo cáo gọn lại.</td>
+          </tr>
+          <tr>
+            <td><strong>Bộ nhớ (Context)</strong></td>
+            <td>Giữ lịch sử trò chuyện chính với bạn.</td>
+            <td>Chạy ở <strong>bộ nhớ riêng độc lập</strong> — đọc 100 file cũng không làm rác bộ nhớ của Agent chính.</td>
+          </tr>
+          <tr>
+            <td><strong>Model &amp; Tốc độ</strong></td>
+            <td>Thường dùng model xịn nhất (ví dụ: Claude Opus, Gemini Pro).</td>
+            <td>Có thể chạy <strong>song song nhiều con</strong>, dùng model nhỏ/nhanh/rẻ hơn (ví dụ: Claude Sonnet/Haiku, Gemini Flash).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s5">
+      <h2>5. MCP (Model Context Protocol)</h2>
+      <p><strong>MCP</strong> là giao thức chuẩn mở giống như <strong>"cổng USB-C cho AI"</strong>, chuẩn hóa cách kết nối AI Agent với các phần mềm/dữ liệu bên ngoài (GitHub, Database, Slack, Google Drive, Revit...).</p>
+      <ul>
+        <li><strong>MCP Client:</strong> Ứng dụng AI bạn dùng (Antigravity, Claude Desktop, Cursor...).</li>
+        <li><strong>MCP Server:</strong> Cầu nối gắn với phần mềm/dữ liệu, cung cấp 3 thứ: <strong>Tools</strong> (hành động), <strong>Resources</strong> (tài liệu chỉ đọc), và <strong>Prompts</strong> (mẫu lệnh).</li>
+      </ul>
+    </section>
+
+    <section id="s6">
+      <h2>6. RAG là gì &amp; Cách làm</h2>
+      <p><strong>RAG (Retrieval-Augmented Generation)</strong> là kỹ thuật cho AI <strong>"thi mở sách"</strong>: thay vì trả lời bằng trí nhớ cũ, hệ thống tự tìm đúng đoạn liên quan trong kho tài liệu riêng của bạn rồi đưa cho AI đọc để trả lời.</p>
+      <ol>
+        <li><strong>Giai đoạn nạp kho:</strong> Đọc file (PDF/Word/Excel) → Cắt nhỏ (<em>Chunking</em>) → Biến thành vector số (<em>Embedding</em>) → Lưu vào <strong>Vector Database</strong> (ChromaDB, Qdrant, FAISS...).</li>
+        <li><strong>Giai đoạn hỏi đáp:</strong> Câu hỏi đổi thành vector → Tìm 3–5 đoạn gần nghĩa nhất → Nhét vào Prompt gửi LLM trả lời.</li>
+      </ol>
+      <p><strong>Không cần code:</strong> Dùng <strong>NotebookLM</strong> (Google) hoặc <strong>AnythingLLM / Dify</strong> (chạy nội bộ).</p>
+      <p><strong>Tự code Python</strong> (cài <code>pip install chromadb openai</code>):</p>
+<pre><code>import chromadb
+from openai import OpenAI
+
+chroma_client = chromadb.Client()
+collection = chroma_client.create_collection(name="tai_lieu_xay_dung")
+
+tai_lieu = [
+    "Quy định dự án A: Chiều cao lan can ban công tối thiểu là 1.1m.",
+    "Quy định dự án A: Bê tông cột tầng 1-5 dùng mác B35, tầng 6 trở lên dùng B30.",
+    "Quy định đặt tên file Revit: [MaDuAn]_[BoMon]_[Tang]_[PhienBan].rvt."
+]
+collection.add(documents=tai_lieu, ids=["doc1", "doc2", "doc3"])
+
+llm = OpenAI(
+    api_key="DIEN_API_KEY_CUA_BAN",
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+)
+
+def hoi_rag(cau_hoi: str):
+    ket_qua = collection.query(query_texts=[cau_hoi], n_results=2)
+    ngu_canh = "\n- ".join(ket_qua["documents"][0])
+    prompt = f"Chỉ trả lời dựa trên tài liệu sau:\n- {ngu_canh}\n\nCâu hỏi: {cau_hoi}"
+    res = llm.chat.completions.create(
+        model="gemini-2.5-flash",
+        messages=[{"role": "user", "content": prompt}]
+    )
+    print(res.choices[0].message.content)
+
+hoi_rag("Cột tầng 3 dự án A dùng bê tông mác bao nhiêu?")</code></pre>
+    </section>
+
+    <section id="s7">
+      <h2>7. Tự tạo 1 AI Agent thật bằng Python</h2>
+      <p>Cài thư viện: <code>pip install openai</code>. Dưới đây là Agent tự biết gọi 2 Tool liên tiếp trong vòng lặp <code>for</code>:</p>
+<pre><code>import json, math
+from openai import OpenAI
+
+client = OpenAI(
+    api_key="DIEN_API_KEY_CUA_BAN",
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+)
+MODEL = "gemini-2.5-flash"
+
+def tinh_dien_tich_tuong(chieu_dai: float, chieu_cao: float, tru_cua: float = 0) -&gt; str:
+    return f"Diện tích tường: {max(0, chieu_dai * chieu_cao - tru_cua):.2f} m2"
+
+def tinh_so_thung_son(dien_tich_m2: float, dinh_muc: float = 40.0) -&gt; str:
+    return f"Cần tối thiểu {math.ceil(dien_tich_m2 / dinh_muc)} thùng sơn."
+
+AVAILABLE_TOOLS = {
+    "tinh_dien_tich_tuong": tinh_dien_tich_tuong,
+    "tinh_so_thung_son": tinh_so_thung_son,
+}
+
+TOOLS_SCHEMA = [
+    {
+        "type": "function",
+        "function": {
+            "name": "tinh_dien_tich_tuong",
+            "description": "Tính diện tích tường (m2) sau khi trừ cửa.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "chieu_dai": {"type": "number"},
+                    "chieu_cao": {"type": "number"},
+                    "tru_cua": {"type": "number"}
+                },
+                "required": ["chieu_dai", "chieu_cao"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "tinh_so_thung_son",
+            "description": "Tính số thùng sơn cần mua từ diện tích (m2).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "dien_tich_m2": {"type": "number"},
+                    "dinh_muc": {"type": "number"}
+                },
+                "required": ["dien_tich_m2"]
+            }
+        }
+    }
+]
+
+def run_agent(yeu_cau: str):
+    messages = [
+        {"role": "system", "content": "Luôn dùng Tools để tính toán chính xác, không tự nhẩm."},
+        {"role": "user", "content": yeu_cau}
+    ]
+    for step in range(5):
+        res = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS_SCHEMA)
+        msg = res.choices[0].message
+        messages.append(msg)
+        if not msg.tool_calls:
+            print("Agent:", msg.content)
+            return
+        for tc in msg.tool_calls:
+            args = json.loads(tc.function.arguments)
+            ket_qua = AVAILABLE_TOOLS[tc.function.name](**args)
+            messages.append({"role": "tool", "tool_call_id": tc.id, "content": ket_qua})
+
+run_agent("Tường dài 12m, cao 3.5m, trừ 4m2 cửa. Tính diện tích và số thùng sơn?")</code></pre>
+    </section>
+
+    <section id="s8">
+      <h2>8. Kết hợp 3 AI (Claude + ChatGPT + Gemini), Orca &amp; Multi-Agent phân tầng</h2>
+      <ul>
+        <li><strong>Orca (Agent IDE):</strong> Bảng điều khiển giúp <strong>BẠN</strong> chạy song song nhiều Agent CLI (Claude Code, Codex, Gemini CLI) trên các nhánh Git riêng — hợp khi đã quen Git &amp; Terminal.</li>
+        <li><strong>Hệ thống Đa tác tử phân tầng (Hierarchical Multi-Agent):</strong> Giao 1 việc cho Sếp tổng, Sếp tự phân việc cho các Trưởng phòng và Nhân viên bên dưới:</li>
+      </ul>
+      <div class="tree">            [ A: Bạn (Chủ đầu tư) ]
+                       │
+      ┌────────────────┼────────────────┐
+      ▼                ▼                ▼
+[ A': ChatGPT ]  [ A'': Gemini ]  [ A''': Claude ]
+ (Phân task /     (Đọc tài liệu    (Thực thi chính)
+  Điều phối)       khổng lồ)             │
+                                   ┌─────┴─────┐
+                                   ▼           ▼
+                             [ A2: Sonnet ] [ A1: Haiku ]</div>
+      <h3>3 cách dựng mô hình phân tầng kết hợp cả 3 hãng AI:</h3>
+      <ol>
+        <li><strong>Kéo thả không code (n8n / Dify):</strong> Nối node ChatGPT Agent xuống 2 Sub-workflow Tool (Gemini Agent &amp; Claude Agent).</li>
+        <li><strong>Bọc CLI thành Tool / MCP:</strong> Bọc lệnh <code>claude</code> và <code>gemini</code> làm Tool cho con Sếp gọi — tận dụng luôn Subagent nội bộ của Claude Code/Gemini CLI.</li>
+        <li><strong>Code Python (LangGraph / CrewAI / Google ADK + LiteLLM hoặc OpenRouter):</strong> Dùng 1 thư viện/key gọi chung cả 3 hãng.</li>
+      </ol>
+      <div class="callout tip">
+        <strong>Mẹo thực tế:</strong> Nên giữ tối đa 2 tầng (1 Sếp + 2–3 Trưởng phòng) để tránh "tam sao thất bản" và tiết kiệm token. Chú ý: gói chat tháng chỉ dùng trên web/app; tự code hoặc dùng n8n cần <strong>API Key</strong> (hoặc OpenRouter).
+      </div>
+    </section>
+
+    <section id="s9">
+      <h2>9. Các khái niệm mở rộng khác về AI</h2>
+      <ul>
+        <li><strong>Cloud AI vs Local AI:</strong> Cloud (GPT, Gemini, Claude) mạnh nhất; Local (Llama, Qwen, DeepSeek chạy qua Ollama/LM Studio) miễn phí, offline, bảo mật 100% nhưng cần GPU/RAM mạnh (dùng <em>Quantization</em> để nén nhẹ).</li>
+        <li><strong>Training vs Inference:</strong> Training là lúc "đi học" (tốn hàng triệu USD); Inference là lúc "đi làm/trả lời" mỗi ngày.</li>
+        <li><strong>Fine-tuning:</strong> Huấn luyện thêm để "nhồi vào não" AI văn phong hoặc kỹ năng đặc thù (khác RAG là "thi mở sách").</li>
+        <li><strong>Reasoning Models:</strong> Model biết "suy nghĩ nháp" trước khi trả lời — cực mạnh toán, code, logic.</li>
+        <li><strong>Multimodal &amp; Diffusion:</strong> AI hiểu ảnh/âm thanh/video; Diffusion là công nghệ khử nhiễu đứng sau AI tạo ảnh &amp; video.</li>
+        <li><strong>An toàn AI:</strong> <em>Prompt Injection</em> (tấn công chèn lệnh ẩn), <em>Human-in-the-loop</em> (con người duyệt trước hành động nguy hiểm), <em>Guardrails</em> (rào chắn).</li>
+        <li><strong>Narrow AI → AGI → ASI:</strong> AI hẹp (hiện tại) → AI tổng quát ngang người → Siêu trí tuệ.</li>
+      </ul>
+    </section>
+
+    <section id="s10">
+      <h2>10. AI với nghề Revit/BIM &amp; Lộ trình học</h2>
+      <p><strong>Bản chất AI:</strong> Là "đòn bẩy trí tuệ", không có ý thức và <strong>không thể ký tên chịu trách nhiệm pháp lý</strong>. Trong Revit/BIM:</p>
+      <ul>
+        <li><strong>AI sẽ thay thế:</strong> Thao tác click chuột dựng hình lặp đi lặp lại, gắn tag, đi dim, tạo sheet, xuất thống kê, dò clash tự động.</li>
+        <li><strong>AI rất khó thay thế:</strong> Phối hợp giải quyết mâu thuẫn giữa Kiến trúc – Kết cấu – MEP – Ngân sách – Thi công thực tế, hiểu yêu cầu mập mờ của Chủ đầu tư, và ký duyệt chịu trách nhiệm.</li>
+      </ul>
+      <h3>4 trụ cột cần học ngay:</h3>
+      <ol>
+        <li><strong>Đào sâu chuyên môn thực tế:</strong> Hiểu kỹ thuật công trình để biết AI đang làm đúng hay đang "ảo giác".</li>
+        <li><strong>Kỹ năng giao việc &amp; kiểm chứng AI:</strong> Đưa ngữ cảnh rõ ràng, chia bước nhỏ, luôn đối chiếu kết quả.</li>
+        <li><strong>Tự động hóa &amp; Python cơ bản:</strong> Đủ hiểu để chỉ đạo AI viết script (Excel, Dynamo, pyRevit, Revit API + MCP).</li>
+        <li><strong>Kỹ năng con người:</strong> Phối hợp bộ môn (Coordination), giao tiếp Chủ đầu tư, tư duy hệ thống.</li>
+      </ol>
+    </section>
+
+    <section id="s11">
+      <h2>11. Bảng tóm tắt 1 dòng (Cheat Sheet)</h2>
+      <table>
+        <thead>
+          <tr><th>Khái niệm</th><th>Hiểu nhanh trong 1 câu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>AI / LLM</strong></td><td>Bộ não dự đoán ngôn ngữ học từ dữ liệu khổng lồ.</td></tr>
+          <tr><td><strong>Token</strong></td><td>Đơn vị mảnh chữ AI dùng để đọc, viết và tính phí.</td></tr>
+          <tr><td><strong>Context Window</strong></td><td>Bộ nhớ ngắn hạn tối đa trong 1 cuộc hội thoại.</td></tr>
+          <tr><td><strong>Hallucination</strong></td><td>AI bịa thông tin sai nhưng nói rất tự tin.</td></tr>
+          <tr><td><strong>Tools</strong></td><td>"Tay chân" giúp AI gọi API, đọc file, chạy lệnh.</td></tr>
+          <tr><td><strong>Agent</strong></td><td>AI có mục tiêu, biết lập kế hoạch, gọi Tools và lặp đến khi xong.</td></tr>
+          <tr><td><strong>Subagent</strong></td><td>"Nhân viên con" chạy ở bộ nhớ riêng để làm song song và đỡ rác ngữ cảnh.</td></tr>
+          <tr><td><strong>MCP</strong></td><td>Cổng "USB-C" chuẩn hóa cách cắm phần mềm/dữ liệu vào AI.</td></tr>
+          <tr><td><strong>RAG</strong></td><td>Cho AI "thi mở sách" bằng kho tài liệu riêng của bạn.</td></tr>
+          <tr><td><strong>Fine-tuning</strong></td><td>Huấn luyện thêm để "nhồi vào não" AI văn phong/kỹ năng riêng.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Tài liệu được tổng hợp để đọc offline trên mọi điện thoại &amp; máy tính.
+    </footer>
+  </div>
+</body>
+</html>
