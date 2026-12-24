@@ -3,253 +3,352 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoang Truong (TnnhArch) — Architecture &amp; BIM Portfolio</title>
-  <meta name="description" content="Interactive Issuu-style Architecture &amp; BIM Software Portfolio and CV of Truong Nguyen Ngoc Hoang (TnnhArch) — University of Architecture HCMC." />
+  <title>Hoang Truong (TnnhArch) — CV, Architecture Portfolio &amp; BIM Tools</title>
+  <meta name="description" content="CV, interactive Architecture Portfolio, real-world projects, and BIM software toolkit (pyBIM) by Truong Nguyen Ngoc Hoang (TnnhArch)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Navigation -->
+  <!-- Sticky Top Navigation (Smooth Scroll Anchor Links) -->
   <header class="topbar">
-    <div class="topbar-left">
-      <a href="#portfolio" class="brand" data-tab-link="portfolio">
+    <div class="topbar-inner">
+      <a href="#cv" class="brand">
         <span class="brand-monogram">HT</span>
         <div class="brand-meta">
           <span class="brand-name">HOANG TRUONG</span>
-          <span class="brand-sub">Architecture &amp; BIM Software Portfolio · 2019–2024</span>
+          <span class="brand-sub">Architect &amp; BIM Software Developer</span>
         </div>
       </a>
-    </div>
 
-    <nav class="tab-nav" aria-label="Main sections">
-      <button class="tab-btn active" data-tab="portfolio" type="button">Portfolio Book</button>
-      <button class="tab-btn" data-tab="cv" type="button">CV</button>
-      <button class="tab-btn" data-tab="software" type="button">BIM &amp; Software</button>
-    </nav>
+      <nav class="section-nav" aria-label="Page sections">
+        <a href="#cv" class="nav-link active" data-section="cv">CV</a>
+        <a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a>
+        <a href="#projects" class="nav-link" data-section="projects">Practical Projects</a>
+        <a href="#tools" class="nav-link" data-section="tools">BIM Toolkit</a>
+      </nav>
 
-    <div class="topbar-right">
-      <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer" class="icon-link" title="GitHub">
-        GitHub ↗
-      </a>
-      <a href="mailto:hoang.truongarch@gmail.com" class="icon-link accent-link" title="Email">
-        Contact
-      </a>
+      <div class="topbar-right">
+        <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer" class="icon-link">GitHub ↗</a>
+        <a href="mailto:hoang.truongarch@gmail.com" class="icon-link accent-link">Contact</a>
+      </div>
     </div>
   </header>
 
-  <!-- TAB 1: ISSUU-STYLE FLIPBOOK -->
-  <main id="tab-portfolio" class="tab-panel active">
-    <div id="viewerShell" class="viewer-shell">
-      <!-- Subtle Side Navigation Arrows -->
-      <button id="sidePrev" class="side-arrow side-prev" type="button" aria-label="Previous page" title="Previous page (←)">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
+  <main>
+    <!-- =========================================================
+         SECTION 1: CV (TOP)
+    ========================================================== -->
+    <section id="cv" class="page-section cv-section">
+      <div class="container">
+        <div class="cv-hero">
+          <div class="cv-hero-left">
+            <span class="section-kicker">01 / CURRICULUM VITAE</span>
+            <h1>Truong Nguyen Ngoc Hoang</h1>
+            <p class="cv-role">Architect &amp; BIM Software Developer · Ho Chi Minh City, Vietnam</p>
+            <p class="cv-summary">
+              Architecture graduate from the <strong>University of Architecture Ho Chi Minh City (2019–2024)</strong>.
+              Bridging architectural design and computational engineering — specializing in BIM production,
+              Autodesk Revit API (C#/.NET), Python automation, Scan-to-BIM point clouds, and AI/MCP workflows.
+            </p>
+            <div class="cv-actions">
+              <a href="#portfolio" class="btn btn-primary">Read Portfolio ↓</a>
+              <button id="printCvBtn" class="btn btn-outline" type="button">Print / Save CV PDF</button>
+              <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+            </div>
+          </div>
 
-      <!-- Flipbook Stage -->
-      <div id="stageViewport" class="stage-viewport">
-        <div id="zoomLayer" class="zoom-layer">
-          <div id="flipbookHost" class="flipbook-host">
-            <div id="flipbook"></div>
+          <aside class="cv-contact-card">
+            <div class="card-title">Personal Info &amp; Contact</div>
+            <div class="info-list">
+              <div><span>Full Name</span><strong>Truong Nguyen Ngoc Hoang</strong></div>
+              <div><span>Date of Birth</span><strong>April 06, 2001</strong></div>
+              <div><span>Hometown</span><strong>Quang Nam, Vietnam</strong></div>
+              <div><span>Email</span><strong><a href="mailto:hoang.truongarch@gmail.com">hoang.truongarch@gmail.com</a></strong></div>
+              <div><span>Alt Email</span><strong><a href="mailto:hoang.truongnguyenngockts@gmail.com">hoang.truongnguyenngockts@gmail.com</a></strong></div>
+              <div><span>Phone</span><strong><a href="tel:+84336268521">(+84) 336 268 521</a></strong></div>
+              <div><span>GitHub</span><strong><a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">github.com/TnnhArch ↗</a></strong></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="cv-columns">
+          <div class="cv-card">
+            <h3>Education</h3>
+            <div class="cv-entry">
+              <span class="cv-date">2019 – 2024</span>
+              <h4>University of Architecture Ho Chi Minh City (UAH)</h4>
+              <p>Bachelor of Architecture — Architectural Design, Spatial Systems &amp; Digital Fabrication.</p>
+            </div>
+          </div>
+
+          <div class="cv-card">
+            <h3>Core Competencies</h3>
+            <div class="skill-chips">
+              <span>Autodesk Revit</span>
+              <span>Revit API (C# / .NET)</span>
+              <span>WPF / XAML</span>
+              <span>Python Automation</span>
+              <span>Scan-to-BIM / Point Cloud</span>
+              <span>MCP &amp; AI Tooling</span>
+              <span>Architectural Design</span>
+              <span>AutoCAD / Rhino</span>
+              <span>HTML / CSS / JavaScript</span>
+              <span>Git &amp; CI/CD</span>
+            </div>
           </div>
         </div>
-        <div id="loadingOverlay" class="loading-overlay">
-          <div class="spinner"></div>
-          <span>Opening portfolio...</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: INTERACTIVE PORTFOLIO FLIPBOOK (ISSUU-STYLE)
+    ========================================================== -->
+    <section id="portfolio" class="page-section portfolio-section">
+      <div class="container section-head-row">
+        <div>
+          <span class="section-kicker">02 / SELECTED WORKS PORTFOLIO (2019–2024)</span>
+          <h2>Interactive Portfolio Book</h2>
         </div>
-        <div class="hint-toast" id="hintToast">
-          Drag corners, click edges, or use ← / → keys to flip pages
-        </div>
+        <p class="section-hint">Drag page corners, click edges, or use ← / → keys · 50 Pages</p>
       </div>
 
-      <button id="sideNext" class="side-arrow side-next" type="button" aria-label="Next page" title="Next page (→)">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
+      <div id="viewerShell" class="viewer-shell">
+        <button id="sidePrev" class="side-arrow side-prev" type="button" aria-label="Previous page" title="Previous page (←)">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
 
-      <!-- Bottom Floating Issuu-Style Dock -->
-      <div class="control-dock">
-        <div class="dock-progress-wrap">
-          <input id="pageSlider" class="page-slider" type="range" min="1" max="50" value="1" aria-label="Jump to page" />
+        <div id="stageViewport" class="stage-viewport">
+          <div id="zoomLayer" class="zoom-layer">
+            <div id="flipbookHost" class="flipbook-host">
+              <div id="flipbook"></div>
+            </div>
+          </div>
+          <div id="loadingOverlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <span>Opening portfolio...</span>
+          </div>
         </div>
 
-        <div class="dock-row">
-          <div class="dock-group">
-            <button id="btnFirst" class="dock-btn" type="button" title="First page (Home)" aria-label="First page">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
-            </button>
-            <button id="btnPrev" class="dock-btn" type="button" title="Previous page (←)" aria-label="Previous page">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
+        <button id="sideNext" class="side-arrow side-next" type="button" aria-label="Next page" title="Next page (→)">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
 
-            <div class="page-counter" title="Current page">
-              <input id="pageInput" type="number" min="1" max="50" value="1" aria-label="Page number" />
-              <span class="page-sep">/</span>
-              <span id="pageTotal">50</span>
+        <!-- Bottom Floating Issuu-Style Dock -->
+        <div class="control-dock">
+          <div class="dock-progress-wrap">
+            <input id="pageSlider" class="page-slider" type="range" min="1" max="50" value="1" aria-label="Jump to page" />
+          </div>
+
+          <div class="dock-row">
+            <div class="dock-group">
+              <button id="btnFirst" class="dock-btn" type="button" title="First page (Home)" aria-label="First page">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+              </button>
+              <button id="btnPrev" class="dock-btn" type="button" title="Previous page (←)" aria-label="Previous page">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+
+              <div class="page-counter" title="Current page">
+                <input id="pageInput" type="number" min="1" max="50" value="1" aria-label="Page number" />
+                <span class="page-sep">/</span>
+                <span id="pageTotal">50</span>
+              </div>
+
+              <button id="btnNext" class="dock-btn" type="button" title="Next page (→)" aria-label="Next page">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <button id="btnLast" class="dock-btn" type="button" title="Last page (End)" aria-label="Last page">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+              </button>
             </div>
 
-            <button id="btnNext" class="dock-btn" type="button" title="Next page (→)" aria-label="Next page">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-            <button id="btnLast" class="dock-btn" type="button" title="Last page (End)" aria-label="Last page">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
-            </button>
-          </div>
+            <div class="dock-divider"></div>
 
-          <div class="dock-divider"></div>
+            <div class="dock-group">
+              <button id="btnZoomOut" class="dock-btn" type="button" title="Zoom out (-)" aria-label="Zoom out">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+              <button id="btnZoomReset" class="dock-btn dock-text-btn" type="button" title="Reset zoom (0)">
+                <span id="zoomLabel">100%</span>
+              </button>
+              <button id="btnZoomIn" class="dock-btn" type="button" title="Zoom in (+)" aria-label="Zoom in">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
 
-          <div class="dock-group">
-            <button id="btnZoomOut" class="dock-btn" type="button" title="Zoom out (-)" aria-label="Zoom out">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <button id="btnZoomReset" class="dock-btn dock-text-btn" type="button" title="Reset zoom (0)">
-              <span id="zoomLabel">100%</span>
-            </button>
-            <button id="btnZoomIn" class="dock-btn" type="button" title="Zoom in (+)" aria-label="Zoom in">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-          </div>
+            <div class="dock-divider"></div>
 
-          <div class="dock-divider"></div>
-
-          <div class="dock-group">
-            <button id="btnLayout" class="dock-btn dock-text-btn" type="button" title="Switch 2-page spread / 1-page view">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              <span id="layoutLabel">Spread</span>
-            </button>
-            <button id="btnThumbs" class="dock-btn dock-text-btn" type="button" title="All pages overview (G)">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              <span>Pages</span>
-            </button>
-            <button id="btnSound" class="dock-btn" type="button" title="Toggle page-flip sound" aria-label="Toggle sound">
-              <svg id="soundIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            </button>
-            <button id="btnFullscreen" class="dock-btn" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-            </button>
+            <div class="dock-group">
+              <button id="btnLayout" class="dock-btn dock-text-btn" type="button" title="Switch 2-page spread / 1-page view">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span id="layoutLabel">Spread</span>
+              </button>
+              <button id="btnThumbs" class="dock-btn dock-text-btn" type="button" title="All pages overview (G)">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>Pages</span>
+              </button>
+              <button id="btnSound" class="dock-btn" type="button" title="Toggle page-flip sound" aria-label="Toggle sound">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+              <button id="btnFullscreen" class="dock-btn" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Thumbnail Drawer Modal -->
-      <div id="thumbDrawer" class="thumb-drawer" aria-hidden="true">
-        <div class="thumb-drawer-header">
-          <div>
-            <h3>Portfolio Overview</h3>
-            <span>50 Pages · Selected Works 2019–2024</span>
+        <!-- Thumbnail Drawer -->
+        <div id="thumbDrawer" class="thumb-drawer" aria-hidden="true">
+          <div class="thumb-drawer-header">
+            <div>
+              <h3>Portfolio Overview</h3>
+              <span>50 Pages · Selected Works 2019–2024</span>
+            </div>
+            <button id="closeThumbs" class="dock-btn" type="button" aria-label="Close overview">✕</button>
           </div>
-          <button id="closeThumbs" class="dock-btn" type="button" aria-label="Close overview">✕</button>
+          <div id="thumbGrid" class="thumb-grid"></div>
         </div>
-        <div id="thumbGrid" class="thumb-grid"></div>
       </div>
-    </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: PRACTICAL / REAL-WORLD PROJECTS
+    ========================================================== -->
+    <section id="projects" class="page-section projects-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">03 / PRACTICAL PROJECTS</span>
+          <h2>Real-World Architecture &amp; BIM Projects</h2>
+          <p class="section-lead">
+            Selected built, in-progress, and BIM coordination projects participated in practice.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="feature-card">
+            <div class="card-meta">
+              <span class="badge">BIM Coordination • Revit</span>
+              <span class="year-tag">2024 – Present</span>
+            </div>
+            <h3>Scan-to-BIM &amp; As-Built Architectural Modeling</h3>
+            <p>
+              High-accuracy Revit architectural modeling from 3D laser-scanned point clouds, including automated
+              wall/opening extraction, family standardization, and QA/QC clash verification.
+            </p>
+            <div class="tags">
+              <span>Revit</span><span>Point Cloud</span><span>LOD 300–350</span><span>QA/QC</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-meta">
+              <span class="badge">Architecture • Documentation</span>
+              <span class="year-tag">2023 – 2024</span>
+            </div>
+            <h3>Residential &amp; Mixed-Use BIM Implementation</h3>
+            <p>
+              Developed architectural BIM models, parametric door/window families, sheet sets, schedules,
+              and construction documentation aligned with studio BIM standards.
+            </p>
+            <div class="tags">
+              <span>BIM Modeling</span><span>Parametric Families</span><span>CD Drawings</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-meta">
+              <span class="badge">Automation • Workflow</span>
+              <span class="year-tag">2024 – Present</span>
+            </div>
+            <h3>Custom Studio Revit Workflow Automation</h3>
+            <p>
+              Designed internal automation scripts and add-in tools to cut repetitive view filtering,
+              sheet setup, element renumbering, and batch tagging time across production teams.
+            </p>
+            <div class="tags">
+              <span>Revit API</span><span>C# / .NET</span><span>BIM Standards</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: BIM & SOFTWARE TOOLKIT
+    ========================================================== -->
+    <section id="tools" class="page-section tools-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">04 / SOFTWARE &amp; BIM TOOLKIT</span>
+          <h2>Tools I Build</h2>
+          <p class="section-lead">
+            Custom Revit add-ins, AI-assisted BIM bridges, and web applications developed by TnnhArch.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="feature-card highlight-card">
+            <div class="card-meta">
+              <span class="badge">Featured • Revit Add-in</span>
+              <a href="https://github.com/TnnhArch/pyBIM-releases" target="_blank" rel="noopener noreferrer" class="card-link">GitHub ↗</a>
+            </div>
+            <h3>pyBIM — Revit Automation Suite &amp; MCP Bridge</h3>
+            <p>
+              A comprehensive Autodesk Revit add-in suite built in C#/.NET and WPF, featuring an integrated
+              Model Context Protocol (MCP) Bridge for AI-assisted modeling, family editing, view filters,
+              clash detection, and batch parameter automation.
+            </p>
+            <div class="tags">
+              <span>C# / .NET</span><span>Revit API</span><span>WPF</span><span>MCP Server</span><span>Installer</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-meta">
+              <span class="badge">Scan-to-BIM • Geometry</span>
+              <span class="year-tag">R&amp;D Tool</span>
+            </div>
+            <h3>BIM PointCloud-to-Walls</h3>
+            <p>
+              Automated point-cloud slicing and wall geometry reconstruction pipeline for Autodesk Revit,
+              turning raw scan sections into clean BIM wall elements.
+            </p>
+            <div class="tags">
+              <span>Python</span><span>Point Cloud</span><span>Revit API</span><span>Geometry</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-meta">
+              <span class="badge">Web App • Real-Time</span>
+              <a href="https://github.com/TnnhArch/tien-len" target="_blank" rel="noopener noreferrer" class="card-link">GitHub ↗</a>
+            </div>
+            <h3>Tiến Lên Online</h3>
+            <p>
+              Real-time 4-player online Vietnamese card game playable directly via shareable browser links,
+              with synchronized game state and responsive UI.
+            </p>
+            <div class="tags">
+              <span>JavaScript</span><span>HTML / CSS</span><span>Multiplayer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- TAB 2: CV -->
-  <section id="tab-cv" class="tab-panel content-panel">
-    <div class="content-container">
-      <div class="panel-header">
-        <div>
-          <span class="kicker">CURRICULUM VITAE</span>
-          <h1>Truong Nguyen Ngoc Hoang</h1>
-          <p class="subtitle">Architect &amp; BIM Software Developer · Ho Chi Minh City, Vietnam</p>
-        </div>
-        <button id="printCvBtn" class="btn-outline" type="button">Print / Save PDF</button>
-      </div>
-
-      <div class="cv-grid">
-        <div class="cv-card">
-          <h3>Profile</h3>
-          <p>
-            Architecture graduate from the <strong>University of Architecture Ho Chi Minh City (2019–2024)</strong>
-            combining architectural design thinking with software development — specializing in Autodesk Revit API (C#/.NET),
-            Python BIM automation, point-cloud workflows, and AI/MCP tooling.
-          </p>
-          <div class="info-list">
-            <div><span>Born</span><strong>April 06, 2001 · Quang Nam, Vietnam</strong></div>
-            <div><span>Email</span><strong>hoang.truongarch@gmail.com</strong></div>
-            <div><span>Alt Email</span><strong>hoang.truongnguyenngockts@gmail.com</strong></div>
-            <div><span>Phone</span><strong>(+84) 336 268 521</strong></div>
-            <div><span>GitHub</span><strong><a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">github.com/TnnhArch ↗</a></strong></div>
-          </div>
-        </div>
-
-        <div class="cv-card">
-          <h3>Education &amp; Core Expertise</h3>
-          <div class="cv-entry">
-            <span class="cv-date">2019 – 2024</span>
-            <h4>University of Architecture Ho Chi Minh City (UAH)</h4>
-            <p>Bachelor of Architecture — Selected Works featured in the interactive 50-page portfolio.</p>
-          </div>
-          <div class="cv-entry">
-            <span class="cv-date">Software &amp; BIM</span>
-            <h4>BIM Automation &amp; Tool Development</h4>
-            <p>C# / .NET, Autodesk Revit API, WPF/XAML, Python, Model Context Protocol (MCP), Scan-to-BIM Point Cloud processing, Web UI (HTML/CSS/JS).</p>
-          </div>
-        </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Truong Nguyen Ngoc Hoang (TnnhArch). All rights reserved.</p>
+      <div class="footer-links">
+        <a href="mailto:hoang.truongarch@gmail.com">hoang.truongarch@gmail.com</a>
+        <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="#cv">Back to top ↑</a>
       </div>
     </div>
-  </section>
-
-  <!-- TAB 3: BIM & SOFTWARE -->
-  <section id="tab-software" class="tab-panel content-panel">
-    <div class="content-container">
-      <div class="panel-header">
-        <div>
-          <span class="kicker">SOFTWARE ENGINEERING &amp; BIM TOOLS</span>
-          <h1>Selected Technical Projects</h1>
-          <p class="subtitle">Open-source tools, Revit add-ins, and web applications by TnnhArch.</p>
-        </div>
-      </div>
-
-      <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-head">
-            <span class="badge">Revit Add-in • C# / .NET</span>
-            <a href="https://github.com/TnnhArch/pyBIM-releases" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-          <h3>pyBIM — Revit Automation Suite &amp; MCP Bridge</h3>
-          <p>
-            Modular Autodesk Revit add-in toolkit with WPF interfaces and an MCP Bridge enabling AI-assisted modeling,
-            family creation, parameter batching, view automation, and QA checks.
-          </p>
-          <div class="tags">
-            <span>C# / .NET</span><span>Revit API</span><span>WPF</span><span>MCP</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-head">
-            <span class="badge">Scan-to-BIM • Python</span>
-            <span class="muted">R&amp;D</span>
-          </div>
-          <h3>BIM PointCloud-to-Walls</h3>
-          <p>
-            Automated architectural wall extraction and modeling workflow from 3D point cloud slices for Revit,
-            accelerating as-built BIM documentation.
-          </p>
-          <div class="tags">
-            <span>Python</span><span>Point Cloud</span><span>Revit API</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-head">
-            <span class="badge">Web App • Multiplayer</span>
-            <a href="https://github.com/TnnhArch/tien-len" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-          <h3>Tiến Lên Online</h3>
-          <p>
-            Real-time 4-player online card game playable in the browser via shareable room links, with synchronized
-            turn state and responsive web UI.
-          </p>
-          <div class="tags">
-            <span>JavaScript</span><span>HTML/CSS</span><span>Real-Time</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
   <script src="script.js"></script>

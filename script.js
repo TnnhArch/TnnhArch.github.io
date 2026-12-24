@@ -4,7 +4,7 @@
 
   // State
   let pageFlip = null;
-  let currentPageIndex = 0; // 0-based
+  let currentPageIndex = 0;
   let isSingleMode = window.innerWidth < 860;
   let zoomLevel = 1;
   let panX = 0;
@@ -21,7 +21,6 @@
   const zoomLayer = document.getElementById("zoomLayer");
   const flipbookHost = document.getElementById("flipbookHost");
   const loadingOverlay = document.getElementById("loadingOverlay");
-  const hintToast = document.getElementById("hintToast");
 
   const sidePrev = document.getElementById("sidePrev");
   const sideNext = document.getElementById("sideNext");
@@ -47,7 +46,9 @@
   const btnSound = document.getElementById("btnSound");
   const btnFullscreen = document.getElementById("btnFullscreen");
   const printCvBtn = document.getElementById("printCvBtn");
+  const yearEl = document.getElementById("year");
 
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   if (pageTotal) pageTotal.textContent = String(TOTAL_PAGES);
 
   function pad2(n) {
@@ -62,7 +63,6 @@
     return `assets/portfolio/thumbs/thumb-${pad2(pageNumber)}.jpg`;
   }
 
-  // Soft synthesized paper-flip sound (no external audio needed)
   function playFlipSound() {
     if (!soundEnabled) return;
     try {
@@ -94,9 +94,7 @@
       source.connect(filter);
       filter.connect(audioCtx.destination);
       source.start();
-    } catch (_) {
-      // Ignore audio errors
-    }
+    } catch (_) {}
   }
 
   function computePageDimensions() {
@@ -116,9 +114,7 @@
         pageW = pageH * PAGE_ASPECT;
       }
     } else {
-      // Two pages side-by-side in spread mode
-      const maxSpreadW = availW;
-      pageW = maxSpreadW / 2;
+      pageW = availW / 2;
       pageH = pageW / PAGE_ASPECT;
       if (pageH > availH) {
         pageH = availH;
@@ -148,11 +144,7 @@
       const pageDiv = document.createElement("div");
       const isCover = i === 1 || i === TOTAL_PAGES;
       pageDiv.className = "book-page" + (isCover ? " cover-page" : "");
-      if (isCover) {
-        pageDiv.setAttribute("data-density", "hard");
-      } else {
-        pageDiv.setAttribute("data-density", "soft");
-      }
+      pageDiv.setAttribute("data-density", isCover ? "hard" : "soft");
 
       const img = document.createElement("img");
       img.alt = `Portfolio Page ${i}`;
@@ -197,10 +189,6 @@
     setTimeout(function () {
       loadingOverlay.classList.add("hidden");
     }, 220);
-
-    setTimeout(function () {
-      if (hintToast) hintToast.classList.add("fade-out");
-    }, 4500);
   }
 
   function syncControls() {
@@ -210,7 +198,6 @@
     sidePrev.disabled = currentPageIndex <= 0;
     sideNext.disabled = currentPageIndex >= TOTAL_PAGES - 1;
 
-    // Highlight active thumbnail
     const cards = thumbGrid.querySelectorAll(".thumb-card");
     cards.forEach(function (card, idx) {
       card.classList.toggle("current", idx === currentPageIndex);
@@ -280,7 +267,7 @@
     { passive: false }
   );
 
-  // Build Thumbnail Overview
+  // Thumbnails
   function buildThumbnails() {
     const frag = document.createDocumentFragment();
     for (let i = 1; i <= TOTAL_PAGES; i++) {
@@ -318,16 +305,9 @@
   btnFirst.addEventListener("click", function () { goToPage(1); });
   btnLast.addEventListener("click", function () { goToPage(TOTAL_PAGES); });
 
-  pageSlider.addEventListener("input", function () {
-    pageInput.value = pageSlider.value;
-  });
-  pageSlider.addEventListener("change", function () {
-    goToPage(pageSlider.value);
-  });
-
-  pageInput.addEventListener("change", function () {
-    goToPage(pageInput.value);
-  });
+  pageSlider.addEventListener("input", function () { pageInput.value = pageSlider.value; });
+  pageSlider.addEventListener("change", function () { goToPage(pageSlider.value); });
+  pageInput.addEventListener("change", function () { goToPage(pageInput.value); });
 
   btnZoomIn.addEventListener("click", function () { setZoom(zoomLevel + 0.35); });
   btnZoomOut.addEventListener("click", function () { setZoom(zoomLevel - 0.35); });
@@ -364,84 +344,49 @@
     }, 120);
   });
 
-  // Keyboard shortcuts
   window.addEventListener("keydown", function (e) {
     if (document.activeElement === pageInput) return;
-    const isPortfolioActive = document.getElementById("tab-portfolio").classList.contains("active");
-    if (!isPortfolioActive) return;
-
     if (e.key === "ArrowRight") {
       if (pageFlip) pageFlip.flipNext();
     } else if (e.key === "ArrowLeft") {
       if (pageFlip) pageFlip.flipPrev();
-    } else if (e.key === "Home") {
-      goToPage(1);
-    } else if (e.key === "End") {
-      goToPage(TOTAL_PAGES);
-    } else if (e.key === "+" || e.key === "=") {
-      setZoom(zoomLevel + 0.35);
-    } else if (e.key === "-") {
-      setZoom(zoomLevel - 0.35);
-    } else if (e.key === "0") {
-      setZoom(1);
-    } else if (e.key.toLowerCase() === "g") {
-      toggleThumbs();
     } else if (e.key === "Escape") {
       toggleThumbs(false);
-    } else if (e.key.toLowerCase() === "f") {
-      btnFullscreen.click();
     }
   });
 
-  // Responsive rebuild on resize
   let resizeTimer = null;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (document.getElementById("tab-portfolio").classList.contains("active")) {
-        setZoom(1);
-        buildFlipbook(currentPageIndex);
-      }
+      setZoom(1);
+      buildFlipbook(currentPageIndex);
     }, 220);
   });
 
-  // Tab switching
-  const tabBtns = document.querySelectorAll("[data-tab]");
-  const tabPanels = document.querySelectorAll(".tab-panel");
+  // Scroll-spy active nav link
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("main section[id]");
 
-  function switchTab(tabName) {
-    tabBtns.forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-    });
-    tabPanels.forEach(function (panel) {
-      panel.classList.toggle("active", panel.id === `tab-${tabName}`);
-    });
-    if (tabName === "portfolio") {
-      setTimeout(function () {
-        if (!pageFlip) {
-          buildFlipbook(currentPageIndex);
-        }
-      }, 60);
-    }
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach(function (link) {
+              link.classList.toggle("active", link.getAttribute("data-section") === id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  tabBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      switchTab(btn.getAttribute("data-tab"));
-    });
-  });
-
-  document.querySelectorAll("[data-tab-link]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      e.preventDefault();
-      switchTab(el.getAttribute("data-tab-link"));
-    });
-  });
-
   if (printCvBtn) {
-    printCvBtn.addEventListener("click", function () {
-      window.print();
-    });
+    printCvBtn.addEventListener("click", function () { window.print(); });
   }
 
   // Init
