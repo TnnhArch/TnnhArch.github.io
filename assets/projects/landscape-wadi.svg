@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgLand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111516"/>
+      <stop offset="100%" stop-color="#090b0d"/>
+    </linearGradient>
+    <linearGradient id="hillFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+    </linearGradient>
+    <pattern id="gridLand" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgLand)"/>
+  <rect width="800" height="500" fill="url(#gridLand)"/>
+
+  <!-- Sculpted Hilltop & Wadi Topographic Contour Curves -->
+  <g fill="none" stroke="#ffffff">
+    <path d="M 40 310 C 160 220, 260 155, 390 245 C 480 308, 570 318, 760 175 L 760 410 L 40 410 Z" fill="url(#hillFill)" stroke-opacity="0.82" stroke-width="1.8"/>
+    <path d="M 40 336 C 175 252, 275 192, 398 274 C 490 335, 582 340, 760 212" stroke-opacity="0.52" stroke-width="1.2"/>
+    <path d="M 40 362 C 190 284, 290 228, 408 302 C 500 360, 594 362, 760 248" stroke-opacity="0.34" stroke-width="1"/>
+    <path d="M 40 388 C 205 316, 305 266, 420 330 C 512 384, 608 384, 760 284" stroke-opacity="0.22" stroke-width="0.9"/>
+    <path d="M 40 280 C 150 190, 245 128, 378 214 C 468 274, 560 285, 760 142" stroke-opacity="0.25" stroke-width="0.9" stroke-dasharray="5 5"/>
+  </g>
+
+  <!-- Terraced Limestone Retaining Walls on Hilltop -->
+  <g stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.4" fill="#181d22">
+    <rect x="195" y="180" width="96" height="14"/>
+    <rect x="225" y="194" width="110" height="14"/>
+    <rect x="255" y="208" width="120" height="14"/>
+  </g>
+
+  <!-- Wadi Valley Section Callout -->
+  <g stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="245" y1="110" x2="245" y2="178"/>
+    <line x1="525" y1="220" x2="525" y2="328"/>
+  </g>
+  <circle cx="245" cy="180" r="3.5" fill="#ffffff"/>
+  <circle cx="525" cy="328" r="3.5" fill="#ffffff"/>
+
+  <g fill="#ffffff" fill-opacity="0.72" font-family="JetBrains Mono, monospace" font-size="10">
+    <text x="254" y="122">HILLTOP TERRACE +42.5m</text>
+    <text x="534" y="232">YEN WADI BASIN +8.0m</text>
+  </g>
+
+  <!-- Base Datum -->
+  <line x1="48" y1="410" x2="752" y2="410" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.4"/>
+
+  <!-- Architectural Metadata -->
+  <g fill="#ffffff" fill-opacity="0.5" font-family="JetBrains Mono, monospace" font-size="11">
+    <text x="54" y="54" letter-spacing="2">LANDSCAPE // TOPOGRAPHY</text>
+    <text x="594" y="54" letter-spacing="1.5">HILLTOP &amp; WADI</text>
+    <text x="54" y="462" fill-opacity="0.38">TOPOSOLID · SITE GRADING</text>
+    <text x="646" y="462" fill-opacity="0.38">SCALE 1:500</text>
+  </g>
+</svg>
