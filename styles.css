@@ -805,6 +805,50 @@ a {
   border-color: rgba(255, 255, 255, 0.26);
 }
 
+.pybim-spotlight {
+  display: grid;
+  grid-template-columns: 1.3fr 0.95fr;
+  gap: 28px;
+  padding: 32px;
+  align-items: start;
+}
+
+.pybim-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pybim-actions {
+  margin-top: 8px;
+}
+
+.pybim-highlights {
+  display: grid;
+  gap: 12px;
+}
+
+.pybim-module {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pybim-module strong {
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.pybim-module span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 .card-meta {
   display: flex;
   justify-content: space-between;
@@ -895,7 +939,8 @@ a {
 @media (max-width: 920px) {
   .cv-hero,
   .cv-columns,
-  .cards-grid {
+  .cards-grid,
+  .pybim-spotlight {
     grid-template-columns: 1fr;
   }
 
