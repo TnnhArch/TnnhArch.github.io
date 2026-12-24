@@ -864,6 +864,19 @@ a {
   border-color: var(--border-strong);
 }
 
+.real-project-card.featured-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.real-project-card.featured-wide .real-photo-wrap {
+  aspect-ratio: auto;
+  height: 100%;
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+}
+
 .real-photo-wrap {
   position: relative;
   width: 100%;
@@ -1390,8 +1403,15 @@ a {
   .pybim-tool-grid,
   .discipline-banner,
   .real-projects-grid.two-col,
-  .real-projects-grid.three-col {
+  .real-projects-grid.three-col,
+  .real-project-card.featured-wide {
     grid-template-columns: 1fr;
+  }
+
+  .real-project-card.featured-wide .real-photo-wrap {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    aspect-ratio: 16 / 10;
   }
 
   .discipline-banner-art {
