@@ -5,7 +5,7 @@
   // State
   let pageFlip = null;
   let currentPageIndex = 0;
-  let isSingleMode = window.innerWidth < 860;
+  let isSingleMode = window.innerWidth < 720;
   let zoomLevel = 1;
   let panX = 0;
   let panY = 0;
@@ -98,9 +98,9 @@
   }
 
   function computePageDimensions() {
-    const padX = window.innerWidth < 860 ? 28 : 148;
-    const padY = 128;
-    const availW = Math.max(280, stageViewport.clientWidth - padX);
+    const padX = window.innerWidth < 860 ? 24 : 132;
+    const padY = 116;
+    const availW = Math.max(300, stageViewport.clientWidth - padX);
     const availH = Math.max(220, stageViewport.clientHeight - padY);
 
     let pageW;
@@ -136,8 +136,15 @@
       pageFlip = null;
     }
 
+    const dims = computePageDimensions();
+    const totalBookW = isSingleMode ? dims.width : dims.width * 2;
+    flipbookHost.style.width = totalBookW + "px";
+    flipbookHost.style.height = dims.height + "px";
+
     flipbookHost.innerHTML = '<div id="flipbook"></div>';
     const bookEl = document.getElementById("flipbook");
+    bookEl.style.width = totalBookW + "px";
+    bookEl.style.height = dims.height + "px";
 
     const frag = document.createDocumentFragment();
     for (let i = 1; i <= TOTAL_PAGES; i++) {
@@ -156,13 +163,17 @@
     }
     bookEl.appendChild(frag);
 
-    const dims = computePageDimensions();
     layoutLabel.textContent = isSingleMode ? "1-Page" : "Spread";
 
     pageFlip = new window.St.PageFlip(bookEl, {
       width: dims.width,
       height: dims.height,
       size: "fixed",
+      minWidth: dims.width,
+      maxWidth: dims.width,
+      minHeight: dims.height,
+      maxHeight: dims.height,
+      autoSize: false,
       showCover: !isSingleMode,
       usePortrait: isSingleMode,
       maxShadowOpacity: 0.45,

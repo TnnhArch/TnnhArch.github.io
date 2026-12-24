@@ -440,6 +440,7 @@ a {
 
 .flipbook-host {
   position: relative;
+  flex-shrink: 0;
   filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.65));
 }
 
