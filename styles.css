@@ -89,8 +89,8 @@ a {
 
 .intro-line-track {
   width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.16);
   overflow: hidden;
 }
 
@@ -100,7 +100,7 @@ a {
   background: #ffffff;
   transform-origin: left center;
   transform: scaleX(0);
-  animation: introLineSweep 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s forwards;
+  animation: introLineSweep 3.2s linear 0.25s forwards;
 }
 
 @keyframes introWordIn {
@@ -459,12 +459,12 @@ body.theme-light .intro-line-fill {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 10px;
+  gap: 6px 8px;
   padding: 13px 0;
   margin-bottom: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.76rem;
+  font-size: 0.73rem;
   font-weight: 300;
   color: #9ca3af;
 }
@@ -2372,8 +2372,8 @@ body.theme-light {
   --bg-alt: #f5f6f8;
   --surface: #ffffff;
   --surface-hover: #eef0f4;
-  --border: rgba(15, 23, 42, 0.16);
-  --border-strong: rgba(15, 23, 42, 0.32);
+  --border: rgba(15, 23, 42, 0.26);
+  --border-strong: rgba(15, 23, 42, 0.45);
   --text: #090a0d;
   --text-muted: #27272a;
   --accent: #090a0d;
@@ -2469,11 +2469,11 @@ body.theme-light .nav-link.active {
 body.theme-light .hero-contact-bar,
 body.theme-light .hero-index,
 body.theme-light .discipline-header {
-  border-color: rgba(15, 23, 42, 0.14);
+  border-color: rgba(15, 23, 42, 0.28);
 }
 
 body.theme-light .hero-index-item {
-  border-left-color: rgba(15, 23, 42, 0.18);
+  border-left-color: rgba(15, 23, 42, 0.32);
 }
 
 body.theme-light .hero-index-item:hover {
@@ -2510,7 +2510,7 @@ body.theme-light .tags span {
 body.theme-light .cv-sheet {
   background: #ffffff;
   color: #18181b;
-  border-color: rgba(15, 23, 42, 0.12);
+  border-color: rgba(15, 23, 42, 0.26);
   box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
 }
 
