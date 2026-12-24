@@ -92,6 +92,167 @@
     introSplash.addEventListener("click", dismissIntro);
   }
 
+  // Live 3D Parametric Architectural Pendant Wave (Vibia Algorithm-inspired)
+  const pCanvas = document.getElementById("parametricCanvas");
+  if (pCanvas) {
+    const ctx = pCanvas.getContext("2d");
+    const COLS = 20;
+    const ROWS = 9;
+    let cw = 0;
+    let ch = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let animId = null;
+    let isHeroVisible = true;
+    let pointerX = 0;
+    let pointerY = 0;
+    let pointerActive = false;
+
+    function resizeParametric() {
+      const rect = pCanvas.getBoundingClientRect();
+      cw = Math.max(100, rect.width);
+      ch = Math.max(100, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      pCanvas.width = Math.floor(cw * dpr);
+      pCanvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeParametric();
+    window.addEventListener("resize", resizeParametric);
+
+    const heroSec = document.getElementById("hero");
+    if (heroSec) {
+      heroSec.addEventListener("mousemove", function (e) {
+        const rect = pCanvas.getBoundingClientRect();
+        pointerX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+        pointerY = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
+        pointerActive = true;
+      });
+      heroSec.addEventListener("mouseleave", function () {
+        pointerActive = false;
+      });
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(function (entries) {
+          isHeroVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        io.observe(heroSec);
+      }
+    }
+
+    function project3D(nx, nz, ny) {
+      // Subtle architectural 3/4 perspective projection
+      const yaw = -0.34;
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const rx = nx * cosY - nz * sinY;
+      const rz = nx * sinY + nz * cosY;
+
+      const persp = 2.65 / (2.65 + rz * 0.72);
+      const sx = cw * 0.52 + rx * cw * 0.44 * persp;
+      const sy = ch * 0.20 + ny * ch * 0.62 * persp + rz * ch * 0.11;
+      return { x: sx, y: sy, scale: persp, depth: rz };
+    }
+
+    function renderParametric(now) {
+      animId = requestAnimationFrame(renderParametric);
+      if (!isHeroVisible || cw < 10) return;
+
+      const t = now * 0.00055;
+      const isLight = document.body.classList.contains("theme-light");
+      const rgb = isLight ? "15, 18, 24" : "255, 255, 255";
+
+      ctx.clearRect(0, 0, cw, ch);
+
+      // Smoothly morph between Wave -> Radial Oculus -> Sculptural Sweep
+      const morph = (Math.sin(t * 0.42) + 1) * 0.5;
+      const ceilingPts = [];
+      const nodes = [];
+
+      for (let r = 0; r < ROWS; r++) {
+        const nz = (r / (ROWS - 1)) * 2 - 1;
+        const rowCeil = [];
+        for (let c = 0; c < COLS; c++) {
+          const nx = (c / (COLS - 1)) * 2 - 1;
+
+          // Pattern A: Flowing architectural sine wave
+          const waveA =
+            0.52 +
+            0.24 * Math.sin(nx * 2.5 - t * 1.45 + nz * 0.9) +
+            0.14 * Math.cos(nz * 2.2 + t * 0.95);
+
+          // Pattern B: Radial parametric oculus (like Vibia Algorithm dome/ring)
+          const dist = Math.sqrt(nx * nx * 1.05 + nz * nz * 1.15);
+          const waveB =
+            0.34 +
+            0.48 * Math.pow(Math.min(1, dist), 1.35) +
+            0.12 * Math.sin(dist * 4.2 - t * 1.6);
+
+          let drop = waveA * (1 - morph) + waveB * morph;
+
+          // Subtle mouse attractor ripple
+          if (pointerActive) {
+            const dx = nx - pointerX * 0.9;
+            const dy = nz - pointerY * 0.9;
+            const md = Math.sqrt(dx * dx + dy * dy);
+            drop += Math.exp(-md * md * 2.8) * 0.22;
+          }
+
+          drop = Math.max(0.16, Math.min(1.06, drop));
+
+          const top = project3D(nx, nz, 0);
+          const bot = project3D(nx, nz, drop);
+          rowCeil.push(top);
+          nodes.push({ top: top, bot: bot, depth: bot.depth, scale: bot.scale });
+        }
+        ceilingPts.push(rowCeil);
+      }
+
+      // 1. Minimal Architectural Ceiling Lattice
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.18 : 0.13})`;
+      ctx.beginPath();
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS - 1; c++) {
+          ctx.moveTo(ceilingPts[r][c].x, ceilingPts[r][c].y);
+          ctx.lineTo(ceilingPts[r][c + 1].x, ceilingPts[r][c + 1].y);
+        }
+      }
+      for (let c = 0; c < COLS; c += 2) {
+        for (let r = 0; r < ROWS - 1; r++) {
+          ctx.moveTo(ceilingPts[r][c].x, ceilingPts[r][c].y);
+          ctx.lineTo(ceilingPts[r + 1][c].x, ceilingPts[r + 1][c].y);
+        }
+      }
+      ctx.stroke();
+
+      // 2. Sort back-to-front by depth for true 3D layering
+      nodes.sort(function (a, b) { return b.depth - a.depth; });
+
+      // 3. Draw vertical suspension wires + crisp parametric nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const depthAlpha = Math.max(0.22, Math.min(1, 0.62 - n.depth * 0.34));
+
+        // Vertical hairline wire
+        ctx.beginPath();
+        ctx.moveTo(n.top.x, n.top.y);
+        ctx.lineTo(n.bot.x, n.bot.y);
+        ctx.lineWidth = 0.75 * n.scale;
+        ctx.strokeStyle = `rgba(${rgb}, ${(depthAlpha * (isLight ? 0.36 : 0.28)).toFixed(3)})`;
+        ctx.stroke();
+
+        // Spherical pendant node
+        const radius = Math.max(1.5, 2.75 * n.scale);
+        ctx.beginPath();
+        ctx.arc(n.bot.x, n.bot.y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${(depthAlpha * (isLight ? 0.92 : 0.95)).toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+
+    animId = requestAnimationFrame(renderParametric);
+  }
+
   function pad2(n) {
     return String(n).padStart(2, "0");
   }
