@@ -1488,16 +1488,16 @@ body.theme-light .intro-line-fill {
 
 .discipline-header-left {
   display: flex;
-  align-items: baseline;
-  gap: 18px;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .discipline-index {
-  font-size: 1.9rem;
+  font-size: 1.15rem;
   font-weight: 300;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.35);
-  line-height: 1;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+  line-height: 1.15;
 }
 
 .discipline-title-line {
@@ -2254,16 +2254,23 @@ body.theme-light .intro-line-fill {
 }
 
 h1,
+.hero-title {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.35rem, 2.35vw, 2.18rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.105em !important;
+  line-height: 1.12 !important;
+}
+
 h2:not(.sheet-heading),
-.hero-title,
 .cv-page-title,
 .section-head h2,
 .section-head-row h2 {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(1.35rem, 2.15vw, 1.95rem) !important;
+  font-size: clamp(1.12rem, 1.5vw, 1.42rem) !important;
   font-weight: 600 !important;
-  letter-spacing: 0.095em !important;
-  line-height: 1.15 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.2 !important;
 }
 
 .cv-sheet .sheet-heading {
