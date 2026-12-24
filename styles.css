@@ -1,14 +1,14 @@
 :root {
   --bg: #0a0b0e;
-  --bg-alt: #101218;
-  --surface: #151820;
-  --surface-hover: #1d212c;
+  --bg-alt: #0a0b0e;
+  --surface: #0f1116;
+  --surface-hover: #151820;
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.22);
   --text: #f3f4f6;
   --text-muted: #9ca3af;
   --accent: #ffffff;
-  --dock-bg: rgba(18, 20, 26, 0.88);
+  --dock-bg: rgba(12, 14, 18, 0.92);
   --radius: 14px;
   --page-width: min(1680px, 94%);
 }
@@ -416,7 +416,7 @@ a {
 ========================================================= */
 .cv-section {
   padding: 52px 0 68px;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05), transparent 52%), var(--bg);
+  background: var(--bg);
 }
 
 .cv-outer {
@@ -461,11 +461,11 @@ a {
 }
 
 .cv-sheet {
-  background: #111318;
+  background: #0d0f14;
   color: #e5e7eb;
   border-radius: 6px;
   padding: 36px 34px 34px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
@@ -830,7 +830,7 @@ a {
   height: clamp(540px, 78vh, 780px);
   width: var(--page-width);
   margin: 0 auto;
-  background: radial-gradient(circle at 50% 42%, #23262f 0%, #111318 68%, #0a0b0e 100%);
+  background: #0d0f14;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
