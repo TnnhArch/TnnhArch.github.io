@@ -66,29 +66,31 @@ a {
 }
 
 .intro-inner {
-  width: min(360px, 72vw);
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 18px;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .intro-wordmark {
+  width: var(--page-width);
+  margin: 0 auto;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: 0.42em;
-  padding-left: 0.42em;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-align: left;
   color: #ffffff;
   opacity: 0;
   transform: translateY(6px);
-  animation: introWordIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+  animation: introWordIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
 }
 
 .intro-line-track {
   width: 100%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
 }
 
