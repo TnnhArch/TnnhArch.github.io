@@ -244,10 +244,9 @@ a {
 ========================================================= */
 .hero-section {
   position: relative;
-  min-height: 540px;
-  padding: 86px 0 56px;
+  padding: 76px 0 54px;
   border-bottom: 1px solid var(--border);
-  background: #08090c;
+  background: #0a0b0e;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -296,7 +295,7 @@ a {
   font-size: 0.74rem;
   font-weight: 300;
   letter-spacing: 0.2em;
-  color: #fbbf24;
+  color: #9ca3af;
 }
 
 .hero-title {
@@ -462,11 +461,12 @@ a {
 }
 
 .cv-sheet {
-  background: #ffffff;
-  color: #18181b;
+  background: #111318;
+  color: #e5e7eb;
   border-radius: 6px;
   padding: 36px 34px 34px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
   font-size: 11.4px;
@@ -479,7 +479,7 @@ a {
 }
 
 .cv-sheet a:hover {
-  opacity: 0.65;
+  opacity: 0.7;
   text-decoration: underline;
 }
 
@@ -491,18 +491,18 @@ a {
 
 .sheet-name {
   font-size: 23px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
-  color: #111111;
+  color: #ffffff;
   line-height: 1.15;
 }
 
 .sheet-subtitle {
   margin-top: 5px;
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 300;
   letter-spacing: 0.24em;
-  color: #52525b;
+  color: #9ca3af;
 }
 
 .sheet-contact-row {
@@ -512,7 +512,7 @@ a {
   align-items: center;
   gap: 14px;
   font-size: 10.5px;
-  color: #3f3f46;
+  color: #a1a1aa;
   line-height: 1.5;
 }
 
@@ -529,8 +529,8 @@ a {
   height: 84px;
   border-radius: 50%;
   overflow: hidden;
-  background: #e4e4e7;
-  border: 1.5px solid #d4d4d8;
+  background: #1c1f26;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
   margin: 0 auto;
 }
 
@@ -539,10 +539,11 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  filter: grayscale(100%) contrast(1.06);
   display: block;
 }
 
-/* Sheet Body Two-Column Grid with Vertical Rule */
+/* Sheet Body Two-Column Grid with Single Bold Vertical Rule */
 .sheet-body {
   display: grid;
   grid-template-columns: 36% 64%;
@@ -552,7 +553,7 @@ a {
 .sheet-col-left {
   text-align: right;
   padding-right: 18px;
-  border-right: 2.5px solid #111111;
+  border-right: 2px solid rgba(255, 255, 255, 0.72);
 }
 
 .sheet-col-right {
@@ -571,43 +572,44 @@ a {
 .sheet-heading {
   margin: 0 0 7px;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #111111;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
 }
 
 .sheet-text {
   margin: 0;
-  color: #3f3f46;
+  color: #a1a1aa;
   font-size: 10.7px;
+  font-weight: 300;
   line-height: 1.45;
 }
 
 .sheet-date {
   font-size: 10px;
-  color: #52525b;
+  color: #9ca3af;
   font-style: italic;
   margin-bottom: 1px;
 }
 
 .sheet-item-title {
   font-size: 11.2px;
-  font-weight: 700;
-  color: #18181b;
+  font-weight: 600;
+  color: #ffffff;
   line-height: 1.3;
 }
 
 .sheet-location {
   font-size: 10.2px;
-  color: #52525b;
+  color: #9ca3af;
   margin-bottom: 3px;
 }
 
-/* Skills Bars */
+/* Skills Bars (Monochrome White on Dark) */
 .sheet-skill-group {
   font-size: 10.5px;
-  font-weight: 600;
-  color: #27272a;
+  font-weight: 500;
+  color: #e5e7eb;
   margin: 8px 0 5px;
 }
 
@@ -625,13 +627,13 @@ a {
   justify-content: flex-end;
   gap: 9px;
   font-size: 10.2px;
-  color: #3f3f46;
+  color: #a1a1aa;
 }
 
 .skill-bar {
   width: 66px;
-  height: 4.5px;
-  background: #d4d4d8;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 1px;
   overflow: hidden;
   flex-shrink: 0;
@@ -641,7 +643,7 @@ a {
 .skill-bar i {
   display: block;
   height: 100%;
-  background: #18181b;
+  background: #ffffff;
 }
 
 /* Experience & Projects */
@@ -664,9 +666,15 @@ a {
 .sheet-bullets {
   margin: 3px 0 0;
   padding-left: 13px;
-  color: #27272a;
+  color: #d4d4d8;
   font-size: 10.5px;
-  line-height: 1.42;
+  font-weight: 300;
+  line-height: 1.44;
+}
+
+.sheet-bullets strong {
+  color: #ffffff;
+  font-weight: 500;
 }
 
 .sheet-bullets li {
@@ -727,8 +735,8 @@ a {
 
 .letter-salutation {
   font-size: 11.6px;
-  font-weight: 700;
-  color: #18181b;
+  font-weight: 600;
+  color: #ffffff;
   margin: 4px 0 14px;
 }
 
@@ -736,11 +744,17 @@ a {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  color: #27272a;
+  color: #d4d4d8;
   font-size: 11.2px;
-  line-height: 1.62;
+  font-weight: 300;
+  line-height: 1.64;
   text-align: justify;
   hyphens: auto;
+}
+
+.letter-paragraphs strong {
+  color: #ffffff;
+  font-weight: 500;
 }
 
 .letter-paragraphs p {
@@ -754,7 +768,7 @@ a {
 
 .letter-regards {
   font-size: 11px;
-  color: #3f3f46;
+  color: #a1a1aa;
   margin-bottom: 8px;
 }
 
@@ -763,13 +777,13 @@ a {
   width: auto;
   display: block;
   margin: 2px 0 6px -4px;
-  filter: contrast(1.1);
+  filter: invert(1) brightness(1.15);
 }
 
 .letter-signer {
   font-size: 11.5px;
-  font-weight: 700;
-  color: #111111;
+  font-weight: 600;
+  color: #ffffff;
 }
 
 .skill-chips {
@@ -1203,176 +1217,120 @@ a {
   background: var(--bg);
 }
 
-/* Quick Discipline Jump Pills */
+/* Minimal Monochrome Discipline Jump Bar */
 .discipline-jump-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .disc-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 9px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #e5e7eb;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.78rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: #d4d4d8;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .disc-pill:hover {
-  transform: translateY(-1px);
-  background: var(--surface-hover);
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
 }
 
 .disc-pill-code {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 5px;
-  letter-spacing: 0.06em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #ffffff;
 }
-
-.disc-pill-arc { border-color: rgba(56, 189, 248, 0.35); }
-.disc-pill-arc .disc-pill-code { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
-.disc-pill-arc:hover { border-color: #38bdf8; }
-
-.disc-pill-id { border-color: rgba(245, 158, 11, 0.35); }
-.disc-pill-id .disc-pill-code { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-.disc-pill-id:hover { border-color: #fbbf24; }
-
-.disc-pill-ls { border-color: rgba(52, 211, 153, 0.35); }
-.disc-pill-ls .disc-pill-code { background: rgba(52, 211, 153, 0.16); color: #34d399; }
-.disc-pill-ls:hover { border-color: #34d399; }
 
 .discipline-stack {
   display: grid;
   gap: 64px;
 }
 
+/* Monochrome Architectural Discipline Group */
 .discipline-block {
   display: flex;
   flex-direction: column;
-  --disc-accent: #ffffff;
-  --disc-glow: rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.018);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-top: 3px solid var(--disc-accent);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  padding-top: 26px;
 }
 
-.discipline-arc {
-  --disc-accent: #38bdf8;
-  --disc-glow: rgba(56, 189, 248, 0.11);
+.discipline-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.discipline-id {
-  --disc-accent: #fbbf24;
-  --disc-glow: rgba(251, 191, 36, 0.11);
+.discipline-header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
 }
 
-.discipline-ls {
-  --disc-accent: #34d399;
-  --disc-glow: rgba(52, 211, 153, 0.11);
+.discipline-index {
+  font-size: 1.9rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1;
 }
 
-/* Integrated Chapter Header Bar (Seamlessly Attached to Projects Inside) */
-.discipline-banner {
-  position: relative;
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  align-items: center;
-  background: linear-gradient(95deg, var(--disc-glow), rgba(14, 16, 22, 0.96) 58%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
-  overflow: hidden;
-}
-
-.discipline-block .real-projects-grid {
-  padding: 24px;
-}
-
-.discipline-banner-art {
-  width: 100%;
-  height: 100%;
-  min-height: 128px;
-  max-height: 152px;
-  object-fit: cover;
-  display: block;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-  background: #090b0f;
-}
-
-.discipline-banner-content {
-  position: relative;
-  z-index: 1;
-  padding: 20px 26px;
-}
-
-.discipline-title-row {
+.discipline-title-line {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
-.discipline-badge {
-  display: inline-block;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--disc-accent);
-  color: #090a0d;
-}
-
-.discipline-banner-content h3 {
+.discipline-header h3 {
   margin: 0;
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
   color: #ffffff;
   line-height: 1.15;
 }
 
-.discipline-sub {
-  font-size: 0.95rem;
+.discipline-code {
+  font-size: 0.7rem;
   font-weight: 600;
-  color: var(--disc-accent);
-  margin-bottom: 4px;
+  letter-spacing: 0.14em;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
 }
 
-.discipline-banner-content p {
-  margin: 0;
+.discipline-sub {
   font-size: 0.88rem;
-  color: #cbd5e1;
-  max-width: 68ch;
+  font-weight: 300;
+  color: #d4d4d8;
 }
 
-.discipline-watermark {
-  position: absolute;
-  right: 22px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 4.5rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--disc-accent);
-  opacity: 0.08;
-  pointer-events: none;
-  user-select: none;
-  line-height: 1;
+.discipline-desc {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.6;
 }
 
 /* Real Project Cards Grid */
@@ -2179,12 +2137,54 @@ p,
     min-height: 297mm;
     padding: 15mm 14mm 13mm;
     margin: 0;
+    border: none !important;
     border-radius: 0;
+    background: #ffffff !important;
+    color: #18181b !important;
     box-shadow: none !important;
     page-break-after: always;
     break-after: page;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .cv-sheet .sheet-name,
+  .cv-sheet .sheet-heading,
+  .cv-sheet .sheet-item-title,
+  .cv-sheet .letter-salutation,
+  .cv-sheet .letter-signer,
+  .cv-sheet .sheet-bullets strong,
+  .cv-sheet .letter-paragraphs strong {
+    color: #111111 !important;
+  }
+
+  .cv-sheet .sheet-subtitle,
+  .cv-sheet .sheet-contact-row,
+  .cv-sheet .sheet-text,
+  .cv-sheet .sheet-date,
+  .cv-sheet .sheet-location,
+  .cv-sheet .sheet-skill-group,
+  .cv-sheet .sheet-skills-list li,
+  .cv-sheet .sheet-bullets,
+  .cv-sheet .letter-paragraphs,
+  .cv-sheet .letter-regards {
+    color: #3f3f46 !important;
+  }
+
+  .cv-sheet .sheet-col-left {
+    border-right-color: #111111 !important;
+  }
+
+  .cv-sheet .skill-bar {
+    background: #d4d4d8 !important;
+  }
+
+  .cv-sheet .skill-bar i {
+    background: #111111 !important;
+  }
+
+  .cv-sheet .letter-signature {
+    filter: contrast(1.1) !important;
   }
 
   .cv-sheet:last-child {
