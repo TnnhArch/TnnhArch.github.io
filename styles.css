@@ -290,38 +290,41 @@ a {
 }
 
 .hero-content {
-  max-width: 660px;
+  max-width: 860px;
 }
 
 .hero-kicker {
   margin: 0 0 14px;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.18em;
   color: #fbbf24;
 }
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+  font-size: clamp(1.55rem, 2.85vw, 2.65rem);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: #ffffff;
 }
 
 .hero-lead {
   margin: 0 0 28px;
-  font-size: 1rem;
-  color: #d1d5db;
-  max-width: 56ch;
-  line-height: 1.7;
+  font-size: 0.98rem;
+  font-weight: 300;
+  color: #cbd5e1;
+  max-width: 58ch;
+  line-height: 1.72;
 }
 
 .hero-lead strong {
   color: #ffffff;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .hero-contact-bar {
@@ -334,8 +337,9 @@ a {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.78rem;
-  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: #9ca3af;
 }
 
 .hero-contact-bar a:hover {
@@ -387,13 +391,14 @@ a {
 }
 
 .hi-title {
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 400;
   color: #ffffff;
 }
 
 .hi-sub {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  font-weight: 300;
   color: var(--text-muted);
 }
 
@@ -1939,6 +1944,10 @@ a {
   .real-projects-grid.three-col,
   .real-project-card.featured-wide {
     grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    white-space: normal;
   }
 
   .hero-index {
