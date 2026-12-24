@@ -209,6 +209,20 @@
     sidePrev.disabled = currentPageIndex <= 0;
     sideNext.disabled = currentPageIndex >= TOTAL_PAGES - 1;
 
+    if (flipbookHost) {
+      if (!isSingleMode) {
+        if (currentPageIndex === 0) {
+          flipbookHost.style.transform = "translateX(-25%)";
+        } else if (currentPageIndex >= TOTAL_PAGES - 1) {
+          flipbookHost.style.transform = "translateX(25%)";
+        } else {
+          flipbookHost.style.transform = "translateX(0)";
+        }
+      } else {
+        flipbookHost.style.transform = "translateX(0)";
+      }
+    }
+
     const cards = thumbGrid.querySelectorAll(".thumb-card");
     cards.forEach(function (card, idx) {
       card.classList.toggle("current", idx === currentPageIndex);

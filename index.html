@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Sticky Top Navigation (Smooth Scroll Anchor Links) -->
@@ -38,191 +38,62 @@
 
   <main>
     <!-- =========================================================
-         HERO: ARCHITECTURAL ART + CORE BIM / TOOL IDENTITY + CONTACT
+         HERO: OBSIDIAN ARCHITECTURAL ART + CORE BIM IDENTITY + CONTACT
     ========================================================== -->
     <section id="hero" class="hero-section">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-bg-art" aria-hidden="true">
+        <img src="assets/projects/real/canal-3.jpg" alt="" />
+      </div>
+      <div class="hero-bg-vignette" aria-hidden="true"></div>
+
       <div class="container hero-inner">
         <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span class="hero-dot"></span>
-            <span>ARCHITECT · BIM SPECIALIST · BIM TOOL DEVELOPER</span>
-          </div>
-          <h1 class="hero-title">
-            Truong Nguyen<br />
-            <span class="hero-title-outline">Ngoc Hoang</span>
-          </h1>
+          <p class="hero-kicker">ARCHITECT · BIM SPECIALIST · BIM TOOL DEVELOPER</p>
+          <h1 class="hero-title">Truong Nguyen Ngoc Hoang</h1>
           <p class="hero-lead">
-            Bridging <strong>Architectural Design</strong> with <strong>Multi-Discipline BIM Production</strong> and <strong>Software Engineering</strong>. Delivering international <strong>ARC · ID · Landscape</strong> BIM packages alongside custom Autodesk Revit add-ins (<strong>pyBIM</strong>) and <strong>AI / MCP</strong> automation workflows.
+            Bridging <strong>Architectural Design</strong> with <strong>Multi-Discipline BIM Production</strong> (ARC · ID · Landscape) and <strong>Software Engineering</strong> — building custom Autodesk Revit add-ins (<strong>pyBIM</strong>) and <strong>AI / MCP</strong> workflows for international projects.
           </p>
 
-          <!-- Direct Contact Strip -->
-          <div class="hero-contact-grid">
-            <a href="mailto:hoang.truongarch@gmail.com" class="hero-contact-item">
-              <span class="hc-label">EMAIL</span>
-              <span class="hc-val">hoang.truongarch@gmail.com</span>
-            </a>
-            <a href="tel:+84336268521" class="hero-contact-item">
-              <span class="hc-label">PHONE</span>
-              <span class="hc-val">(+84) 336 268 521</span>
-            </a>
-            <div class="hero-contact-item">
-              <span class="hc-label">LOCATION</span>
-              <span class="hc-val">Binh Thanh, Ho Chi Minh City</span>
-            </div>
-            <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer" class="hero-contact-item">
-              <span class="hc-label">GITHUB</span>
-              <span class="hc-val">github.com/TnnhArch ↗</span>
-            </a>
+          <!-- Clean Architectural Contact Line -->
+          <div class="hero-contact-bar">
+            <a href="mailto:hoang.truongarch@gmail.com">hoang.truongarch@gmail.com</a>
+            <span class="hc-sep">/</span>
+            <a href="tel:+84336268521">(+84) 336 268 521</a>
+            <span class="hc-sep">/</span>
+            <span>Ho Chi Minh City, Vietnam</span>
+            <span class="hc-sep">/</span>
+            <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer">github.com/TnnhArch ↗</a>
           </div>
 
           <div class="hero-actions">
             <a href="#cv" class="btn btn-primary">View 2-Page CV ↓</a>
-            <a href="#portfolio" class="btn btn-outline">Portfolio Book (50p) ↓</a>
-            <a href="#projects" class="btn btn-outline">Projects (ARC · ID · LS)</a>
-            <a href="#tools" class="btn btn-ghost">pyBIM Toolkit ↗</a>
-          </div>
-        </div>
-
-        <!-- Architectural Line-Art & BIM Wireframe Artwork -->
-        <div class="hero-art-panel" aria-hidden="true">
-          <div class="hero-art-frame">
-            <div class="art-frame-head">
-              <span>ELEVATION // BIM_MODEL_01.RVT</span>
-              <span>LOD 400 · REVIT API</span>
-            </div>
-            <svg class="hero-arch-svg" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="archFade" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
-                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01" />
-                </linearGradient>
-                <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85" />
-                  <stop offset="55%" stop-color="#ffffff" stop-opacity="0.55" />
-                  <stop offset="100%" stop-color="#34d399" stop-opacity="0.7" />
-                </linearGradient>
-              </defs>
-
-              <!-- Architectural Coordinate Grid & Axes -->
-              <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.75">
-                <line x1="40" y1="30" x2="40" y2="380" />
-                <line x1="120" y1="30" x2="120" y2="380" />
-                <line x1="200" y1="30" x2="200" y2="380" />
-                <line x1="280" y1="30" x2="280" y2="380" />
-                <line x1="360" y1="30" x2="360" y2="380" />
-                <line x1="440" y1="30" x2="440" y2="380" />
-                <line x1="20" y1="80" x2="500" y2="80" />
-                <line x1="20" y1="150" x2="500" y2="150" />
-                <line x1="20" y1="220" x2="500" y2="220" />
-                <line x1="20" y1="290" x2="500" y2="290" />
-                <line x1="20" y1="355" x2="500" y2="355" />
-              </g>
-
-              <!-- Grid Bubbles (Revit Axis Style) -->
-              <g font-family="JetBrains Mono, monospace" font-size="8" fill="#9ca3af" text-anchor="middle">
-                <circle cx="120" cy="24" r="9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9" />
-                <text x="120" y="27">A</text>
-                <circle cx="200" cy="24" r="9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9" />
-                <text x="200" y="27">B</text>
-                <circle cx="280" cy="24" r="9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9" />
-                <text x="280" y="27">C</text>
-                <circle cx="360" cy="24" r="9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9" />
-                <text x="360" y="27">D</text>
-              </g>
-
-              <!-- Landscape Toposolid Contour Curves (Bottom) -->
-              <path d="M24 355 Q130 330 230 348 T496 335" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.1" fill="none" />
-              <path d="M24 370 Q150 344 265 362 T496 352" stroke="#34d399" stroke-opacity="0.28" stroke-width="0.9" fill="none" />
-              <path d="M24 385 Q175 362 290 376 T496 370" stroke="#34d399" stroke-opacity="0.16" stroke-width="0.8" fill="none" />
-
-              <!-- Architectural Isometric / Elevation Massing -->
-              <!-- Back Tower Wireframe -->
-              <polygon points="155,355 155,95 255,62 315,82 315,355" fill="url(#archFade)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.1" />
-              <line x1="255" y1="62" x2="255" y2="355" stroke="#ffffff" stroke-opacity="0.26" stroke-width="0.9" />
-
-              <!-- Floor Slabs / Louvers on Main Tower -->
-              <g stroke="#ffffff" stroke-opacity="0.24" stroke-width="0.85">
-                <line x1="155" y1="125" x2="255" y2="92" />
-                <line x1="255" y1="92" x2="315" y2="112" />
-                <line x1="155" y1="155" x2="255" y2="122" />
-                <line x1="255" y1="122" x2="315" y2="142" />
-                <line x1="155" y1="185" x2="255" y2="152" />
-                <line x1="255" y1="152" x2="315" y2="172" />
-                <line x1="155" y1="215" x2="255" y2="182" />
-                <line x1="255" y1="182" x2="315" y2="202" />
-                <line x1="155" y1="245" x2="255" y2="212" />
-                <line x1="255" y1="212" x2="315" y2="232" />
-                <line x1="155" y1="275" x2="255" y2="242" />
-                <line x1="255" y1="242" x2="315" y2="262" />
-              </g>
-
-              <!-- Cantilever Podium & Curved Balcony Geometry -->
-              <polygon points="88,355 88,248 210,218 288,242 288,355" fill="#0d1118" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.3" />
-              <line x1="210" y1="218" x2="210" y2="355" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" />
-              <path d="M88 278 C130 264, 175 256, 210 248 L288 272" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="1.35" fill="none" />
-              <path d="M88 308 C130 294, 175 286, 210 278 L288 302" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" fill="none" />
-
-              <!-- Right Wing Glass Pavilion -->
-              <polygon points="288,355 288,196 392,164 442,182 442,355" fill="url(#archFade)" stroke="#ffffff" stroke-opacity="0.48" stroke-width="1.1" />
-              <line x1="392" y1="164" x2="392" y2="355" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.9" />
-              <line x1="340" y1="180" x2="340" y2="355" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.8" stroke-dasharray="3 3" />
-
-              <!-- Parametric / AI-MCP Computational Node Graph Overlay -->
-              <path d="M120 140 L210 218 L340 130 L420 112" stroke="url(#accentLine)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" />
-              <circle cx="120" cy="140" r="4" fill="#38bdf8" />
-              <circle cx="210" cy="218" r="4.5" fill="#ffffff" />
-              <circle cx="340" cy="130" r="4" fill="#f59e0b" />
-              <circle cx="420" cy="112" r="4" fill="#34d399" />
-
-              <!-- Dimension & Elevation Callouts -->
-              <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#cbd5e1">
-                <line x1="452" y1="62" x2="492" y2="62" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8" />
-                <text x="454" y="57">+84.00m</text>
-                <line x1="452" y1="164" x2="492" y2="164" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8" />
-                <text x="454" y="159">+42.50m</text>
-                <line x1="452" y1="355" x2="492" y2="355" stroke="#34d399" stroke-opacity="0.65" stroke-width="0.9" />
-                <text x="454" y="350">±0.00m</text>
-              </g>
-            </svg>
-            <div class="art-frame-foot">
-              <div class="art-metric"><span>96</span><small>pyBIM Tools</small></div>
-              <div class="art-metric"><span>3</span><small>BIM Disciplines</small></div>
-              <div class="art-metric"><span>MCP + AI</span><small>Revit Bridge</small></div>
-            </div>
+            <a href="#portfolio" class="btn btn-outline">Portfolio Book ↓</a>
+            <a href="#tools" class="btn btn-outline">pyBIM Toolkit (96 Tools)</a>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Core Focus Strip -->
-      <div class="container hero-pillars">
-        <a href="#projects" class="pillar-item">
-          <span class="pillar-num">01</span>
-          <div>
-            <strong>BIM Production</strong>
-            <span>ARC · ID · Landscape (GCC / Dubai)</span>
-          </div>
+      <!-- Minimal Architectural Index Strip -->
+      <div class="container hero-index">
+        <a href="#projects" class="hero-index-item">
+          <span class="hi-num">01</span>
+          <span class="hi-title">BIM Production</span>
+          <span class="hi-sub">ARC · ID · Landscape (Dubai / GCC)</span>
         </a>
-        <a href="#tools" class="pillar-item">
-          <span class="pillar-num">02</span>
-          <div>
-            <strong>BIM Tool Development</strong>
-            <span>pyBIM · C#/.NET · Revit API · Python</span>
-          </div>
+        <a href="#tools" class="hero-index-item">
+          <span class="hi-num">02</span>
+          <span class="hi-title">BIM Tool Suite</span>
+          <span class="hi-sub">pyBIM · 96 Revit Tools · C# / Python</span>
         </a>
-        <a href="#tools" class="pillar-item">
-          <span class="pillar-num">03</span>
-          <div>
-            <strong>AI &amp; Scan-to-BIM</strong>
-            <span>MCP Bridge · Point Cloud Automation</span>
-          </div>
+        <a href="#tools" class="hero-index-item">
+          <span class="hi-num">03</span>
+          <span class="hi-title">AI &amp; Scan-to-BIM</span>
+          <span class="hi-sub">MCP Bridge · Point Cloud Automation</span>
         </a>
-        <a href="#portfolio" class="pillar-item">
-          <span class="pillar-num">04</span>
-          <div>
-            <strong>Architecture Portfolio</strong>
-            <span>50-Page Interactive Book (2019–2024)</span>
-          </div>
+        <a href="#portfolio" class="hero-index-item">
+          <span class="hi-num">04</span>
+          <span class="hi-title">Portfolio Book</span>
+          <span class="hi-sub">50-Page Interactive Monograph</span>
         </a>
       </div>
     </section>
@@ -906,6 +777,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
