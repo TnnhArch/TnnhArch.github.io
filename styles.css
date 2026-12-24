@@ -287,36 +287,38 @@ a {
 }
 
 .hero-content {
-  max-width: 860px;
+  width: min(650px, 100%);
+  max-width: 650px;
 }
 
 .hero-kicker {
   margin: 0 0 14px;
-  font-family: "JetBrains Mono", monospace;
   font-size: 0.74rem;
-  font-weight: 400;
-  letter-spacing: 0.18em;
+  font-weight: 300;
+  letter-spacing: 0.2em;
   color: #fbbf24;
 }
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(1.55rem, 2.85vw, 2.65rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.08em;
+  font-size: clamp(1.35rem, 2.25vw, 2.02rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.095em;
   text-transform: uppercase;
   white-space: nowrap;
   color: #ffffff;
 }
 
 .hero-lead {
-  margin: 0 0 28px;
-  font-size: 0.98rem;
+  margin: 0 0 26px;
+  width: 100%;
+  max-width: 100%;
+  font-size: 0.96rem;
   font-weight: 300;
   color: #cbd5e1;
-  max-width: 58ch;
   line-height: 1.72;
+  text-wrap: pretty;
 }
 
 .hero-lead strong {
@@ -325,17 +327,18 @@ a {
 }
 
 .hero-contact-bar {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  justify-content: space-between;
+  gap: 8px 10px;
   padding: 13px 0;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  font-family: "JetBrains Mono", monospace;
   font-size: 0.76rem;
-  font-weight: 400;
+  font-weight: 300;
   color: #9ca3af;
 }
 
@@ -345,14 +348,22 @@ a {
 }
 
 .hc-sep {
-  color: rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.22);
   user-select: none;
 }
 
 .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+}
+
+.hero-actions .btn {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 0.84rem;
+  white-space: nowrap;
 }
 
 /* Minimal Architectural Index Strip */
