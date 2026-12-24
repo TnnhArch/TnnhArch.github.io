@@ -2269,10 +2269,10 @@ h2:not(.sheet-heading),
 .section-head h2,
 .section-head-row h2 {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(1.12rem, 1.5vw, 1.42rem) !important;
+  font-size: 23px !important;
   font-weight: 600 !important;
-  letter-spacing: 0.1em !important;
-  line-height: 1.2 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.15 !important;
 }
 
 .cv-sheet .sheet-heading {
