@@ -469,10 +469,10 @@ body.theme-light .intro-line-fill {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-@media (max-width: 1360px) {
+@media (max-width: 1480px) {
   .hero-mode-tab {
-    padding: 6px 8px;
-    font-size: 0.69rem;
+    padding: 6px 7px;
+    font-size: 0.68rem;
   }
 
   .hmt-num {
