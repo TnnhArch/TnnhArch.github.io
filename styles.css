@@ -1055,7 +1055,7 @@ body.theme-color .color-swatch-bar {
 
 .sheet-refs-grid {
   display: grid;
-  grid-template-columns: 0.92fr 1.24fr 0.96fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   align-items: start;
 }
