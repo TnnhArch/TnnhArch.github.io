@@ -1544,13 +1544,77 @@
   window.addEventListener("keydown", function (e) {
     if (document.activeElement === pageInput) return;
     if (e.key === "ArrowRight") {
+      stopAutoFlipPermanently();
       if (pageFlip) pageFlip.flipNext();
     } else if (e.key === "ArrowLeft") {
+      stopAutoFlipPermanently();
       if (pageFlip) pageFlip.flipPrev();
     } else if (e.key === "Escape") {
       toggleThumbs(false);
     }
   });
+
+  // Auto-flip Portfolio Book on scroll into view; stop permanently on any user interaction
+  let autoFlipTimer = null;
+  let autoFlipStartDelay = null;
+  let userInteractedWithBook = false;
+
+  function clearAutoFlipTimers() {
+    if (autoFlipStartDelay) {
+      clearTimeout(autoFlipStartDelay);
+      autoFlipStartDelay = null;
+    }
+    if (autoFlipTimer) {
+      clearInterval(autoFlipTimer);
+      autoFlipTimer = null;
+    }
+  }
+
+  function stopAutoFlipPermanently() {
+    userInteractedWithBook = true;
+    clearAutoFlipTimers();
+  }
+
+  function startAutoFlip() {
+    if (userInteractedWithBook || autoFlipTimer || autoFlipStartDelay) return;
+    autoFlipStartDelay = setTimeout(function () {
+      autoFlipStartDelay = null;
+      if (userInteractedWithBook || !pageFlip) return;
+      if (currentPageIndex < TOTAL_PAGES - 1) {
+        try { pageFlip.flipNext(); } catch (_) {}
+      }
+      autoFlipTimer = setInterval(function () {
+        if (userInteractedWithBook || !pageFlip) {
+          clearAutoFlipTimers();
+          return;
+        }
+        if (currentPageIndex >= TOTAL_PAGES - 1) {
+          clearAutoFlipTimers();
+          return;
+        }
+        try { pageFlip.flipNext(); } catch (_) {}
+      }, 2800);
+    }, 900);
+  }
+
+  if (viewerShell) {
+    ["pointerdown", "mousedown", "touchstart", "wheel"].forEach(function (evtName) {
+      viewerShell.addEventListener(evtName, stopAutoFlipPermanently, { passive: true, capture: true });
+    });
+  }
+
+  const portfolioSec = document.getElementById("portfolio");
+  if (portfolioSec && "IntersectionObserver" in window) {
+    const pfObserver = new IntersectionObserver(function (entries) {
+      if (userInteractedWithBook) return;
+      if (entries[0].isIntersecting) {
+        startAutoFlip();
+      } else {
+        clearAutoFlipTimers();
+      }
+    }, { threshold: 0.35 });
+    pfObserver.observe(portfolioSec);
+  }
 
   let resizeTimer = null;
   window.addEventListener("resize", function () {
