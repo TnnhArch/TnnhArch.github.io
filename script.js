@@ -51,10 +51,24 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   if (pageTotal) pageTotal.textContent = String(TOTAL_PAGES);
 
-  // Global Site Dark / Light / Color Mode Toggle
+  // Global Site Dark / Light / Color Mode Toggle + Circular Color Swatches
   const themeModeDark = document.getElementById("themeModeDark");
   const themeModeLight = document.getElementById("themeModeLight");
   const themeModeColor = document.getElementById("themeModeColor");
+  const colorSwatches = Array.from(document.querySelectorAll(".color-swatch"));
+
+  function applyColorPreset(preset) {
+    const valid = ["blueprint", "emerald", "terracotta", "indigo", "sand"];
+    const p = valid.indexOf(preset) >= 0 ? preset : "blueprint";
+    document.body.setAttribute("data-color-preset", p);
+    colorSwatches.forEach(function (sw) {
+      sw.classList.toggle("active", sw.getAttribute("data-preset") === p);
+    });
+    try {
+      localStorage.setItem("site-color-preset", p);
+    } catch (_) {}
+  }
+
   function applySiteTheme(mode) {
     const isLight = mode === "light";
     const isColor = mode === "color";
@@ -67,10 +81,16 @@
       localStorage.setItem("site-theme", isLight ? "light" : (isColor ? "color" : "dark"));
     } catch (_) {}
   }
+
   try {
+    const savedPreset = localStorage.getItem("site-color-preset");
+    applyColorPreset(savedPreset || "blueprint");
     const saved = localStorage.getItem("site-theme");
     if (saved === "light" || saved === "dark" || saved === "color") applySiteTheme(saved);
-  } catch (_) {}
+  } catch (_) {
+    applyColorPreset("blueprint");
+  }
+
   if (themeModeDark) {
     themeModeDark.addEventListener("click", function () { applySiteTheme("dark"); });
   }
@@ -80,6 +100,12 @@
   if (themeModeColor) {
     themeModeColor.addEventListener("click", function () { applySiteTheme("color"); });
   }
+  colorSwatches.forEach(function (sw) {
+    sw.addEventListener("click", function () {
+      applyColorPreset(sw.getAttribute("data-preset"));
+      applySiteTheme("color");
+    });
+  });
 
   // ZHA-Style TNNH Intro Splash
   const introSplash = document.getElementById("introSplash");
@@ -169,6 +195,51 @@
       const isLight = document.body.classList.contains("theme-light");
       const isColor = document.body.classList.contains("theme-color");
       if (isColor) {
+        const preset = document.body.getAttribute("data-color-preset") || "blueprint";
+        if (preset === "emerald") {
+          return {
+            ink: "rgba(236, 253, 245, 0.94)",
+            mid: "rgba(110, 231, 183, 0.54)",
+            faint: "rgba(16, 185, 129, 0.2)",
+            fill: "rgba(16, 185, 129, 0.09)",
+            card: "#0e2620",
+            accent: "#10b981",
+            pulse: "#fbbf24"
+          };
+        }
+        if (preset === "terracotta") {
+          return {
+            ink: "rgba(255, 247, 237, 0.94)",
+            mid: "rgba(253, 186, 116, 0.56)",
+            faint: "rgba(249, 115, 22, 0.22)",
+            fill: "rgba(249, 115, 22, 0.09)",
+            card: "#231813",
+            accent: "#f97316",
+            pulse: "#fcd34d"
+          };
+        }
+        if (preset === "indigo") {
+          return {
+            ink: "rgba(245, 243, 255, 0.94)",
+            mid: "rgba(196, 181, 253, 0.56)",
+            faint: "rgba(167, 139, 250, 0.22)",
+            fill: "rgba(139, 92, 246, 0.1)",
+            card: "#18142e",
+            accent: "#a78bfa",
+            pulse: "#38bdf8"
+          };
+        }
+        if (preset === "sand") {
+          return {
+            ink: "rgba(28, 25, 23, 0.92)",
+            mid: "rgba(87, 83, 78, 0.52)",
+            faint: "rgba(120, 82, 42, 0.18)",
+            fill: "rgba(180, 83, 9, 0.06)",
+            card: "#fcfaf5",
+            accent: "#b45309",
+            pulse: "#0f766e"
+          };
+        }
         return {
           ink: "rgba(224, 242, 254, 0.94)",
           mid: "rgba(125, 211, 252, 0.56)",

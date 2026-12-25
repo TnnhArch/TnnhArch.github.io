@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
 </head>
 <body>
   <!-- ZHA-Style Minimal Architectural Intro Splash -->
@@ -40,10 +40,19 @@
       </nav>
 
       <div class="topbar-right">
-        <div class="site-theme-toggle" role="group" aria-label="Site color mode">
-          <button id="themeModeDark" class="theme-mode-btn active" type="button">Dark</button>
-          <button id="themeModeLight" class="theme-mode-btn" type="button">Light</button>
-          <button id="themeModeColor" class="theme-mode-btn" type="button">Color</button>
+        <div class="site-theme-wrap">
+          <div class="site-theme-toggle" role="group" aria-label="Site color mode">
+            <button id="themeModeDark" class="theme-mode-btn active" type="button">Dark</button>
+            <button id="themeModeLight" class="theme-mode-btn" type="button">Light</button>
+            <button id="themeModeColor" class="theme-mode-btn" type="button">Color</button>
+          </div>
+          <div id="colorSwatchBar" class="color-swatch-bar" role="group" aria-label="Color theme presets">
+            <button type="button" class="color-swatch active" data-preset="blueprint" title="Blueprint Navy" aria-label="Blueprint Navy" style="--swatch:#38bdf8;"></button>
+            <button type="button" class="color-swatch" data-preset="emerald" title="Emerald Slate" aria-label="Emerald Slate" style="--swatch:#10b981;"></button>
+            <button type="button" class="color-swatch" data-preset="terracotta" title="Terracotta Copper" aria-label="Terracotta Copper" style="--swatch:#f97316;"></button>
+            <button type="button" class="color-swatch" data-preset="indigo" title="Indigo Violet" aria-label="Indigo Violet" style="--swatch:#a78bfa;"></button>
+            <button type="button" class="color-swatch" data-preset="sand" title="Warm Sand" aria-label="Warm Sand" style="--swatch:#d97706;"></button>
+          </div>
         </div>
         <a href="https://github.com/TnnhArch" target="_blank" rel="noopener noreferrer" class="icon-link">GitHub ↗</a>
         <a href="mailto:hoang.truongarch@gmail.com" class="icon-link accent-link">Contact</a>
@@ -868,6 +877,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
-  <script src="script.js?v=34"></script>
+  <script src="script.js?v=35"></script>
 </body>
 </html>
