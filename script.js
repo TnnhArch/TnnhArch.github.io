@@ -92,20 +92,21 @@
     introSplash.addEventListener("click", dismissIntro);
   }
 
-  // Live 3D Parametric Architectural Pendant Wave (Vibia Algorithm-inspired)
+  // Live 4-Mode Architectural & BIM Interactive Hero Showcase
   const pCanvas = document.getElementById("parametricCanvas");
   if (pCanvas) {
     const ctx = pCanvas.getContext("2d");
-    const COLS = 20;
-    const ROWS = 9;
+    const modeButtons = Array.from(document.querySelectorAll(".hero-mode-tab"));
+    let activeMode = "tower";
     let cw = 0;
     let ch = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let animId = null;
     let isHeroVisible = true;
-    let pointerX = 0;
-    let pointerY = 0;
+    let pointerX = 0.55;
+    let pointerY = 0.45;
     let pointerActive = false;
+    let modeStartTime = performance.now();
 
     function resizeParametric() {
       const rect = pCanvas.getBoundingClientRect();
@@ -120,133 +121,452 @@
     resizeParametric();
     window.addEventListener("resize", resizeParametric);
 
+    modeButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const nextMode = btn.getAttribute("data-mode");
+        if (!nextMode) return;
+        activeMode = nextMode;
+        modeStartTime = performance.now();
+        modeButtons.forEach(function (b) {
+          const isAct = b === btn;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+      });
+    });
+
+    pCanvas.addEventListener("mousemove", function (e) {
+      const rect = pCanvas.getBoundingClientRect();
+      pointerX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      pointerY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+      pointerActive = true;
+    });
+    pCanvas.addEventListener("mouseleave", function () {
+      pointerActive = false;
+    });
+    pCanvas.addEventListener("click", function () {
+      if (activeMode === "terminal") {
+        modeStartTime = performance.now();
+      }
+    });
+
     const heroSec = document.getElementById("hero");
-    if (heroSec) {
-      heroSec.addEventListener("mousemove", function (e) {
-        const rect = pCanvas.getBoundingClientRect();
-        pointerX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-        pointerY = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
-        pointerActive = true;
-      });
-      heroSec.addEventListener("mouseleave", function () {
-        pointerActive = false;
-      });
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(function (entries) {
-          isHeroVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        io.observe(heroSec);
+    if (heroSec && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(function (entries) {
+        isHeroVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      io.observe(heroSec);
+    }
+
+    function getPalette() {
+      const isLight = document.body.classList.contains("theme-light");
+      return isLight
+        ? {
+            ink: "rgba(15, 18, 24, 0.92)",
+            mid: "rgba(15, 18, 24, 0.44)",
+            faint: "rgba(15, 18, 24, 0.14)",
+            fill: "rgba(15, 18, 24, 0.05)",
+            card: "#ffffff",
+            accent: "#111318",
+            pulse: "#2563eb"
+          }
+        : {
+            ink: "rgba(255, 255, 255, 0.92)",
+            mid: "rgba(255, 255, 255, 0.42)",
+            faint: "rgba(255, 255, 255, 0.13)",
+            fill: "rgba(255, 255, 255, 0.05)",
+            card: "#111319",
+            accent: "#ffffff",
+            pulse: "#60a5fa"
+          };
+    }
+
+    function drawPoly(pts, stroke, fill, lw) {
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        if (i === 0) ctx.moveTo(pts[i][0], pts[i][1]);
+        else ctx.lineTo(pts[i][0], pts[i][1]);
+      }
+      ctx.closePath();
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw || 1;
+        ctx.stroke();
       }
     }
 
-    function project3D(nx, nz, ny) {
-      // Subtle architectural 3/4 perspective projection
-      const yaw = -0.34;
-      const cosY = Math.cos(yaw);
-      const sinY = Math.sin(yaw);
-      const rx = nx * cosY - nz * sinY;
-      const rz = nx * sinY + nz * cosY;
+    function isoProj(x, y, z, cx, cy, sc) {
+      return [cx + (x - y) * 0.866 * sc, cy + (x + y) * 0.45 * sc - z * sc];
+    }
 
-      const persp = 2.65 / (2.65 + rz * 0.72);
-      const sx = cw * 0.52 + rx * cw * 0.44 * persp;
-      const sy = ch * 0.20 + ny * ch * 0.62 * persp + rz * ch * 0.11;
-      return { x: sx, y: sy, scale: persp, depth: rz };
+    // MODE 1: Parametric Twist Tower (3D wireframe + structural core + floor plates)
+    function drawTwistTower(t, p) {
+      const cx = cw * 0.5;
+      const cy = ch * 0.53;
+      const rotY = pointerActive ? (pointerX - 0.5) * 3.4 : t * 0.42;
+      const tilt = pointerActive ? 0.24 + (pointerY - 0.5) * 0.36 : 0.28;
+      const floors = 20;
+      const towerH = ch * 0.78;
+      const rad = Math.min(cw * 0.17, ch * 0.26);
+
+      function proj(x, y, z) {
+        const x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
+        const z1 = x * Math.sin(rotY) + z * Math.cos(rotY);
+        const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt);
+        const z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt);
+        const f = 460 / (460 + z2);
+        return [cx + x1 * f, cy + y2 * f];
+      }
+
+      // Subtle base architectural site grid
+      ctx.strokeStyle = p.faint;
+      ctx.lineWidth = 0.8;
+      for (let g = -2; g <= 2; g++) {
+        const a = proj(g * rad * 0.85, towerH * 0.5, -rad * 1.7);
+        const b = proj(g * rad * 0.85, towerH * 0.5, rad * 1.7);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        const c = proj(-rad * 1.7, towerH * 0.5, g * rad * 0.85);
+        const d = proj(rad * 1.7, towerH * 0.5, g * rad * 0.85);
+        ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+      }
+
+      let prevRing = null;
+      for (let i = 0; i <= floors; i++) {
+        const frac = i / floors;
+        const y = towerH * 0.5 - frac * towerH;
+        const twist = frac * Math.PI * 0.62;
+        const taper = 1 - frac * 0.26;
+        const ring = [];
+        for (let k = 0; k < 4; k++) {
+          const a = twist + (k * Math.PI) / 2 + Math.PI / 4;
+          ring.push(proj(Math.cos(a) * rad * taper, y, Math.sin(a) * rad * taper));
+        }
+        const isMajor = i % 4 === 0 || i === floors;
+        drawPoly(ring, isMajor ? p.ink : p.mid, i === floors ? p.fill : null, isMajor ? 1.25 : 0.65);
+
+        if (prevRing) {
+          for (let k = 0; k < 4; k++) {
+            ctx.beginPath();
+            ctx.moveTo(prevRing[k][0], prevRing[k][1]);
+            ctx.lineTo(ring[k][0], ring[k][1]);
+            ctx.strokeStyle = p.ink;
+            ctx.lineWidth = 0.95;
+            ctx.stroke();
+
+            // Subtle diagrid cross-bracing every 2nd floor
+            if (i % 2 === 0) {
+              const nextK = (k + 1) % 4;
+              ctx.beginPath();
+              ctx.moveTo(prevRing[k][0], prevRing[k][1]);
+              ctx.lineTo(ring[nextK][0], ring[nextK][1]);
+              ctx.strokeStyle = p.faint;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+        }
+        prevRing = ring;
+      }
+
+      // Central structural core axis
+      const cBot = proj(0, towerH * 0.5, 0);
+      const cTop = proj(0, -towerH * 0.53, 0);
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(cBot[0], cBot[1]); ctx.lineTo(cTop[0], cTop[1]);
+      ctx.strokeStyle = p.mid; ctx.lineWidth = 1; ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Minimal architectural elevation tag
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.mid;
+      ctx.fillText("PARAMETRIC TWIST · 60F · +240.0m", 10, 18);
+    }
+
+    // MODE 2: Kinetic Architectural Facade (Al Bahr-inspired responsive louvers)
+    function drawKineticFacade(t, p) {
+      const cols = cw < 420 ? 8 : 12;
+      const rows = 5;
+      const padX = cw * 0.06;
+      const padY = ch * 0.14;
+      const cellW = (cw - padX * 2) / cols;
+      const cellH = (ch - padY * 2) / rows;
+      const sx = pointerActive ? pointerX * cw : cw * (0.5 + Math.cos(t * 0.85) * 0.36);
+      const sy = pointerActive ? pointerY * ch : ch * (0.5 + Math.sin(t * 0.65) * 0.28);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cx = padX + (c + 0.5) * cellW;
+          const cy = padY + (r + 0.5) * cellH;
+          const dist = Math.hypot(cx - sx, cy - sy);
+          const open = Math.max(0.14, Math.min(0.92, dist / (cw * 0.36)));
+          const rx = cellW * 0.44;
+          const ry = cellH * 0.44;
+
+          drawPoly(
+            [[cx, cy - ry], [cx + rx, cy], [cx, cy + ry], [cx - rx, cy]],
+            p.faint,
+            null,
+            0.9
+          );
+
+          const ix = rx * open;
+          const iy = ry * open;
+          drawPoly(
+            [[cx, cy - iy], [cx + ix, cy], [cx, cy + iy], [cx - ix, cy]],
+            p.ink,
+            p.fill,
+            1.05
+          );
+
+          // Inner structural rib
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - ry); ctx.lineTo(cx, cy - iy);
+          ctx.moveTo(cx, cy + ry); ctx.lineTo(cx, cy + iy);
+          ctx.strokeStyle = p.faint;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+
+      // Solar attractor reticle
+      ctx.beginPath();
+      ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+      ctx.strokeStyle = p.pulse;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.mid;
+      ctx.fillText("KINETIC FACADE · SOLAR RESPONSIVE LOUVERS", 10, 18);
+    }
+
+    // MODE 3: Interactive Node Graph (Dynamo / Grasshopper / MCP Pipeline)
+    function drawNodeGraph(t, p) {
+      const nodes = [
+        { x: 0.16, y: 0.33, label: "Point Cloud", sub: "LAS / E57" },
+        { x: 0.16, y: 0.72, label: "Revit API", sub: "C# / Python" },
+        { x: 0.50, y: 0.52, label: "AI / MCP", sub: "Automation" },
+        { x: 0.84, y: 0.33, label: "pyBIM", sub: "96 Tools" },
+        { x: 0.84, y: 0.72, label: "BIM Model", sub: "LOD 400" }
+      ];
+      const edges = [[0, 2], [1, 2], [2, 3], [2, 4], [3, 4]];
+      const nw = Math.min(118, cw * 0.24);
+      const nh = 44;
+
+      let hovered = -1;
+      if (pointerActive) {
+        const mx = pointerX * cw;
+        const my = pointerY * ch;
+        for (let i = 0; i < nodes.length; i++) {
+          if (Math.abs(mx - nodes[i].x * cw) < nw * 0.55 && Math.abs(my - nodes[i].y * ch) < nh * 0.65) {
+            hovered = i;
+            break;
+          }
+        }
+      }
+
+      for (let i = 0; i < edges.length; i++) {
+        const a = edges[i][0];
+        const b = edges[i][1];
+        const na = nodes[a];
+        const nb = nodes[b];
+        const isVert = Math.abs(na.x - nb.x) < 0.05;
+        const x1 = isVert ? na.x * cw : na.x * cw + nw * 0.5;
+        const y1 = isVert ? na.y * ch + nh * 0.5 : na.y * ch;
+        const x2 = isVert ? nb.x * cw : nb.x * cw - nw * 0.5;
+        const y2 = isVert ? nb.y * ch - nh * 0.5 : nb.y * ch;
+        const mx = (x1 + x2) * 0.5;
+        const my = (y1 + y2) * 0.5;
+        const active = hovered === a || hovered === b;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (isVert) {
+          ctx.lineTo(x2, y2);
+        } else {
+          ctx.bezierCurveTo(mx, y1, mx, y2, x2, y2);
+        }
+        ctx.strokeStyle = active ? p.pulse : p.mid;
+        ctx.lineWidth = active ? 1.8 : 1.1;
+        ctx.stroke();
+
+        // Data packet pulse
+        const u = (t * 0.42 + i * 0.21) % 1;
+        let px, py;
+        if (isVert) {
+          px = x1 + (x2 - x1) * u;
+          py = y1 + (y2 - y1) * u;
+        } else {
+          const mt = 1 - u;
+          px = mt*mt*mt*x1 + 3*mt*mt*u*mx + 3*mt*u*u*mx + u*u*u*x2;
+          py = mt*mt*mt*y1 + 3*mt*mt*u*y1 + 3*mt*u*u*y2 + u*u*u*y2;
+        }
+        ctx.beginPath();
+        ctx.arc(px, py, active ? 3.4 : 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = active ? p.pulse : p.ink;
+        ctx.fill();
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const x = n.x * cw - nw * 0.5;
+        const y = n.y * ch - nh * 0.5;
+        const isH = hovered === i;
+
+        ctx.fillStyle = p.card;
+        ctx.strokeStyle = isH ? p.pulse : p.ink;
+        ctx.lineWidth = isH ? 1.6 : 1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, nw, nh, 7);
+        else ctx.rect(x, y, nw, nh);
+        ctx.fill();
+        ctx.stroke();
+
+        // Port dots
+        ctx.beginPath();
+        ctx.arc(x, y + nh * 0.5, 2.3, 0, Math.PI * 2);
+        ctx.arc(x + nw, y + nh * 0.5, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = isH ? p.pulse : p.mid;
+        ctx.fill();
+
+        ctx.fillStyle = p.ink;
+        ctx.font = '600 11.5px "Inter", sans-serif';
+        ctx.fillText(n.label, x + 10, y + 19);
+        ctx.fillStyle = p.mid;
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(n.sub, x + 10, y + 34);
+      }
+
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.mid;
+      ctx.fillText("BIM AUTOMATION PIPELINE · HOVER NODES", 10, 18);
+    }
+
+    // MODE 4: Live pyBIM Terminal + Progressive 3D Auto-Build
+    function drawTerminalBuild(t, p) {
+      const split = cw * 0.5;
+      const phase = (t * 0.62) % 5.2;
+      const lines = [
+        { cmd: "> pyBIM.create_grids(4, 3)", stat: "OK" },
+        { cmd: "> pyBIM.place_columns(12)", stat: "OK" },
+        { cmd: "> pyBIM.create_slabs(3)", stat: "OK" },
+        { cmd: "> mcp.clash_check()", stat: "0 CLASH" }
+      ];
+
+      // Terminal frame
+      const tx = 10, ty = 34, tw = split - 18, th = ch - 48;
+      ctx.fillStyle = p.fill;
+      ctx.strokeStyle = p.faint;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(tx, ty, tw, th, 8);
+      else ctx.rect(tx, ty, tw, th);
+      ctx.fill();
+      ctx.stroke();
+
+      // Terminal header line
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.mid;
+      ctx.fillText("pyBIM · REVIT MCP CONSOLE", tx + 12, ty + 20);
+      ctx.beginPath();
+      ctx.moveTo(tx, ty + 30); ctx.lineTo(tx + tw, ty + 30);
+      ctx.strokeStyle = p.faint; ctx.stroke();
+
+      ctx.font = '11px "JetBrains Mono", monospace';
+      for (let i = 0; i < lines.length; i++) {
+        if (phase > i) {
+          const isCur = Math.floor(phase) === i;
+          const ly = ty + 56 + i * 38;
+          ctx.fillStyle = isCur ? p.pulse : p.ink;
+          ctx.fillText(lines[i].cmd, tx + 12, ly);
+          ctx.fillStyle = isCur ? p.pulse : p.mid;
+          ctx.fillText("[" + lines[i].stat + "]", tx + 12, ly + 15);
+        }
+      }
+
+      // Progressive 3D Isometric Structure on right
+      const cx = split + (cw - split) * 0.52;
+      const cy = ch * 0.74;
+      const sc = Math.min(cw * 0.44, ch) * 0.145;
+
+      // Step 0: Structural Grids
+      if (phase > 0.1) {
+        ctx.strokeStyle = p.faint;
+        ctx.lineWidth = 0.9;
+        for (let i = -1.5; i <= 1.51; i += 1) {
+          const a = isoProj(i, -1.5, 0, cx, cy, sc);
+          const b = isoProj(i, 1.5, 0, cx, cy, sc);
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          const c = isoProj(-1.5, i, 0, cx, cy, sc);
+          const d = isoProj(1.5, i, 0, cx, cy, sc);
+          ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+        }
+      }
+
+      // Step 1: Columns rising
+      if (phase > 1.0) {
+        const colH = Math.min(1, (phase - 1.0) * 1.4) * 2.3;
+        const xs = [-1.2, 0, 1.2];
+        const ys = [-1.2, 1.2];
+        for (let xi = 0; xi < xs.length; xi++) {
+          for (let yi = 0; yi < ys.length; yi++) {
+            const bot = isoProj(xs[xi], ys[yi], 0, cx, cy, sc);
+            const top = isoProj(xs[xi], ys[yi], colH, cx, cy, sc);
+            ctx.beginPath(); ctx.moveTo(bot[0], bot[1]); ctx.lineTo(top[0], top[1]);
+            ctx.strokeStyle = p.ink; ctx.lineWidth = 1.4; ctx.stroke();
+          }
+        }
+      }
+
+      // Step 2: Slabs appearing floor by floor
+      if (phase > 2.0) {
+        const levels = [0.75, 1.52, 2.3];
+        for (let li = 0; li < levels.length; li++) {
+          if (phase > 2.0 + li * 0.25) {
+            const z = levels[li];
+            const pts = [
+              isoProj(-1.32, -1.32, z, cx, cy, sc),
+              isoProj(1.32, -1.32, z, cx, cy, sc),
+              isoProj(1.32, 1.32, z, cx, cy, sc),
+              isoProj(-1.32, 1.32, z, cx, cy, sc)
+            ];
+            drawPoly(pts, p.ink, p.fill, 1.2);
+          }
+        }
+      }
+
+      // Step 3: Clash check verified
+      if (phase > 3.0) {
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = p.pulse;
+        ctx.fillText("✓ MODEL VERIFIED · 0 CLASHES", split + 16, 48);
+      }
+
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.mid;
+      ctx.fillText("LIVE AUTO-BUILD · CLICK TO REPLAY", 10, 18);
     }
 
     function renderParametric(now) {
       animId = requestAnimationFrame(renderParametric);
       if (!isHeroVisible || cw < 10) return;
 
-      const t = now * 0.00055;
-      const isLight = document.body.classList.contains("theme-light");
-      const rgb = isLight ? "15, 18, 24" : "255, 255, 255";
-
+      const elapsed = (now - modeStartTime) * 0.001;
+      const p = getPalette();
       ctx.clearRect(0, 0, cw, ch);
 
-      // Smoothly morph between Wave -> Radial Oculus -> Sculptural Sweep
-      const morph = (Math.sin(t * 0.42) + 1) * 0.5;
-      const ceilingPts = [];
-      const nodes = [];
-
-      for (let r = 0; r < ROWS; r++) {
-        const nz = (r / (ROWS - 1)) * 2 - 1;
-        const rowCeil = [];
-        for (let c = 0; c < COLS; c++) {
-          const nx = (c / (COLS - 1)) * 2 - 1;
-
-          // Pattern A: Flowing architectural sine wave
-          const waveA =
-            0.52 +
-            0.24 * Math.sin(nx * 2.5 - t * 1.45 + nz * 0.9) +
-            0.14 * Math.cos(nz * 2.2 + t * 0.95);
-
-          // Pattern B: Radial parametric oculus (like Vibia Algorithm dome/ring)
-          const dist = Math.sqrt(nx * nx * 1.05 + nz * nz * 1.15);
-          const waveB =
-            0.34 +
-            0.48 * Math.pow(Math.min(1, dist), 1.35) +
-            0.12 * Math.sin(dist * 4.2 - t * 1.6);
-
-          let drop = waveA * (1 - morph) + waveB * morph;
-
-          // Subtle mouse attractor ripple
-          if (pointerActive) {
-            const dx = nx - pointerX * 0.9;
-            const dy = nz - pointerY * 0.9;
-            const md = Math.sqrt(dx * dx + dy * dy);
-            drop += Math.exp(-md * md * 2.8) * 0.22;
-          }
-
-          drop = Math.max(0.16, Math.min(1.06, drop));
-
-          const top = project3D(nx, nz, 0);
-          const bot = project3D(nx, nz, drop);
-          rowCeil.push(top);
-          nodes.push({ top: top, bot: bot, depth: bot.depth, scale: bot.scale });
-        }
-        ceilingPts.push(rowCeil);
-      }
-
-      // 1. Minimal Architectural Ceiling Lattice
-      ctx.lineWidth = 0.7;
-      ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.18 : 0.13})`;
-      ctx.beginPath();
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS - 1; c++) {
-          ctx.moveTo(ceilingPts[r][c].x, ceilingPts[r][c].y);
-          ctx.lineTo(ceilingPts[r][c + 1].x, ceilingPts[r][c + 1].y);
-        }
-      }
-      for (let c = 0; c < COLS; c += 2) {
-        for (let r = 0; r < ROWS - 1; r++) {
-          ctx.moveTo(ceilingPts[r][c].x, ceilingPts[r][c].y);
-          ctx.lineTo(ceilingPts[r + 1][c].x, ceilingPts[r + 1][c].y);
-        }
-      }
-      ctx.stroke();
-
-      // 2. Sort back-to-front by depth for true 3D layering
-      nodes.sort(function (a, b) { return b.depth - a.depth; });
-
-      // 3. Draw vertical suspension wires + crisp parametric nodes
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        const depthAlpha = Math.max(0.22, Math.min(1, 0.62 - n.depth * 0.34));
-
-        // Vertical hairline wire
-        ctx.beginPath();
-        ctx.moveTo(n.top.x, n.top.y);
-        ctx.lineTo(n.bot.x, n.bot.y);
-        ctx.lineWidth = 0.75 * n.scale;
-        ctx.strokeStyle = `rgba(${rgb}, ${(depthAlpha * (isLight ? 0.36 : 0.28)).toFixed(3)})`;
-        ctx.stroke();
-
-        // Spherical pendant node
-        const radius = Math.max(1.5, 2.75 * n.scale);
-        ctx.beginPath();
-        ctx.arc(n.bot.x, n.bot.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${(depthAlpha * (isLight ? 0.92 : 0.95)).toFixed(3)})`;
-        ctx.fill();
+      if (activeMode === "tower") {
+        drawTwistTower(elapsed, p);
+      } else if (activeMode === "facade") {
+        drawKineticFacade(elapsed, p);
+      } else if (activeMode === "nodes") {
+        drawNodeGraph(elapsed, p);
+      } else {
+        drawTerminalBuild(elapsed, p);
       }
     }
 

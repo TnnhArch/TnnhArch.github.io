@@ -417,15 +417,75 @@ body.theme-light .intro-line-fill {
 
 .hero-parametric-wrap {
   width: 100%;
-  height: 310px;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   overflow: visible;
+}
+
+.hero-canvas-stage {
+  width: 100%;
+  height: 292px;
+  position: relative;
+  overflow: hidden;
 }
 
 .hero-parametric-canvas {
   width: 100%;
   height: 100%;
   display: block;
+  cursor: crosshair;
+}
+
+.hero-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+}
+
+.hero-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hero-mode-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-mode-tab.active {
+  background: #ffffff;
+  color: #090a0d;
+  font-weight: 600;
+}
+
+.hmt-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  opacity: 0.56;
+}
+
+.hero-mode-tab.active .hmt-num {
+  opacity: 0.72;
 }
 
 .hero-content {
@@ -2157,8 +2217,12 @@ body.theme-light .intro-line-fill {
     gap: 28px;
   }
 
-  .hero-parametric-wrap {
-    height: 220px;
+  .hero-canvas-stage {
+    height: 228px;
+  }
+
+  .hero-mode-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-title {
@@ -2513,6 +2577,25 @@ body.theme-light .hero-index-item {
 
 body.theme-light .hero-index-item:hover {
   border-left-color: #111318;
+}
+
+body.theme-light .hero-mode-tabs {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+body.theme-light .hero-mode-tab {
+  color: #4b5563;
+}
+
+body.theme-light .hero-mode-tab:hover {
+  color: #111318;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+body.theme-light .hero-mode-tab.active {
+  background: #111318;
+  color: #ffffff;
 }
 
 body.theme-light .discipline-block {

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body>
   <!-- ZHA-Style Minimal Architectural Intro Splash -->
@@ -75,9 +75,29 @@
           </div>
         </div>
 
-        <!-- Live 3D Parametric Architectural Wave Installation -->
-        <div class="hero-parametric-wrap" aria-hidden="true">
-          <canvas id="parametricCanvas" class="hero-parametric-canvas"></canvas>
+        <!-- Live Interactive Architectural & BIM Hero Showcase (4 Modes) -->
+        <div class="hero-parametric-wrap">
+          <div class="hero-canvas-stage">
+            <canvas id="parametricCanvas" class="hero-parametric-canvas" aria-label="Interactive Architectural &amp; BIM Visual"></canvas>
+          </div>
+          <div class="hero-mode-tabs" role="tablist" aria-label="Interactive visual modes">
+            <button type="button" class="hero-mode-tab active" data-mode="tower" role="tab" aria-selected="true">
+              <span class="hmt-num">01</span>
+              <span class="hmt-label">Twist Tower</span>
+            </button>
+            <button type="button" class="hero-mode-tab" data-mode="facade" role="tab" aria-selected="false">
+              <span class="hmt-num">02</span>
+              <span class="hmt-label">Kinetic Facade</span>
+            </button>
+            <button type="button" class="hero-mode-tab" data-mode="nodes" role="tab" aria-selected="false">
+              <span class="hmt-num">03</span>
+              <span class="hmt-label">Node Graph</span>
+            </button>
+            <button type="button" class="hero-mode-tab" data-mode="terminal" role="tab" aria-selected="false">
+              <span class="hmt-num">04</span>
+              <span class="hmt-label">Terminal + 3D</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -835,6 +855,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=26"></script>
 </body>
 </html>
