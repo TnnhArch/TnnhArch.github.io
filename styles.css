@@ -1002,27 +1002,31 @@ body.theme-light .intro-line-fill {
 }
 
 .sheet-refs-block {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  text-align: center;
-}
-
-.sheet-refs-block .sheet-heading {
-  text-align: center;
-  margin-bottom: 10px;
+  margin-top: 4px;
 }
 
 .sheet-refs-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 0.92fr 1.24fr 0.96fr;
   gap: 0;
   align-items: start;
 }
 
 .sheet-ref-item {
-  padding: 0 12px;
+  padding: 0 8px;
+}
+
+.sheet-ref-item:first-child {
+  padding-left: 0;
+}
+
+.sheet-ref-item:last-child {
+  padding-right: 0;
+}
+
+.sheet-ref-item.sheet-ref-center {
   text-align: center;
+  padding: 0 10px;
 }
 
 .sheet-ref-item + .sheet-ref-item {
@@ -1034,14 +1038,10 @@ body.theme-light .intro-line-fill {
 }
 
 .sheet-ref-item .sheet-text {
-  font-size: 9.2px;
-  line-height: 1.42;
+  font-size: 9.1px;
+  line-height: 1.38;
   word-break: normal;
   overflow-wrap: break-word;
-}
-
-body.theme-light .sheet-refs-block {
-  border-top-color: rgba(15, 23, 42, 0.18);
 }
 
 body.theme-light .sheet-ref-item + .sheet-ref-item {
