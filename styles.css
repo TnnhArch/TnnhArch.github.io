@@ -3208,9 +3208,71 @@ body.theme-color .skill-bar i {
 body.theme-color .real-card,
 body.theme-color .pybim-card,
 body.theme-color .ribbon-shell,
+body.theme-color .ribbon-showcase,
 body.theme-color .viewer-shell {
   background: var(--c-surface);
   border-color: var(--c-border);
+}
+
+body.theme-color .discipline-block {
+  border-top-color: var(--c-border-strong);
+}
+
+body.theme-color .discipline-index {
+  color: var(--c-accent);
+  opacity: 0.72;
+}
+
+body.theme-color .hi-title,
+body.theme-color .discipline-header h3,
+body.theme-color .real-card-body h4,
+body.theme-color .stat-num,
+body.theme-color .pybim-panel-header h3,
+body.theme-color .pybim-tool-text strong,
+body.theme-color .pybim-search,
+body.theme-color .brand-name {
+  color: var(--c-text);
+}
+
+body.theme-color .discipline-sub,
+body.theme-color .discipline-desc,
+body.theme-color .real-card-body p,
+body.theme-color .real-card-meta,
+body.theme-color .stat-label,
+body.theme-color .brand-sub,
+body.theme-color .pybim-tool-text span,
+body.theme-color .site-footer {
+  color: var(--c-muted);
+}
+
+body.theme-color .disc-pill,
+body.theme-color .discipline-code,
+body.theme-color .pybim-filter-btn {
+  background: var(--c-surface);
+  border-color: var(--c-border-strong);
+  color: var(--c-text);
+}
+
+body.theme-color .disc-pill:hover,
+body.theme-color .pybim-filter-btn:hover {
+  border-color: var(--c-accent);
+  background: var(--c-glow);
+  color: var(--c-text);
+}
+
+body.theme-color .tags span {
+  background: var(--c-glow);
+  border-color: var(--c-border);
+  color: var(--c-text);
+}
+
+body.theme-color .pybim-search {
+  background: var(--c-surface);
+  border-color: var(--c-border-strong);
+}
+
+body.theme-color .pybim-search::placeholder {
+  color: var(--c-muted);
 }
 
 body.theme-color .control-dock {
