@@ -2799,6 +2799,21 @@ body.theme-light .dock-btn:hover {
   color: #111318;
 }
 
+body.theme-light .page-counter input {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.24);
+  color: #111318;
+}
+
+body.theme-light .page-slider {
+  background: rgba(15, 23, 42, 0.2);
+}
+
+body.theme-light .page-slider::-webkit-slider-thumb {
+  background: #111318;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.14);
+}
+
 body.theme-light .ribbon-showcase {
   background: #ffffff;
   border-color: var(--border);
@@ -3196,6 +3211,32 @@ body.theme-color .ribbon-shell,
 body.theme-color .viewer-shell {
   background: var(--c-surface);
   border-color: var(--c-border);
+}
+
+body.theme-color .control-dock {
+  background: var(--c-topbar);
+  border-color: var(--c-border);
+}
+
+body.theme-color .page-counter input {
+  background: var(--c-glow);
+  border-color: var(--c-border-strong);
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+body.theme-color .page-slider {
+  background: var(--c-border-strong);
+}
+
+body.theme-color .page-slider::-webkit-slider-thumb {
+  background: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-border);
+}
+
+body.theme-color .dock-btn:hover {
+  background: var(--c-glow);
+  color: var(--c-text);
 }
 
 body.theme-color .real-card:hover,
