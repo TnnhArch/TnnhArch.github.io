@@ -683,6 +683,271 @@
       ctx.fillText("DYNAMO FOR REVIT · MOVE MOUSE TO SLIDE PARAMETER", 10, 18);
     }
 
+    // MODE 6: Architectural Design Process (Hand Sketch -> Concept Massing -> BIM Development)
+    function drawDesignProcess(t, p) {
+      const stages = [
+        { num: "01", title: "HAND SKETCH", sub: "Phac tay · Form finding" },
+        { num: "02", title: "CONCEPT", sub: "Len y tuong · Massing" },
+        { num: "03", title: "DEVELOPMENT", sub: "Trien khai · BIM LOD 400" }
+      ];
+      const pad = 12;
+      const gap = 14;
+      const boxW = (cw - pad * 2 - gap * 2) / 3;
+      const boxY = 34;
+      const boxH = ch - 50;
+
+      let activeStage = Math.floor((t * 0.45) % 3);
+      if (pointerActive) {
+        activeStage = Math.max(0, Math.min(2, Math.floor(pointerX * 3)));
+      }
+
+      for (let i = 0; i < 3; i++) {
+        const bx = pad + i * (boxW + gap);
+        const isAct = i === activeStage;
+
+        // Stage container card
+        ctx.fillStyle = isAct ? p.fill : "transparent";
+        ctx.strokeStyle = isAct ? p.pulse : p.faint;
+        ctx.lineWidth = isAct ? 1.4 : 1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, boxY, boxW, boxH, 8);
+        else ctx.rect(bx, boxY, boxW, boxH);
+        ctx.fill();
+        ctx.stroke();
+
+        // Stage header
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = isAct ? p.pulse : p.mid;
+        ctx.fillText(stages[i].num + " · " + stages[i].title, bx + 10, boxY + 20);
+
+        // Stage footer caption
+        ctx.font = '9.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = isAct ? p.ink : p.mid;
+        ctx.fillText(stages[i].sub, bx + 10, boxY + boxH - 12);
+
+        const cx = bx + boxW * 0.5;
+        const cy = boxY + boxH * 0.52;
+        const sc = Math.min(boxW, boxH) * 0.34;
+
+        if (i === 0) {
+          // 01: Organic freehand architectural sketch strokes
+          const drawProg = isAct ? Math.min(1, ((t * 0.9) % 1.6)) : 1;
+          ctx.strokeStyle = isAct ? p.ink : p.mid;
+          ctx.lineWidth = 1.25;
+          // Loose ground baseline (double stroke)
+          ctx.beginPath();
+          ctx.moveTo(cx - sc * 1.15, cy + sc * 0.65);
+          ctx.quadraticCurveTo(cx, cy + sc * 0.58, cx + sc * 1.15, cy + sc * 0.67);
+          ctx.stroke();
+          // Freehand sweeping roof arc
+          ctx.beginPath();
+          const steps = Math.max(4, Math.floor(28 * drawProg));
+          for (let s = 0; s <= steps; s++) {
+            const u = s / 28;
+            const sx = cx - sc * 1.05 + u * sc * 2.1;
+            const sy = cy + sc * 0.25 - Math.sin(u * Math.PI) * sc * 0.95 + Math.sin(u * 14) * 1.6;
+            if (s === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+          // Second expressive contour stroke
+          ctx.strokeStyle = isAct ? p.pulse : p.faint;
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(cx - sc * 0.9, cy + sc * 0.55);
+          ctx.bezierCurveTo(cx - sc * 0.2, cy - sc * 0.55, cx + sc * 0.35, cy - sc * 0.4, cx + sc * 0.95, cy + sc * 0.55);
+          ctx.stroke();
+          // Sketch hatching ticks
+          ctx.strokeStyle = p.faint;
+          for (let h = -3; h <= 3; h++) {
+            ctx.beginPath();
+            ctx.moveTo(cx + h * sc * 0.25, cy + sc * 0.62);
+            ctx.lineTo(cx + h * sc * 0.25 - 5, cy + sc * 0.8);
+            ctx.stroke();
+          }
+        } else if (i === 1) {
+          // 02: Concept Isometric Massing + Circulation
+          const lift = isAct ? Math.sin(t * 2.2) * 0.12 : 0;
+          const isc = sc * 0.45;
+          const b1 = [
+            isoProj(-1.1, -0.7, 0, cx, cy + sc * 0.4, isc),
+            isoProj(1.1, -0.7, 0, cx, cy + sc * 0.4, isc),
+            isoProj(1.1, 0.7, 0, cx, cy + sc * 0.4, isc),
+            isoProj(-1.1, 0.7, 0, cx, cy + sc * 0.4, isc)
+          ];
+          const t1 = [
+            isoProj(-1.1, -0.7, 1.0, cx, cy + sc * 0.4, isc),
+            isoProj(1.1, -0.7, 1.0, cx, cy + sc * 0.4, isc),
+            isoProj(1.1, 0.7, 1.0, cx, cy + sc * 0.4, isc),
+            isoProj(-1.1, 0.7, 1.0, cx, cy + sc * 0.4, isc)
+          ];
+          drawPoly(b1, p.mid, p.fill, 0.9);
+          drawPoly(t1, isAct ? p.ink : p.mid, p.fill, 1.15);
+          for (let k = 0; k < 4; k++) {
+            ctx.beginPath(); ctx.moveTo(b1[k][0], b1[k][1]); ctx.lineTo(t1[k][0], t1[k][1]);
+            ctx.strokeStyle = isAct ? p.ink : p.mid; ctx.lineWidth = 0.95; ctx.stroke();
+          }
+          // Floating upper concept block
+          const zTop = 1.25 + lift;
+          const t2 = [
+            isoProj(-0.6, -0.5, zTop + 0.7, cx, cy + sc * 0.4, isc),
+            isoProj(0.8, -0.5, zTop + 0.7, cx, cy + sc * 0.4, isc),
+            isoProj(0.8, 0.5, zTop + 0.7, cx, cy + sc * 0.4, isc),
+            isoProj(-0.6, 0.5, zTop + 0.7, cx, cy + sc * 0.4, isc)
+          ];
+          drawPoly(t2, isAct ? p.pulse : p.ink, p.fill, 1.2);
+        } else {
+          // 03: Technical Development / BIM Grid & Dimensions
+          const gw = sc * 1.9, gh = sc * 1.3;
+          const gx0 = cx - gw * 0.5, gy0 = cy - gh * 0.48;
+          // Grid lines
+          ctx.strokeStyle = p.faint; ctx.lineWidth = 0.8;
+          for (let c = 0; c <= 3; c++) {
+            const x = gx0 + (gw / 3) * c;
+            ctx.beginPath(); ctx.moveTo(x, gy0 - 10); ctx.lineTo(x, gy0 + gh + 8); ctx.stroke();
+          }
+          for (let r = 0; r <= 2; r++) {
+            const y = gy0 + (gh / 2) * r;
+            ctx.beginPath(); ctx.moveTo(gx0 - 8, y); ctx.lineTo(gx0 + gw + 8, y); ctx.stroke();
+          }
+          // Crisp architectural walls & slab
+          ctx.strokeStyle = isAct ? p.ink : p.mid;
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(gx0, gy0, gw, gh);
+          ctx.lineWidth = 1.1;
+          ctx.strokeRect(gx0 + gw * 0.33, gy0, gw * 0.34, gh * 0.5);
+          // Dimension line & callout
+          ctx.strokeStyle = isAct ? p.pulse : p.mid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(gx0, gy0 - 14); ctx.lineTo(gx0 + gw, gy0 - 14);
+          ctx.stroke();
+          ctx.font = '9px "JetBrains Mono", monospace';
+          ctx.fillStyle = isAct ? p.pulse : p.mid;
+          ctx.fillText("18.00m · LOD400", gx0 + 4, gy0 - 18);
+        }
+
+        // Progression arrow between stages
+        if (i < 2) {
+          const ax1 = bx + boxW + 2;
+          const ax2 = bx + boxW + gap - 2;
+          const ay = boxY + boxH * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(ax1, ay); ctx.lineTo(ax2, ay);
+          ctx.strokeStyle = i === activeStage ? p.pulse : p.mid;
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(ax2 - 4, ay - 3); ctx.lineTo(ax2, ay); ctx.lineTo(ax2 - 4, ay + 3);
+          ctx.stroke();
+        }
+      }
+
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.mid;
+      ctx.fillText("ARCHITECTURAL DESIGN WORKFLOW · HOVER EACH STAGE", 10, 18);
+    }
+
+    // MODE 7: ISO 19650 9-Stage BIM Information Management Process
+    function drawIso19650(t, p) {
+      const stages = [
+        { num: "01", title: "Assessment", cde: "PRE-BIM" },
+        { num: "02", title: "EIR / OIR", cde: "PRE-BIM" },
+        { num: "03", title: "Tender BEP", cde: "TENDER" },
+        { num: "04", title: "Appointment", cde: "CONTRACT" },
+        { num: "05", title: "Mobilisation", cde: "CDE INIT" },
+        { num: "06", title: "BIM Model", cde: "CDE · WIP" },
+        { num: "07", title: "Clash & QA", cde: "CDE · SHARED" },
+        { num: "08", title: "Delivery", cde: "PUBLISHED" },
+        { num: "09", title: "Archive/AIM", cde: "ARCHIVED" }
+      ];
+
+      const padX = 12, padTop = 34, padBot = 30;
+      const gapX = 14, gapY = 14;
+      const cols = 3, rows = 3;
+      const cellW = (cw - padX * 2 - gapX * (cols - 1)) / cols;
+      const cellH = (ch - padTop - padBot - gapY * (rows - 1)) / rows;
+
+      // Coordinates in snake order: row 0 (0,1,2), row 1 (3,4,5), row 2 (6,7,8)
+      const boxes = [];
+      for (let i = 0; i < 9; i++) {
+        const r = Math.floor(i / 3);
+        const c = i % 3;
+        const x = padX + c * (cellW + gapX);
+        const y = padTop + r * (cellH + gapY);
+        boxes.push({ x: x, y: y, cx: x + cellW * 0.5, cy: y + cellH * 0.5 });
+      }
+
+      let activeIdx = Math.floor((t * 0.95) % 9);
+      if (pointerActive) {
+        const mx = pointerX * cw;
+        const my = pointerY * ch;
+        for (let i = 0; i < 9; i++) {
+          const b = boxes[i];
+          if (mx >= b.x && mx <= b.x + cellW && my >= b.y && my <= b.y + cellH) {
+            activeIdx = i;
+            break;
+          }
+        }
+      }
+
+      // Draw orthogonal flow connectors 0->1->2->3->4->5->6->7->8
+      for (let i = 0; i < 8; i++) {
+        const a = boxes[i];
+        const b = boxes[i + 1];
+        const passed = i < activeIdx;
+        ctx.strokeStyle = passed ? p.pulse : p.faint;
+        ctx.lineWidth = passed ? 1.4 : 1;
+        ctx.beginPath();
+        if (Math.floor(i / 3) === Math.floor((i + 1) / 3)) {
+          ctx.moveTo(a.x + cellW, a.cy);
+          ctx.lineTo(b.x, b.cy);
+        } else {
+          // Drop down to next row
+          const midY = a.y + cellH + gapY * 0.5;
+          ctx.moveTo(a.cx, a.y + cellH);
+          ctx.lineTo(a.cx, midY);
+          ctx.lineTo(b.cx, midY);
+          ctx.lineTo(b.cx, b.y);
+        }
+        ctx.stroke();
+      }
+
+      // Draw the 9 stage nodes
+      for (let i = 0; i < 9; i++) {
+        const s = stages[i];
+        const b = boxes[i];
+        const isAct = i === activeIdx;
+        const isDone = i < activeIdx;
+
+        ctx.fillStyle = isAct ? p.pulse : p.card;
+        ctx.strokeStyle = isAct ? p.pulse : (isDone ? p.ink : p.faint);
+        ctx.lineWidth = isAct ? 1.5 : 1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(b.x, b.y, cellW, cellH, 6);
+        else ctx.rect(b.x, b.y, cellW, cellH);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = isAct ? "#ffffff" : (isDone ? p.ink : p.mid);
+        ctx.fillText(s.num + " " + s.title, b.x + 8, b.y + Math.min(20, cellH * 0.44));
+
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.fillStyle = isAct ? "rgba(255,255,255,0.85)" : p.mid;
+        ctx.fillText(s.cde, b.x + 8, b.y + Math.min(35, cellH * 0.78));
+      }
+
+      // Header & active stage status bar
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.mid;
+      ctx.fillText("ISO 19650 · 9-STAGE BIM LIFECYCLE", 10, 18);
+
+      const cur = stages[activeIdx];
+      ctx.fillStyle = p.pulse;
+      ctx.fillText("STAGE " + cur.num + "/09 · " + cur.title.toUpperCase() + " [" + cur.cde + "]", 10, ch - 10);
+    }
+
     function renderParametric(now) {
       animId = requestAnimationFrame(renderParametric);
       if (!isHeroVisible || cw < 10) return;
@@ -695,10 +960,14 @@
         drawTwistTower(elapsed, p);
       } else if (activeMode === "facade") {
         drawKineticFacade(elapsed, p);
-      } else if (activeMode === "nodes") {
-        drawNodeGraph(elapsed, p);
       } else if (activeMode === "dynamo") {
         drawDynamoGraph(elapsed, p);
+      } else if (activeMode === "nodes") {
+        drawNodeGraph(elapsed, p);
+      } else if (activeMode === "design") {
+        drawDesignProcess(elapsed, p);
+      } else if (activeMode === "iso") {
+        drawIso19650(elapsed, p);
       } else {
         drawTerminalBuild(elapsed, p);
       }

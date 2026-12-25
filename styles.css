@@ -440,7 +440,9 @@ body.theme-light .intro-line-fill {
 
 .hero-mode-tabs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   padding: 4px;
   border-radius: 10px;
@@ -455,13 +457,13 @@ body.theme-light .intro-line-fill {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 7px 10px;
+  padding: 6px 9px;
   border: none;
   border-radius: 7px;
   background: transparent;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -471,12 +473,8 @@ body.theme-light .intro-line-fill {
 
 @media (max-width: 1480px) {
   .hero-mode-tab {
-    padding: 6px 7px;
+    padding: 5px 8px;
     font-size: 0.68rem;
-  }
-
-  .hmt-num {
-    display: none;
   }
 }
 
