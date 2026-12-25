@@ -51,27 +51,34 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   if (pageTotal) pageTotal.textContent = String(TOTAL_PAGES);
 
-  // Global Site Dark / Light Mode Toggle
+  // Global Site Dark / Light / Color Mode Toggle
   const themeModeDark = document.getElementById("themeModeDark");
   const themeModeLight = document.getElementById("themeModeLight");
+  const themeModeColor = document.getElementById("themeModeColor");
   function applySiteTheme(mode) {
     const isLight = mode === "light";
+    const isColor = mode === "color";
     document.body.classList.toggle("theme-light", isLight);
-    if (themeModeDark) themeModeDark.classList.toggle("active", !isLight);
+    document.body.classList.toggle("theme-color", isColor);
+    if (themeModeDark) themeModeDark.classList.toggle("active", !isLight && !isColor);
     if (themeModeLight) themeModeLight.classList.toggle("active", isLight);
+    if (themeModeColor) themeModeColor.classList.toggle("active", isColor);
     try {
-      localStorage.setItem("site-theme", isLight ? "light" : "dark");
+      localStorage.setItem("site-theme", isLight ? "light" : (isColor ? "color" : "dark"));
     } catch (_) {}
   }
   try {
     const saved = localStorage.getItem("site-theme");
-    if (saved === "light" || saved === "dark") applySiteTheme(saved);
+    if (saved === "light" || saved === "dark" || saved === "color") applySiteTheme(saved);
   } catch (_) {}
   if (themeModeDark) {
     themeModeDark.addEventListener("click", function () { applySiteTheme("dark"); });
   }
   if (themeModeLight) {
     themeModeLight.addEventListener("click", function () { applySiteTheme("light"); });
+  }
+  if (themeModeColor) {
+    themeModeColor.addEventListener("click", function () { applySiteTheme("color"); });
   }
 
   // ZHA-Style TNNH Intro Splash
@@ -160,6 +167,18 @@
 
     function getPalette() {
       const isLight = document.body.classList.contains("theme-light");
+      const isColor = document.body.classList.contains("theme-color");
+      if (isColor) {
+        return {
+          ink: "rgba(224, 242, 254, 0.94)",
+          mid: "rgba(125, 211, 252, 0.56)",
+          faint: "rgba(56, 189, 248, 0.18)",
+          fill: "rgba(14, 165, 233, 0.09)",
+          card: "#0f1c31",
+          accent: "#38bdf8",
+          pulse: "#fbbf24"
+        };
+      }
       return isLight
         ? {
             ink: "rgba(15, 18, 24, 0.92)",
