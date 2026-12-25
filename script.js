@@ -551,7 +551,7 @@
       ctx.fillText("LIVE AUTO-BUILD · CLICK TO REPLAY", 10, 18);
     }
 
-    // MODE 5: Dynamo for Revit Visual Script (Live Slider -> Parametric Loft Preview)
+    // MODE 5: Dynamo for Revit Visual Script (Balanced 4-Column, 7-Node Parametric Graph)
     function drawDynamoGraph(t, p) {
       const sliderVal = pointerActive
         ? Math.max(0.08, Math.min(0.95, pointerX))
@@ -581,32 +581,32 @@
         // Header bar
         ctx.fillStyle = accentHeader ? p.pulse : p.fill;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(x, y, w, 20, [6, 6, 0, 0]);
-        else ctx.rect(x, y, w, 20);
+        if (ctx.roundRect) ctx.roundRect(x, y, w, 19, [6, 6, 0, 0]);
+        else ctx.rect(x, y, w, 19);
         ctx.fill();
 
         ctx.fillStyle = accentHeader ? "#ffffff" : p.ink;
-        ctx.font = '600 9.5px "JetBrains Mono", monospace';
-        ctx.fillText(title, x + 7, y + 13);
+        ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.fillText(title, x + 7, y + 12.5);
 
-        ctx.font = '9.5px "JetBrains Mono", monospace';
+        ctx.font = '9px "JetBrains Mono", monospace';
         const inPts = [];
         for (let i = 0; i < inPorts.length; i++) {
-          const py = y + 32 + i * 16;
+          const py = y + 31 + i * 16;
           ctx.fillStyle = p.mid;
-          ctx.fillText(inPorts[i], x + 8, py + 3);
-          ctx.beginPath(); ctx.arc(x, py, 2.8, 0, Math.PI * 2);
+          ctx.fillText(inPorts[i], x + 7, py + 3);
+          ctx.beginPath(); ctx.arc(x, py, 2.6, 0, Math.PI * 2);
           ctx.fillStyle = p.ink; ctx.fill();
           inPts.push([x, py]);
         }
 
         const outPts = [];
         for (let i = 0; i < outPorts.length; i++) {
-          const py = y + 32 + i * 16;
+          const py = y + 31 + i * 16;
           ctx.fillStyle = p.mid;
           const tw = ctx.measureText(outPorts[i]).width;
-          ctx.fillText(outPorts[i], x + w - tw - 8, py + 3);
-          ctx.beginPath(); ctx.arc(x + w, py, 2.8, 0, Math.PI * 2);
+          ctx.fillText(outPorts[i], x + w - tw - 7, py + 3);
+          ctx.beginPath(); ctx.arc(x + w, py, 2.6, 0, Math.PI * 2);
           ctx.fillStyle = accentHeader ? p.pulse : p.ink; ctx.fill();
           outPts.push([x + w, py]);
         }
@@ -619,68 +619,88 @@
         ctx.moveTo(a[0], a[1]);
         ctx.bezierCurveTo(mx, a[1], mx, b[1], b[0], b[1]);
         ctx.strokeStyle = p.mid;
-        ctx.lineWidth = 1.25;
+        ctx.lineWidth = 1.15;
         ctx.stroke();
 
-        const u = (t * 0.5 + idx * 0.27) % 1;
+        const u = (t * 0.52 + idx * 0.19) % 1;
         const mt = 1 - u;
         const px = mt*mt*mt*a[0] + 3*mt*mt*u*mx + 3*mt*u*u*mx + u*u*u*b[0];
         const py = mt*mt*mt*a[1] + 3*mt*mt*u*a[1] + 3*mt*u*u*b[1] + u*u*u*b[1];
-        ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2);
         ctx.fillStyle = p.pulse; ctx.fill();
       }
 
-      const nw = Math.min(122, cw * 0.23);
-      const x1 = cw * 0.03;
-      const x2 = cw * 0.34;
-      const x3 = cw * 0.66;
+      // Perfectly balanced 4-column edge-to-edge layout
+      const padX = 12;
+      const colGap = Math.max(18, Math.min(34, cw * 0.045));
+      const usableW = cw - padX * 2 - colGap * 3;
+      const w1 = usableW * 0.23;
+      const w2 = usableW * 0.24;
+      const w3 = usableW * 0.23;
+      const w4 = usableW * 0.30;
 
-      // Node 1: Number Slider (live interactive)
-      const n1 = drawDynNode(x1, ch * 0.19, nw, 56, "Number Slider", [], [angleDeg + "°"], true);
-      // Slider track inside node 1
-      const trackX = x1 + 8, trackY = ch * 0.19 + 44, trackW = nw - 16;
+      const x1 = padX;
+      const x2 = x1 + w1 + colGap;
+      const x3 = x2 + w2 + colGap;
+      const x4 = x3 + w3 + colGap;
+
+      const topY = 34;
+      const areaH = ch - 46;
+
+      // Column 1: 3 Input Nodes (Slider, Floor Count, Code Block)
+      const n1 = drawDynNode(x1, topY + areaH * 0.02, w1, 56, "Number Slider", [], [angleDeg + "°"], true);
+      const trackX = x1 + 8, trackY = topY + areaH * 0.02 + 43, trackW = w1 - 16;
       ctx.strokeStyle = p.faint; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(trackX, trackY); ctx.lineTo(trackX + trackW, trackY); ctx.stroke();
       ctx.strokeStyle = p.pulse;
       ctx.beginPath(); ctx.moveTo(trackX, trackY); ctx.lineTo(trackX + trackW * sliderVal, trackY); ctx.stroke();
-      ctx.beginPath(); ctx.arc(trackX + trackW * sliderVal, trackY, 3.5, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(trackX + trackW * sliderVal, trackY, 3.4, 0, Math.PI * 2);
       ctx.fillStyle = p.pulse; ctx.fill();
 
-      // Node 2: Integer Count
-      const n2 = drawDynNode(x1, ch * 0.58, nw, 46, "Floor Count", [], [String(countVal)], false);
+      const n2 = drawDynNode(x1, topY + areaH * 0.38, w1, 44, "Floor Count", [], [String(countVal)], false);
+      const n3 = drawDynNode(x1, topY + areaH * 0.70, w1, 46, "Code Block", [], ["0..#n..3.6"], false);
 
-      // Node 3: Surface.ByLoft
-      const n3 = drawDynNode(x2, ch * 0.34, nw, 64, "Surface.ByLoft", ["angle", "levels"], ["surf"], false);
+      // Column 2: 2 Geometry / Level Nodes
+      const n4 = drawDynNode(x2, topY + areaH * 0.14, w2, 62, "PolyCurve.Rotate", ["deg", "cnt"], ["curves"], false);
+      const n5 = drawDynNode(x2, topY + areaH * 0.58, w2, 54, "Level.ByElev", ["elev"], ["levels"], false);
 
-      // Node 4: AdaptiveComponent + live mini curve output
-      const n4w = Math.min(146, cw * 0.29);
-      const n4 = drawDynNode(x3, ch * 0.22, n4w, 128, "Revit.BySurface", ["surf"], ["BIM"], false);
+      // Column 3: Surface & Frame Node
+      const n6 = drawDynNode(x3, topY + areaH * 0.32, w3, 74, "Surface.ByLoft", ["curves", "levels"], ["surf", "ribs"], false);
 
-      // Wires
-      drawWire(n1.outPts[0], n3.inPts[0], 0);
-      drawWire(n2.outPts[0], n3.inPts[1], 1);
-      drawWire(n3.outPts[0], n4.inPts[0], 2);
+      // Column 4: Revit Output + Live Parametric Preview
+      const n7H = Math.min(164, areaH * 0.78);
+      const n7Y = topY + (areaH - n7H) * 0.5;
+      const n7 = drawDynNode(x4, n7Y, w4, n7H, "Revit.BySurface", ["surf", "ribs"], ["BIM"], false);
 
-      // Live parametric preview ribs inside Revit.BySurface node
-      const px0 = x3 + 12, py0 = ch * 0.22 + 54, pw = n4w - 24, ph = 62;
+      // Connect all 7 wires
+      drawWire(n1.outPts[0], n4.inPts[0], 0);
+      drawWire(n2.outPts[0], n4.inPts[1], 1);
+      drawWire(n3.outPts[0], n5.inPts[0], 2);
+      drawWire(n4.outPts[0], n6.inPts[0], 3);
+      drawWire(n5.outPts[0], n6.inPts[1], 4);
+      drawWire(n6.outPts[0], n7.inPts[0], 5);
+      drawWire(n6.outPts[1], n7.inPts[1], 6);
+
+      // Live parametric loft preview inside Revit.BySurface node
+      const px0 = x4 + 10, py0 = n7Y + 56, pw = w4 - 20, ph = n7H - 66;
       ctx.strokeStyle = p.faint; ctx.lineWidth = 0.8;
       ctx.strokeRect(px0, py0, pw, ph);
       for (let i = 0; i < countVal; i++) {
         const f = i / Math.max(1, countVal - 1);
-        const y = py0 + ph - 6 - f * (ph - 12);
-        const shift = Math.sin(f * Math.PI * (angleDeg / 45) + t) * (pw * 0.24);
-        const half = (pw * 0.28) * (1 - f * 0.25);
+        const y = py0 + ph - 7 - f * (ph - 14);
+        const shift = Math.sin(f * Math.PI * (angleDeg / 45) + t) * (pw * 0.23);
+        const half = (pw * 0.28) * (1 - f * 0.24);
         ctx.beginPath();
         ctx.moveTo(px0 + pw * 0.5 + shift - half, y);
         ctx.lineTo(px0 + pw * 0.5 + shift + half, y);
         ctx.strokeStyle = i % 2 === 0 ? p.ink : p.pulse;
-        ctx.lineWidth = 1.1;
+        ctx.lineWidth = 1.15;
         ctx.stroke();
       }
 
       ctx.font = '10px "JetBrains Mono", monospace';
       ctx.fillStyle = p.mid;
-      ctx.fillText("DYNAMO FOR REVIT · MOVE MOUSE TO SLIDE PARAMETER", 10, 18);
+      ctx.fillText("DYNAMO FOR REVIT · 7-NODE PARAMETRIC GRAPH · MOVE MOUSE TO SLIDE", 10, 18);
     }
 
     // MODE 6: Architectural Design Process (Hand Sketch -> Concept Massing -> BIM Development)
